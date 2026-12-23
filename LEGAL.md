@@ -42,7 +42,7 @@ rules apply in Florida and in every other state. Parts of that law that matter h
 - 17 U.S.C. § 1201: rules against getting around copy protection
 
 Whether a decompilation is fair use depends on the facts of each case. Nothing here claims that a court or a rights holder has approved this project.
-The licences in this repository cover only the work of its contributors. They give no rights in the original game.
+The [MIT licence](LICENSE) covers only the work of this project's contributors. The code in `libs` keeps its own licences. They give no rights in the original game.
 
 ## If you own rights in something here
 

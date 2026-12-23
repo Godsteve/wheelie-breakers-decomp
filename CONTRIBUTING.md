@@ -6,6 +6,7 @@ Help is welcome: finishing the last functions, better names, better notes, or a 
 
 - **No leaked or confidential material**, not even to look something up. Use the game's own machine code, or public sources whose licence allows it.
 - **No game files.** Never add `main.dol`, disc images, pictures, sound, text or compilers. `.gitignore` keeps `orig/` and `build/` out.
+- What you contribute is published under the [MIT licence](LICENSE).
 - Credit every outside source in [CREDITS.md](CREDITS.md), with its licence.
 
 ## How to help

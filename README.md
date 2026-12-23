@@ -145,6 +145,12 @@ Mario Kart Wii ([mkw](https://github.com/doldecomp/mkw)) decompilations, and [de
 **[CREDITS.md](CREDITS.md) lists everyone, with licences.** The layout of this page follows the
 [Tag Force 5 decompilation](https://github.com/angelof-exe/ygo-tf-5-decomp).
 
+## Licence
+
+The work of this project's contributors is under the [MIT licence](LICENSE). It does not cover:
+- the code in `libs` and the build system, which keep their own licences ([CREDITS.md](CREDITS.md))
+- the original game, its logo and its names, which belong to Konami, Nintendo and others ([LEGAL.md](LEGAL.md))
+
 ## Legal
 
 *Yu-Gi-Oh! 5D's Wheelie Breakers* and its logo belong to Konami and its licensors; the Wii libraries belong to Nintendo and others. No game files are included, apart from the logo at the top of this page.
