@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+libs/** linguist-vendored
+docs/names/** linguist-generated

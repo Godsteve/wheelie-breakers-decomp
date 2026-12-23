@@ -1,0 +1,24 @@
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma always_inline on
+#pragma inline_depth(8)
+#include "wb/lib_r4h.h"
+namespace nw4r {
+namespace g3d {
+
+WB_RES_NAME_DEF(ResNameData_AnmScn, "AnmScn(NW4R)");
+
+/* Finds a scene animation (lights, fog and cameras) by its number. The result is empty when the file has none. */
+extern "C" ResAnmScn nw4r_g3d_ResFile_GetResAnmScn_idx(const ResFile *self, int index) {
+    /* the main list of the file has one folder for each kind of data */
+    void *anmScn = ResDic(&self->ref().topLevel)[ResName(&ResNameData_AnmScn)];
+
+    if (anmScn != NULL) {
+        return ResAnmScn(ResDic(anmScn)[index]);
+    }
+    return ResAnmScn(NULL);
+}
+
+}
+}
+#pragma cplusplus reset

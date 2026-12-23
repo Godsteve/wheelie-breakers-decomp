@@ -1,0 +1,17 @@
+object_base: orig/RYOEA4
+object: sys/main.dol
+hash: e8e4b53e72e5e11692be79bf92e424f216f4f19f
+symbols: config/RYOEA4/symbols.txt
+splits: config/RYOEA4/splits.txt
+extract_objects: false
+
+# numbers that only look like addresses (status codes 0x8000800x and the constant 0x80004000)
+block_relocations:
+  - source: .text:0x80125A28
+  - source: .text:0x80125AA0
+  - source: .text:0x801F0A20
+  - source: .text:0x801F0A24
+  - source: .text:0x801F0E70
+  - source: .text:0x801F0E74
+  - source: .text:0x801F11DC
+  - source: .text:0x801F11E0

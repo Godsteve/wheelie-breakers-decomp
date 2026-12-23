@@ -1,0 +1,198 @@
+{
+"801D67E4": [
+"SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb",
+"SetAnimationEnable__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransformbb"
+],
+"801D6698": [
+"UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform",
+"UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform"
+],
+"801C743C": [
+"HBMCreateSound",
+"initialize__Q23EGG5VideoFPC15GXRenderModeObjPCPC15GXRenderModeObj"
+],
+"801CFCAC": [
+"Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt4Paneb",
+"Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt4Paneb"
+],
+"801CFDAC": [
+"Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material",
+"Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt8Material"
+],
+"801D0348": [
+"FindAnimationLink__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut40LinkList<Q36nw4hbm3lyt13AnimationLink,0>PQ36nw4hbm3lyt13AnimTransform",
+"FindAnimationLink__Q34nw4r3lyt6detailFPQ34nw4r2ut38LinkList<Q34nw4r3lyt13AnimationLink,0>PQ34nw4r3lyt13AnimTransform"
+],
+"801D05A0": [
+"__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv",
+"__ct__Q34nw4r3lyt19ArcResourceAccessorFv"
+],
+"801D05FC": [
+"Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc",
+"Attach__Q34nw4r3lyt19ArcResourceAccessorFPvPCc"
+],
+"801D0678": [
+"GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl",
+"GetResource__Q34nw4r3lyt19ArcResourceAccessorFUlPCcPUl"
+],
+"801D0698": [
+"GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc",
+"GetFont__Q34nw4r3lyt19ArcResourceAccessorFPCc"
+],
+"801D0898": [
+"EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc",
+"EqualsMaterialName__Q34nw4r3lyt6detailFPCcPCc"
+],
+"801D08C4": [
+"TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader",
+"TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeader"
+],
+"801D08EC": [
+"TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeaderUl",
+"TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeaderUl"
+],
+"801D0920": [
+"__ct__Q46nw4hbm3lyt6detail11TexCoordAryFv",
+"__ct__Q44nw4r3lyt6detail11TexCoordAryFv"
+],
+"801D0B04": [
+"Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc",
+"Copy__Q44nw4r3lyt6detail11TexCoordAryFPCvUc"
+],
+"801D0B98": [
+"IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc",
+"IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc"
+],
+"801D0C00": [
+"MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc",
+"MultipleAlpha__Q34nw4r3lyt6detailFQ34nw4r2ut5ColorUc"
+],
+"801D0C54": [
+"SetVertexFormat__Q36nw4hbm3lyt6detailFbUc",
+"SetVertexFormat__Q34nw4r3lyt6detailFbUc"
+],
+"801D0D38": [
+"DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5Color",
+"DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r4math4VEC2PCQ34nw4r2ut5Color"
+],
+"801D1298": [
+"DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc",
+"DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r4math4VEC2PCQ34nw4r2ut5ColorUc"
+],
+"801D1390": [
+"DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color",
+"DrawLine__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeQ34nw4r2ut5Color"
+],
+"801D19B8": [
+"AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group",
+"AppendGroup__Q34nw4r3lyt14GroupContainerFPQ34nw4r3lyt5Group"
+],
+"801D19EC": [
+"FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc",
+"FindGroupByName__Q34nw4r3lyt14GroupContainerFPCc"
+],
+"801D59EC": [
+"SetAnimationEnable__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransformb",
+"SetAnimationEnable__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimTransformb"
+],
+"801D5DA4": [
+"AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane",
+"AppendChild__Q34nw4r3lyt4PaneFPQ34nw4r3lyt4Pane"
+],
+"801D5F24": [
+"GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl",
+"GetVtxColorElement__Q34nw4r3lyt4PaneCFUl"
+],
+"801D5F30": [
+"FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb",
+"FindPaneByName__Q34nw4r3lyt4PaneFPCcb"
+],
+"801D5FDC": [
+"FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb",
+"FindMaterialByName__Q34nw4r3lyt4PaneFPCcb"
+],
+"801D6394": [
+"Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo",
+"Draw__Q34nw4r3lyt4PaneFRCQ34nw4r3lyt8DrawInfo"
+],
+"801D6494": [
+"Animate__Q36nw4hbm3lyt4PaneFUl",
+"Animate__Q34nw4r3lyt4PaneFUl"
+],
+"801D6520": [
+"AnimateSelf__Q36nw4hbm3lyt4PaneFUl",
+"AnimateSelf__Q34nw4r3lyt4PaneFUl"
+],
+"801D65D4": [
+"BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb",
+"BindAnimation__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransformb"
+],
+"801D65F0": [
+"UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb",
+"UnbindAnimation__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransformb"
+],
+"801D6680": [
+"UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb",
+"UnbindAllAnimation__Q34nw4r3lyt4PaneFb"
+],
+"801D6738": [
+"AddAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimationLink",
+"AddAnimationLink__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimationLink"
+],
+"801D676C": [
+"FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform",
+"FindAnimationLink__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform"
+],
+"801D6CB4": [
+"Append__Q36nw4hbm3lyt7PictureFP10TPLPalette",
+"Append__Q34nw4r3lyt7PictureFP10TPLPalette"
+],
+"801D6EF8": [
+"DrawSelf__Q36nw4hbm3lyt7PictureFRCQ36nw4hbm3lyt8DrawInfo",
+"DrawSelf__Q34nw4r3lyt7PictureFRCQ34nw4r3lyt8DrawInfo"
+],
+"801D7578": [
+"SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color",
+"SetVtxColor__Q34nw4r3lyt7TextBoxFUlQ34nw4r2ut5Color"
+],
+"801D75C0": [
+"SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color",
+"SetTextColor__Q34nw4r3lyt7TextBoxFUlQ34nw4r2ut5Color"
+],
+"801D75EC": [
+"GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl",
+"GetVtxColorElement__Q34nw4r3lyt7TextBoxCFUl"
+],
+"801D7604": [
+"SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc",
+"SetVtxColorElement__Q34nw4r3lyt7TextBoxFUlUc"
+],
+"801D80B0": [
+"SetString__Q36nw4hbm3lyt7TextBoxFPCwUs",
+"SetString__Q34nw4r3lyt7TextBoxFPCwUs"
+],
+"801D8118": [
+"SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs",
+"SetString__Q34nw4r3lyt7TextBoxFPCwUsUs"
+],
+"80212B2C": [
+"TransformDpl2Pan__Q44nw4r3snd6detail5VoiceFPfPfff",
+"TransformDpl2Pan__Q44nw4r3snd6detail7AxVoiceFPfPfff"
+],
+"8014EA84": [
+"_savegpr_14",
+"__save_gpr"
+],
+"8014EAD0": [
+"_restgpr_14",
+"__restore_gpr"
+],
+"8014E9EC": [
+"_savefpr_14",
+"__save_fpr"
+],
+"8014EA38": [
+"_restfpr_14",
+"__restore_fpr"
+]
+}

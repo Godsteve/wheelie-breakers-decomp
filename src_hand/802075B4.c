@@ -1,0 +1,59 @@
+/* wb-flags: -ipa file */
+#pragma cplusplus on
+#include "wb/lib_r4g.h"
+using namespace nw4r;
+using namespace nw4r::snd;
+using namespace nw4r::snd::detail;
+
+/* what all kinds of sounds have in common, as it stands in the file */
+struct SoundCommonInfo {
+    u32 stringId;                                         // 0x0
+    u32 fileId;                                           // 0x4
+    u32 playerId;                                         // 0x8
+    Util::DataRef<SoundArchive::Sound3DParam, void, void, void> param3dRef; // 0xC
+    u8 volume;                                            // 0x14
+    u8 playerPriority;                                    // 0x15
+    u8 soundType;                                         // 0x16
+    u8 remoteFilter;                                      // 0x17
+    SoundArchiveFile::SoundInfoOffset soundInfoRef;       // 0x18
+    u32 userParam[2];                                     // 0x20
+    u8 panMode;                                           // 0x28: since version 1.2
+    u8 panCurve;                                          // 0x29: since version 1.2
+    u8 actorPlayerId;                                     // 0x2A
+};
+typedef Util::Table<Util::DataRef<SoundCommonInfo, void, void, void> > SoundTable;
+
+/* Finds the description of a sound, or NULL if there is no sound with this number. Before version 1.1 the table
+ * always held offsets, so the kind of reference is not looked at. */
+inline const SoundCommonInfo* GetSoundInfo(const SoundArchiveFileReader* reader, u32 soundId) {
+    const SoundTable* table = static_cast<const SoundTable*>(Util::GetDataRefAddress0(reader->mInfo->soundTableRef, reader->mInfo));
+    if (table == NULL) {
+        return NULL;
+    }
+    if (soundId >= table->count) {
+        return NULL;
+    }
+    if (reader->GetVersion() >= NW4R_FILE_VERSION(1, 1)) {
+        return Util::GetDataRefAddress0(table->items[soundId], reader->mInfo);
+    }
+    const Util::DataRef<SoundCommonInfo, void, void, void>& reference = table->items[soundId];
+    return (const SoundCommonInfo*)(reference.value + (u32)reader->mInfo);
+}
+
+/* Reads how a sound gets weaker with the distance and how strong its Doppler effect is.
+ * Returns false if the sound does not exist or has no such data. */
+extern "C" bool ReadSound3DParam__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12Sound3DParam(const SoundArchiveFileReader* self, u32 soundId, SoundArchive::Sound3DParam* param) {
+    const SoundCommonInfo* info = GetSoundInfo(self, soundId);
+    if (info == NULL) {
+        return false;
+    }
+    const SoundArchive::Sound3DParam* source = Util::GetDataRefAddress0(info->param3dRef, self->mInfo);
+    if (source == NULL) {
+        return false;
+    }
+    param->flags = source->flags;
+    param->decayCurve = source->decayCurve;
+    param->decayRatio = source->decayRatio;
+    param->dopplerAmount = source->dopplerAmount;
+    return true;
+}

@@ -1,0 +1,4482 @@
+[
+{
+"addr": "80040CE0",
+"name": "RaceManager_OnTutorialGoal",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets state 0xB (tutorial step cleared), timer 60, hides HUD parts",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040D8C",
+"name": "RaceManager_OnTutorialTimeOver",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty function called when the tutorial frame counter passes the step time limit",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040D90",
+"name": "RaceManager_TriggerMonsterEffectsOfOthers",
+"kind": "function",
+"confidence": "guess",
+"evidence": "loops over all other racers and calls 8003526C on their duel object",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040E04",
+"name": "RaceManager_CheckTrapsOfOthers",
+"kind": "function",
+"confidence": "guess",
+"evidence": "loops over all other racers and calls 80034EC0 on their duel object",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040E78",
+"name": "RaceManager_FindFreeShot",
+"kind": "function",
+"confidence": "likely",
+"evidence": "scans the Shot pool at +0x44 (50 x 0x140) for an unused entry",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040EF0",
+"name": "RaceManager_GetActiveShot",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns pool entry i of +0x44 only when it is in use",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040F58",
+"name": "RaceManager_NextSerial",
+"kind": "function",
+"confidence": "likely",
+"evidence": "increments and returns counter +0xC4",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80040F70",
+"name": "RaceManager_FindRacerInCone",
+"kind": "function",
+"confidence": "likely",
+"evidence": "nearest racer inside an angle and distance limit, height difference below 10",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80041218",
+"name": "RaceManager_OnPlayerDown",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty function called from 80029DC0",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8004121C",
+"name": "RaceManager_GetMaxMonsterAttack",
+"kind": "function",
+"confidence": "guess",
+"evidence": "maximum of 8002A3B0 over all racers",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800412A0",
+"name": "RaceManager_GetFinishPlace",
+"kind": "function",
+"confidence": "guess",
+"evidence": "returns word at +0x11C + racer*4",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800412B0",
+"name": "RaceManager_UpdateLapTimeHud",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sends lap times from the ranking object to the HUD",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80041358",
+"name": "RaceManager_UpdateBestLapTime",
+"kind": "function",
+"confidence": "likely",
+"evidence": "compares lap time with +0x140 and plays sound 0x4F4 on a new record",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80041464",
+"name": "RaceManager_UpdateBestTotalTime",
+"kind": "function",
+"confidence": "likely",
+"evidence": "compares total time with +0x144 and the saved record",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8004152C",
+"name": "RaceManager_GetSetupFlag29",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns setup byte +0x29",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80041538",
+"name": "RaceManager_IsSummonCameraEnabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns setup byte +0x2A, checked before every summon camera start",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80041544",
+"name": "RaceManager_WorldToScreen",
+"kind": "function",
+"confidence": "likely",
+"evidence": "projects a world point with the view of a screen",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800416CC",
+"name": "RaceManager_GetMode",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns setup->mode, the value every mode switch in the race tests",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800416D8",
+"name": "RaceManager_StartSummonCamera",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches the camera of a human racer to the summon camera",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8004173C",
+"name": "RaceManager_ResetCameraMode",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets camera mode 0 for the racer",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80041774",
+"name": "RaceManager_StartScreenDarken",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets the per-view darken fields +0x2DE/+0x2E2/+0x2E8=120 frames",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800417B0",
+"name": "RaceManager_SetCutinHudVisible",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 80121A70 on HUD part +0x98 with 1 or 2; called by the commentary code",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800417D0",
+"name": "RaceManager_RequestNavi",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to RaceVoice_RequestNavi 800A3F5C on +0x48",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800417D8",
+"name": "RaceManager_GetCharacterId",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns setup racer entry character id (0x34 stride)",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800417EC",
+"name": "RaceManager_UpdateRace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 6 handler of the main race state table",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80042290",
+"name": "RaceManager_UpdateResultMenu",
+"kind": "function",
+"confidence": "likely",
+"evidence": "result menu after the race: replay, restart, leave",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80042510",
+"name": "RaceManager_UpdateActors",
+"kind": "function",
+"confidence": "likely",
+"evidence": "updates stage, racers, collision and HUD without race logic",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80042630",
+"name": "RaceManager_UpdateStageIntro",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 1 handler: stage fly-over before the race",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80042894",
+"name": "RaceManager_UpdateVsIntro",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 2 handler, uses c01_Start_Cam names",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80042DD4",
+"name": "RaceManager_UpdateStartCamera",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 3 handler, plays the scene animation cameras",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800433BC",
+"name": "RaceManager_UpdateTutorialMessage",
+"kind": "function",
+"confidence": "guess",
+"evidence": "handler for the tutorial text state",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800434BC",
+"name": "RaceManager_UpdateTutorialClear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "advances tutorial step +0x100 after a cleared step",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800436C0",
+"name": "RaceManager_UpdateFadeOut",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 0xE handler, jumps to the state in +0xCC",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80043C08",
+"name": "RaceManager_SetupResultRanking",
+"kind": "function",
+"confidence": "likely",
+"evidence": "builds the final order and points with the ranking point table 80244B58",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80043F68",
+"name": "RaceManager_CheckPause",
+"kind": "function",
+"confidence": "likely",
+"evidence": "pause button test, stores state in +0xD0, sound 0x4FE",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8004414C",
+"name": "RaceManager_ResetRace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "resets stage, racers, HUD, ranking and recorder",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800446EC",
+"name": "RaceManager_Finalize",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes every sub object; called from the destructor path",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80044A00",
+"name": "RaceManager_StartStageIntro",
+"kind": "function",
+"confidence": "likely",
+"evidence": "prepares state 1",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80044B64",
+"name": "RaceManager_StartVsIntro",
+"kind": "function",
+"confidence": "likely",
+"evidence": "prepares state 2, plays c01_Start_Cam",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80044D28",
+"name": "RaceManager_StartStartCamera",
+"kind": "function",
+"confidence": "likely",
+"evidence": "prepares state 3, reads ResAnmScn",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800452A8",
+"name": "RaceManager_SetupViewports",
+"kind": "function",
+"confidence": "likely",
+"evidence": "lays out 1, 2 or 4 player split screens",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80045AF0",
+"name": "RaceManager_DrawResult",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw handler for the race states",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80045D04",
+"name": "RaceManager_DrawVsIntro",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw handler for the VS intro",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800460EC",
+"name": "Racer_GetMatrix3CC",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies the 3x4 matrix at racer +0x3CC",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80046150",
+"name": "RaceManager_DrawStartCamera",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw handler for the start camera",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800463AC",
+"name": "RaceManager_DrawRace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw handler when the debug camera is active",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80046540",
+"name": "RaceManager_DrawTutorialMessage",
+"kind": "function",
+"confidence": "guess",
+"evidence": "draw handler before the start",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800466AC",
+"name": "RaceManager_DrawTutorialClear",
+"kind": "function",
+"confidence": "guess",
+"evidence": "draw handler for the end states",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80046818",
+"name": "RaceManager_SetupTutorialStep",
+"kind": "function",
+"confidence": "likely",
+"evidence": "places racer, monster and stage for the current tutorial step",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80046A94",
+"name": "RaceManager_StartRace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "enters the race state, starts music and recorder",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80046FAC",
+"name": "RaceManager_BeginFinishFade",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts fade with next state finish",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800470B4",
+"name": "RaceManager_BeginReplayFade",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts fade with next state replay",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80047204",
+"name": "RaceManager_StepFade",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steps fade counters +0x2D0..+0x2DC and the overlay alpha",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8004747C",
+"name": "RaceManager_UpdateIntroCamera",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies camera data of c01_Start_Cam animation to the view",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80047794",
+"name": "GenericSmallDtor_80047794",
+"kind": "function",
+"confidence": "guess",
+"evidence": "only deletes itself when the flag is positive; used by exception tables only",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800477D4",
+"name": "RaceManager_SetIntroRiderAnim",
+"kind": "function",
+"confidence": "likely",
+"evidence": "chooses a w99_c01_Player animation for a rider",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800478D0",
+"name": "RaceManager_CalcBattlePoints",
+"kind": "function",
+"confidence": "likely",
+"evidence": "fills the battle point lines of the result screen",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80047B8C",
+"name": "RaceManager_HideRacerHud",
+"kind": "function",
+"confidence": "likely",
+"evidence": "hides the HUD parts of one racer",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80047C58",
+"name": "RaceManager_UpdateCommentary",
+"kind": "function",
+"confidence": "likely",
+"evidence": "picks commentary lines from race order changes and events",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800482C0",
+"name": "RaceManager_SetHudStatusFlag14C",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets a bit in the racer status word at +0x14C",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800482F0",
+"name": "RaceManager_SetHudStatusFlag16C",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets a bit in the racer status word at +0x16C",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80048320",
+"name": "RaceManager_SetHudSetCardFlag",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets bits in the three set-card slots +0x18C",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80048358",
+"name": "RaceManager_SetHudHandFlag",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets bits in the six hand slots +0x1EC",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "80048390",
+"name": "RaceManager_SetHudCardNo",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the racer value at +0x2AC",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800483A0",
+"name": "RaceManager_FlushHudStatus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sends the collected status bits to the HUD and clears them",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8004854C",
+"name": "RaceManager_CheckNearGoal",
+"kind": "function",
+"confidence": "likely",
+"evidence": "compares goal distance and tells the commentary object",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "800486BC",
+"name": "CRacePlayerCtrl_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores vtable 802681A0 whose RTTI name is CRacePlayerCtrl",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "800486F8",
+"name": "CRacePlayerCtrl_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores racer number, pad, replay flag and recorder",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "8004872C",
+"name": "CRacePlayerCtrl_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "first virtual function in the CRacePlayerCtrl vtable, clears the timers",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80048758",
+"name": "CRacePlayerCtrl_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "second virtual function in the CRacePlayerCtrl vtable, reads and applies input",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "800487E4",
+"name": "CRacePlayerCtrl_SetReplay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the replay flag +0xC",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80048804",
+"name": "CRacePlayerCtrl_LockLookBack",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets +0x25",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80048810",
+"name": "CRacePlayerCtrl_ApplyDrive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "turns the input record into steer, throttle and brake of the racer",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80048998",
+"name": "CRacePlayerCtrl_ApplyCardCommands",
+"kind": "function",
+"confidence": "likely",
+"evidence": "turns buttons into card actions",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80048A6C",
+"name": "CRacePlayerCtrl_ReadPad",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads the pad through button table 80244CF8, records or plays back",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80048E7C",
+"name": "RaceResource_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears all file pointers and sets up gBikeParams",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "800491C8",
+"name": "RaceResource_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees every loaded file and gBikeParams",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "800498BC",
+"name": "RaceResource_SetRacers",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores bike and character ids and custom colours per racer",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "800499A0",
+"name": "RaceResource_AddAICardProfile",
+"kind": "function",
+"confidence": "likely",
+"evidence": "adds an entry to +0x57C (up to 7)",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "800499F4",
+"name": "RaceResource_SetLightStage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flag for the light stage model archive names",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "800499FC",
+"name": "RaceResource_SetSolidVersion",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flag for RaceCommonSolid.arc",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "80049A04",
+"name": "RaceResource_StartLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens EffectList.dat and sets load state",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "80049ABC",
+"name": "RaceResource_UpdateLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "load state machine 0..5 over all race archives",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A3B0",
+"name": "RaceResource_IsLoaded",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns state == 5",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A3C4",
+"name": "RaceResource_GetBikeModel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "bike model file slot +4",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A3DC",
+"name": "RaceResource_GetBikeTexture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "bike texture file slot +0x5A0",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A3F4",
+"name": "RaceResource_GetRiderModel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "rider model file slot +0x84",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A40C",
+"name": "RaceResource_GetRiderTexture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "rider texture file slot +0x5E0",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A424",
+"name": "RaceResource_GetStageModel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "StageModel_LZ.bin slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A42C",
+"name": "RaceResource_GetStageSky",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage sky file slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A444",
+"name": "RaceResource_GetStagePos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage position file slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A45C",
+"name": "RaceResource_GetStageArea",
+"kind": "function",
+"confidence": "proven",
+"evidence": "StageArea.txt slot and size",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A4C0",
+"name": "RaceResource_GetStageInfo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage info text slot and size",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A524",
+"name": "RaceResource_GetStageCam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage camera file slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A53C",
+"name": "RaceResource_GetRaceGuiFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "race GUI file slot +0x11C[i]",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A54C",
+"name": "RaceResource_GetRaceGuiFileSize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "size of the same slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A55C",
+"name": "RaceResource_GetMonsterModel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "monster model slot +0x2AC, per level of detail",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A574",
+"name": "RaceResource_GetMonsterModelSize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "size of the same slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A58C",
+"name": "RaceResource_GetMonsterTexture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "monster texture slot +0x620",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5A4",
+"name": "RaceResource_GetBikeShadow",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Shadow.brres slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5AC",
+"name": "RaceResource_GetDPoint",
+"kind": "function",
+"confidence": "proven",
+"evidence": "o00_Dpoint slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5B4",
+"name": "RaceResource_GetAPoint",
+"kind": "function",
+"confidence": "proven",
+"evidence": "o01_Apoint slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5BC",
+"name": "RaceResource_GetRaceGuiTexture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RaceGUITex slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5C4",
+"name": "RaceResource_GetIntroBase",
+"kind": "function",
+"confidence": "proven",
+"evidence": "w99_Base slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5E0",
+"name": "RaceResource_GetChrStartCam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "character start camera slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A5FC",
+"name": "RaceResource_GetStartCam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "start camera slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A618",
+"name": "RaceResource_GetGoalLine",
+"kind": "function",
+"confidence": "proven",
+"evidence": "o02_Gline slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A634",
+"name": "RaceResource_GetSummonCam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "summon camera slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A650",
+"name": "RaceResource_GetLensFlare",
+"kind": "function",
+"confidence": "proven",
+"evidence": "lens flare slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A66C",
+"name": "RaceResource_GetAICardReq",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AI card request file slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A684",
+"name": "RaceResource_GetAICardNG",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AI card NG list slot (monster, magic, trap)",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A6A4",
+"name": "RaceResource_GetAICardPriority",
+"kind": "function",
+"confidence": "proven",
+"evidence": ".apr file slot chosen by deck profile",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A6E4",
+"name": "RaceResource_GetAIDifficult",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AI difficulty file slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A6FC",
+"name": "RaceResource_GetAIDifficultSize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "size of the same slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A714",
+"name": "RaceResource_GetStageHit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage HIT file slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A71C",
+"name": "RaceResource_GetStagePath",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage .pth slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A734",
+"name": "RaceResource_GetStageAIPath",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage AI .pth slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A73C",
+"name": "RaceResource_GetStageOutlinePath",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stage left and right outline .pth slot",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A74C",
+"name": "RaceResource_GetBikeParam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates and parses BikeParam%02d.txt on demand into gBikeParams",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A7DC",
+"name": "RaceResource_GetCommonEffectHandle",
+"kind": "function",
+"confidence": "likely",
+"evidence": "maps card effect number through +0x524 to an effect handle",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A808",
+"name": "RaceResource_GetEffectHandle",
+"kind": "function",
+"confidence": "likely",
+"evidence": "effect handle table +0x51C",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A818",
+"name": "RaceResource_GetModelEffectFile",
+"kind": "function",
+"confidence": "likely",
+"evidence": "model effect table +0x53C with count check",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A844",
+"name": "RaceResource_GetEffectListEntry",
+"kind": "function",
+"confidence": "likely",
+"evidence": "entry of the effect list object",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004A850",
+"name": "RaceResource_LoadIndividualFiles",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds stage, bike, rider and monster paths and opens the files",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004D520",
+"name": "RaceResource_LoadArchives",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens MonsterH512_LZ, RaceGUI*_LZ, Effect_LZ, RaceCommon.arc, StageCom.arc",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004D7B4",
+"name": "RaceResource_UpdateArchiveLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "waits for the archives and mounts them",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8004D914",
+"name": "RaceRanking_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "constructor of the 0x224 byte object at RaceManager +0x2C",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004D92C",
+"name": "RaceRanking_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "destructor",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004D96C",
+"name": "RaceRanking_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores setup, stage, race",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004D97C",
+"name": "RaceRanking_SetTutorialStep",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores tutorial step pointer +0xC",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004D984",
+"name": "RaceRanking_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears laps, times, order",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DBEC",
+"name": "RaceRanking_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "selects the update function by game mode",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DCBC",
+"name": "RaceRanking_GetRacerAtPlace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads order table +0x174",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DCCC",
+"name": "RaceRanking_GetFinishTime",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads time table +0xD4",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DCDC",
+"name": "RaceRanking_GetPlace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads place table +0x194",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DCEC",
+"name": "RaceRanking_AddRetired",
+"kind": "function",
+"confidence": "likely",
+"evidence": "appends racer to +0x1B4, count +0x1D4",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DD08",
+"name": "RaceRanking_SetDecidedFlag400",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets flag 0x400 of a racer",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DD20",
+"name": "RaceRanking_GetTotalDistance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "lap count and course position turned into metres",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DE0C",
+"name": "RaceRanking_GetLapBonus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads +0x200",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DE1C",
+"name": "RaceRanking_GetCoursePosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads +0x54",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DE2C",
+"name": "RaceRanking_GetCourseDirection",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies direction vector +0x114",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DE50",
+"name": "RaceRanking_UpdateNormal",
+"kind": "function",
+"confidence": "likely",
+"evidence": "normal race: order and finish",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004DFC0",
+"name": "RaceRanking_UpdateSurvival",
+"kind": "function",
+"confidence": "likely",
+"evidence": "elimination race: last racer retires",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004E590",
+"name": "RaceRanking_UpdateTutorialGoal",
+"kind": "function",
+"confidence": "proven",
+"evidence": "switch over the step goal type (step +0xC2, table 802681C0)",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004E920",
+"name": "RaceRanking_UpdateTimeAttack",
+"kind": "function",
+"confidence": "likely",
+"evidence": "time attack: lap times and record",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004EA84",
+"name": "RaceRanking_UpdatePositions",
+"kind": "function",
+"confidence": "likely",
+"evidence": "course position, lap count and wrong way of every racer",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "8004F0C4",
+"name": "Stage_SplitKeyValue",
+"kind": "function",
+"confidence": "likely",
+"evidence": "splits a \"key: value\" text line",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004F1DC",
+"name": "ResNode_GetWorldTranslation",
+"kind": "function",
+"confidence": "likely",
+"evidence": "walks ResNode parents, asserts from g3d_resnode_ac.h",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004F4F4",
+"name": "ResNode_CalcWorldMtx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "multiplies the local matrices of the parent chain",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004F7F0",
+"name": "Stage_IsAreaVisibleCallback",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw callback, looks the model up in the visible area list",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004F85C",
+"name": "Stage_IsGoalLineVisibleCallback",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw callback, tests stage flag 0x100",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004F884",
+"name": "Stage_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores this in gStage and builds the matrix arrays",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004FAC8",
+"name": "Stage_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes models, hit, paths",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8004FF30",
+"name": "Stage_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds the stage from RaceResource files, area models by the name \"area\"",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80050994",
+"name": "Stage_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "resets draw and action points",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "800509F0",
+"name": "Stage_UpdatePoints",
+"kind": "function",
+"confidence": "likely",
+"evidence": "counts respawn timers and animates points",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80050A8C",
+"name": "Stage_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws sky, areas, points and goal line",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80050C5C",
+"name": "Stage_DrawLensFlare",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to lens flare object +0x2918",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80050C80",
+"name": "Stage_CheckHit",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to HitGroup_Check",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80050C8C",
+"name": "Stage_GetGridPosition",
+"kind": "function",
+"confidence": "proven",
+"evidence": "reads nodes grid01.. and start01.. of the position model",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "800511F4",
+"name": "Stage_ApplySceneAnim",
+"kind": "function",
+"confidence": "likely",
+"evidence": "light, fog and camera from the scene animation, g3d_fog.h asserts",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051878",
+"name": "GenericSmallDtor_80051878",
+"kind": "function",
+"confidence": "guess",
+"evidence": "only deletes itself; used by exception tables only",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "800518B8",
+"name": "Stage_FindCoursePosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "nearest course segment and fraction for a point",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051C28",
+"name": "Stage_GetCourseSegmentCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "point count / 3 of the course path",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051C74",
+"name": "Stage_GetCoursePoint",
+"kind": "function",
+"confidence": "likely",
+"evidence": "evaluates the course spline at a position",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051D1C",
+"name": "Stage_GetCourseDistance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "distance in metres for a course position",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051EB0",
+"name": "Stage_GetCourseLength",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns +0x2900",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051EB8",
+"name": "Stage_GetGoalDistance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns +0x2908",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80051EC0",
+"name": "Stage_CheckDrawPointHit",
+"kind": "function",
+"confidence": "likely",
+"evidence": "racer box against draw points, 300 frame respawn",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8005210C",
+"name": "Stage_GetDrawPointPosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies +0x468[i]",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052158",
+"name": "Stage_IsDrawPointActive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests +0xB70[i]",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052190",
+"name": "Stage_CheckActionPointHit",
+"kind": "function",
+"confidence": "likely",
+"evidence": "racer box against action points",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "800523DC",
+"name": "Stage_SetGoalLinePosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "drops the goal line on the ground with a hit ray",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "800524C8",
+"name": "Stage_UpdateVisibleAreas",
+"kind": "function",
+"confidence": "proven",
+"evidence": "finds the area box of the camera and rebuilds the visible list",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052C70",
+"name": "Stage_GetAreaVisibleList",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns row of +0x10EC or +0x17F4",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052C98",
+"name": "Stage_GetBikeColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns +0x290C + i*3, filled by the BikeColor parser",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052CAC",
+"name": "Stage_GetGoalPost",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns +0x444 or +0x450",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052CEC",
+"name": "Stage_InitGoal",
+"kind": "function",
+"confidence": "likely",
+"evidence": "start_l/start_r nodes, goal position and direction",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80052FD4",
+"name": "Stage_InitDrawPoints",
+"kind": "function",
+"confidence": "likely",
+"evidence": "positions and matrices of draw points",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80053534",
+"name": "Stage_InitActionPoints",
+"kind": "function",
+"confidence": "likely",
+"evidence": "positions and matrices of action points",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80053A98",
+"name": "Stage_InitAreas",
+"kind": "function",
+"confidence": "likely",
+"evidence": "area boxes from the model nodes",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80053E54",
+"name": "Stage_ParseStageArea",
+"kind": "function",
+"confidence": "proven",
+"evidence": "parser for StageArea.txt",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "800542C4",
+"name": "Stage_ParseStageInfo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "parser for the stage info text",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8005471C",
+"name": "Stage_InitSoundAreas",
+"kind": "function",
+"confidence": "likely",
+"evidence": "builds the ten sound areas at +0x2600 from tables 8024EA60/8024EB30",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054B28",
+"name": "Stage_SetLensFlareEnabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets or clears flag 0x400 in +0x28FC",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054B50",
+"name": "Stage_SetViewCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +0x291C",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054B68",
+"name": "Stage_RegisterSoundAreas",
+"kind": "function",
+"confidence": "likely",
+"evidence": "gives the ten sound areas to the sound manager",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054BE0",
+"name": "Stage_ParseBikeColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "parser for the bike colour text",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054C88",
+"name": "Stage_CalcCourseLengths",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sums spline segment lengths",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054EE8",
+"name": "RaceAI_CompareSide",
+"kind": "function",
+"confidence": "guess",
+"evidence": "qsort callback comparing float +0x58, passed by 8005750C",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "80054F0C",
+"name": "CRaceAICtrl_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores vtable 802682E0 whose RTTI name is CRaceAICtrl",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80054F54",
+"name": "CRaceAICtrl_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "empty",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80054F58",
+"name": "CRaceAICtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores race, stage, paths and AI data",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005509C",
+"name": "CRaceAICtrl_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "first virtual function in the CRaceAICtrl vtable",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80055234",
+"name": "CRaceAICtrl_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "second virtual function in the CRaceAICtrl vtable",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80055298",
+"name": "CRaceAICtrl_UpdateDrive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "combines steering parts, throttle and brake",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005562C",
+"name": "CRaceAICtrl_UpdateCards",
+"kind": "function",
+"confidence": "likely",
+"evidence": "card timers and card actions",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005574C",
+"name": "CRaceAICtrl_UpdateState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "caches position, speed and segment",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "800559F0",
+"name": "Racer_GetMatrix36C",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies the 3x4 matrix at racer +0x36C",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80055A54",
+"name": "CRaceAICtrl_UpdateTimersAndDifficulty",
+"kind": "function",
+"confidence": "likely",
+"evidence": "race phase and difficulty tier by place",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80055E80",
+"name": "CRaceAICtrl_CalcCourseSteer",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steering towards the lane point ahead on the AI path",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "800568C4",
+"name": "CRaceAICtrl_CheckCourseEdge",
+"kind": "function",
+"confidence": "likely",
+"evidence": "distance to the outline paths",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80056EF4",
+"name": "CRaceAICtrl_SteerToDrawPoint",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steers to draw points",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005750C",
+"name": "CRaceAICtrl_AvoidRacers",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sorts nearby racers and steers around them",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80059ADC",
+"name": "CRaceAICtrl_CalcThrottle",
+"kind": "function",
+"confidence": "proven",
+"evidence": "throttle from turn rate, distance tiers and speed limit",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80059EC0",
+"name": "CRaceAICtrl_CheckStuck",
+"kind": "function",
+"confidence": "likely",
+"evidence": "counts frames without movement",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80059FF4",
+"name": "CRaceAICtrl_ApplyDifficultyTune",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets speed and accel levels from the difficulty set",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005A0F0",
+"name": "CRaceAICtrl_SelectCardAction",
+"kind": "function",
+"confidence": "likely",
+"evidence": "chooses attack, play or discard",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005A294",
+"name": "CRaceAICtrl_TryMonsterAttack",
+"kind": "function",
+"confidence": "likely",
+"evidence": "searches a target and attacks",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005A7A4",
+"name": "CRaceAICtrl_TryPlayCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plays the hand card with the highest .apr priority total",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005AAA8",
+"name": "CRaceAICtrl_TryDiscardForDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "discards the lowest priority hand card to draw",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005AE88",
+"name": "CRaceAICtrl_SetAutoDrive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes byte +0x20 and forgets the course segment; called by the racer auto drive switch",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005AEA0",
+"name": "CRaceAICtrl_SetTemporary",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes byte +0x21 and forgets the course segment; called when a human racer gets AI for a short time",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005AEB8",
+"name": "CRaceAICtrl_DistanceToLine",
+"kind": "function",
+"confidence": "likely",
+"evidence": "point to line distance on the ground plane",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005B258",
+"name": "CRaceBikeCtrlBase_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores vtable 80268300 whose RTTI name is CRaceBikeCtrlBase",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005B270",
+"name": "CRaceBikeCtrlBase_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes itself; called for both controller types",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8005B2B0",
+"name": "G3dResource_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds a ResFile, assert from g3d_resfile_ac.h",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B358",
+"name": "G3dResource_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases and frees",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3C0",
+"name": "G3dResource_IsValid",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tests the stored pointer",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3D4",
+"name": "G3dResource_GetResMdlByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls the ResFile getter using group 3DModels(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3DC",
+"name": "G3dResource_GetResMdlByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls the ResFile getter using group 3DModels(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3E4",
+"name": "G3dResource_GetResAnmChrByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmChr(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3EC",
+"name": "G3dResource_GetResAnmChrByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmChr(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3F4",
+"name": "G3dResource_GetResAnmVisByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmVis(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B3FC",
+"name": "G3dResource_GetResAnmVisByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmVis(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B404",
+"name": "G3dResource_GetResAnmClrByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmClr(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B40C",
+"name": "G3dResource_GetResAnmClrByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmClr(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B414",
+"name": "G3dResource_GetResAnmTexPatByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmTexPat(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B41C",
+"name": "G3dResource_GetResAnmTexPatByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmTexPat(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B424",
+"name": "G3dResource_GetResAnmTexSrtByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmTexSrt(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B42C",
+"name": "G3dResource_GetResAnmTexSrtByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmTexSrt(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B434",
+"name": "G3dResource_GetResAnmShpByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmShp(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B43C",
+"name": "G3dResource_GetResAnmShpByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmShp(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B444",
+"name": "G3dResource_GetResAnmScnByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmScn(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B44C",
+"name": "G3dResource_GetResAnmScnByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmScn(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B454",
+"name": "G3dResource_GetResTexByIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group Textures(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B45C",
+"name": "G3dResource_GetResTexByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group Textures(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B464",
+"name": "G3dResource_GetResMdlNumEntries",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group 3DModels(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B46C",
+"name": "G3dResource_GetResAnmChrNumEntries",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmChr(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B474",
+"name": "G3dResource_GetResAnmClrNumEntries",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmClr(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B47C",
+"name": "G3dResource_GetResAnmScnNumEntries",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group AnmScn(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B484",
+"name": "G3dResource_GetResTexNumEntries",
+"kind": "function",
+"confidence": "proven",
+"evidence": "group Textures(NW4R)",
+"file": "game/graphics/g3d_resource.cpp"
+},
+{
+"addr": "8005B48C",
+"name": "SoundManager_Alloc",
+"kind": "function",
+"confidence": "likely",
+"evidence": "callback given to the sound system start, MEM2 allocation 80013B30 with align 0",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B494",
+"name": "SoundManager_AllocAligned",
+"kind": "function",
+"confidence": "likely",
+"evidence": "callback, jumps to the MEM2 allocation 80013B30 with caller align",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B498",
+"name": "SoundManager_Free",
+"kind": "function",
+"confidence": "likely",
+"evidence": "callback, jumps to the MEM2 free 80013B88",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B49C",
+"name": "SoundManager_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears gSoundManager",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B4A8",
+"name": "SoundVec3_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "empty element constructor for vector arrays",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B4AC",
+"name": "SoundManager_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0xF24 bytes and stores gSoundManager",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B4F0",
+"name": "SoundManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens sd_data/sd_us and clears all slots",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B968",
+"name": "SoundManager_Destroy",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes gSoundManager",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005B9B0",
+"name": "SoundManager_LoadGroup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads a sound group, stores +0x780",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005BA38",
+"name": "SoundManager_IsGroupLoaded",
+"kind": "function",
+"confidence": "likely",
+"evidence": "polls the group load",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005BAD8",
+"name": "SoundManager_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per frame update",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005BB0C",
+"name": "SoundManager_UpdateDistanceSounds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "volume of area sounds by listener distance",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005BF2C",
+"name": "SoundVec3_Copy",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies three floats",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005BF48",
+"name": "SoundVec3_Sub",
+"kind": "function",
+"confidence": "likely",
+"evidence": "subtracts two vectors",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005BF6C",
+"name": "SoundManager_UpdateEngineSounds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "engine sound volume and pitch for eight bikes",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005DA44",
+"name": "SoundManager_IsHandleSlotPlaying",
+"kind": "function",
+"confidence": "likely",
+"evidence": "status of the slot of a handle",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005DB40",
+"name": "SoundManager_StopAll",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stops all slots",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005DCC4",
+"name": "SoundManager_StopCategory",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stops slots with a category byte",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005DEDC",
+"name": "SoundManager_PauseAll",
+"kind": "function",
+"confidence": "likely",
+"evidence": "pauses all slots",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005DF94",
+"name": "SoundManager_ResumeAll",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the pause flag of all 96 slots, optionally keeps slots that were paused alone",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005E2C8",
+"name": "SoundManager_SetListenerCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores listener count and mode",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005E520",
+"name": "SoundManager_SetListener",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores listener matrix",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005E6A4",
+"name": "SoundManager_SetCategoryVolume",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes +0x784.. and updates playing slots",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005E828",
+"name": "SoundManager_PlayInSlot",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts a sound in a chosen slot",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005F0EC",
+"name": "SoundManager_Play3DInSlot",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts a positioned sound in a chosen slot",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005FB14",
+"name": "SoundManager_PrepareInSlot",
+"kind": "function",
+"confidence": "likely",
+"evidence": "prepares a sound without starting it",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8005FD54",
+"name": "SoundManager_AllocStreamPlayer",
+"kind": "function",
+"confidence": "likely",
+"evidence": "picks one of four stream players by priority",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80060BE4",
+"name": "SoundManager_Play",
+"kind": "function",
+"confidence": "likely",
+"evidence": "id, handle pointer, volume and pitch; 105 callers",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80060E10",
+"name": "SoundManager_Play3D",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same with a position",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8006108C",
+"name": "SoundManager_Stop",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stops a handle with fade frames",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "800612AC",
+"name": "SoundManager_IsPlaying",
+"kind": "function",
+"confidence": "likely",
+"evidence": "status test of a handle",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80061598",
+"name": "SoundManager_Prepare",
+"kind": "function",
+"confidence": "likely",
+"evidence": "prepares a handle",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80061794",
+"name": "SoundManager_StartPrepared",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts a prepared handle",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8006207C",
+"name": "SoundManager_GetStatus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns 0 none .. 3",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "800622CC",
+"name": "SoundManager_SetVolume",
+"kind": "function",
+"confidence": "likely",
+"evidence": "volume of a handle",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80062620",
+"name": "SoundManager_SetFxSend",
+"kind": "function",
+"confidence": "guess",
+"evidence": "maps 0 or 1 to byte 1 or 2 and stores it in slot byte +0x13; meaning open",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80062938",
+"name": "SoundManager_SetPosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "position of a handle",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80062C64",
+"name": "SoundManager_ClearLoopSounds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears 24 x 0x1C entries at +0x79C",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80062D84",
+"name": "SoundManager_ClearSoundAreas",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the area blocks at +0xB1C",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80062EC4",
+"name": "SoundManager_StartLoopSound",
+"kind": "function",
+"confidence": "likely",
+"evidence": "adds an entry to the loop table",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063140",
+"name": "SoundManager_StopLoopSound",
+"kind": "function",
+"confidence": "likely",
+"evidence": "removes an entry from the loop table",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063368",
+"name": "SoundManager_IsLoopSoundPlaying",
+"kind": "function",
+"confidence": "likely",
+"evidence": "searches the loop table",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8006365C",
+"name": "SoundManager_AddSoundArea",
+"kind": "function",
+"confidence": "likely",
+"evidence": "appends an area pointer",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "800636A8",
+"name": "SoundManager_SetSoundAreaListenerCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the count for area sounds",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063718",
+"name": "SoundManager_SetSoundAreaListenerEnable",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per listener flag",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063728",
+"name": "SoundManager_SetSoundAreaListenerPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per listener position",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8006374C",
+"name": "SoundManager_ResetEngineSounds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears 8 x 0x28 entries at +0xDE4",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063800",
+"name": "SoundManager_SetEngineListenerActive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes +0xDA5",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063810",
+"name": "SoundManager_SetEngineListenerPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes +0xDA8",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8006383C",
+"name": "SoundManager_SetEngineSound",
+"kind": "function",
+"confidence": "likely",
+"evidence": "fills one +0xDE4 entry",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063878",
+"name": "SoundManager_FindSoundArea",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests a point against the areas",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "80063A28",
+"name": "BikeEngine_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies torque, max rpm and gear ratios from BikeParam +0x108",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063A84",
+"name": "BikeEngine_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes itself",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063AC4",
+"name": "BikeEngine_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears rpm and gear",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063AEC",
+"name": "BikeEngine_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "throttle to rpm and torque",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063DA8",
+"name": "BikeEngine_GetWheelTorque",
+"kind": "function",
+"confidence": "likely",
+"evidence": "torque times gear ratio",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063DF0",
+"name": "BikeEngine_SetWheelSpeed",
+"kind": "function",
+"confidence": "likely",
+"evidence": "rpm from wheel speed",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063E30",
+"name": "BikeEngine_SyncRpm",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies wheel rpm to engine rpm",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063E3C",
+"name": "BikeEngine_SetReverse",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes +0x6C",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063E54",
+"name": "BikeEngine_GetTopGearRatio",
+"kind": "function",
+"confidence": "likely",
+"evidence": "ratio of the last gear",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063E90",
+"name": "BikeEngine_CalcRpmFactor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "rpm factor used to cap the throttle",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063F18",
+"name": "BikeEngine_SetMaxRpmRange",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores base and range of the maximum rpm",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063F5C",
+"name": "BikeEngine_SetSpeedLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "max rpm = base + k * level",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063FA0",
+"name": "BikeEngine_SetAccelLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "factor 0.6 + 1.2 * level / 20",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "80063FEC",
+"name": "BikeEngine_UpdateGear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "shifts gear by rpm",
+"file": "game/race/bike_engine.cpp"
+},
+{
+"addr": "800640A0",
+"name": "BikeWheel_CalcContactAxes",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forward and side axis on the ground normal",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "800643B0",
+"name": "BikeWheel_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "constructor",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80064478",
+"name": "BikeWheel_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "destructor",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "800644E0",
+"name": "BikeWheel_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears stroke and slip",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80064754",
+"name": "BikeWheel_UpdateSuspension",
+"kind": "function",
+"confidence": "likely",
+"evidence": "spring and damper force from the stroke",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80064A2C",
+"name": "BikeWheel_UpdateTire",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to the tyre force",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80064A38",
+"name": "BikeWheel_CalcTireForce",
+"kind": "function",
+"confidence": "likely",
+"evidence": "grip force from slip",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "8006549C",
+"name": "BikeWheel_GetWorldPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies the wheel position",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "800654AC",
+"name": "BikeWheel_GetGroundForce",
+"kind": "function",
+"confidence": "guess",
+"evidence": "sum of forces at the contact point",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "800655BC",
+"name": "BikeWheel_GetGroundRay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "start and end point for the ground hit ray",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80065728",
+"name": "BikeWheel_GetGripForce",
+"kind": "function",
+"confidence": "likely",
+"evidence": "largest side force",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "800657EC",
+"name": "BikeWheel_GetClampedStroke",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stroke between bound and rebound limits",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80065814",
+"name": "BikeWheel_SetHandlingLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "factor 0.8 + 0.6 * level / 20 in +0x148",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80065860",
+"name": "BikeWheel_GetStrokeRatio",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stroke divided by its limit",
+"file": "game/race/bike_wheel.cpp"
+},
+{
+"addr": "80065880",
+"name": "DebugCameraMove_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes itself; called by the debug menu destructor",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "800658C0",
+"name": "DebugCameraMove_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "pad input to camera move",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "80065EA4",
+"name": "DebugCameraMove_Orbit",
+"kind": "function",
+"confidence": "likely",
+"evidence": "rotates the camera around its target",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "80066284",
+"name": "DebugMenu_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "object that draws the strings DEBUG_MENU / DEBUG_CAMERA",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "800662F0",
+"name": "DebugMenu_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "selects camera or menu mode",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "80066378",
+"name": "DebugMenu_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "prints Continue, DebugCamera, Replay, FOV, CAM_Y ... table 80268350",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "800665F8",
+"name": "DebugMenu_UpdateMenu",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cursor and value changes of the same list",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "800669E8",
+"name": "RigidBody_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets identity and max speed 100",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066A3C",
+"name": "RigidBody_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "destructor",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066AB0",
+"name": "RigidBody_SetTimeStep",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores dt and its inverse",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066AC4",
+"name": "RigidBody_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "position and rotation, clears motion",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066CFC",
+"name": "RigidBody_ClearForces",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears force and torque",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066D54",
+"name": "RigidBody_AddForceAtPoint",
+"kind": "function",
+"confidence": "likely",
+"evidence": "inverse mass response at a point, used by the contact solver",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066F84",
+"name": "RigidBody_AddForce",
+"kind": "function",
+"confidence": "guess",
+"evidence": "vector add on +0x30",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066FA8",
+"name": "RigidBody_AddTorque",
+"kind": "function",
+"confidence": "guess",
+"evidence": "vector add on +0x5C",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80066FCC",
+"name": "RigidBody_Integrate",
+"kind": "function",
+"confidence": "likely",
+"evidence": "integrates speed, position and matrix, limits speed to +0xA8",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80067470",
+"name": "RigidBody_IntegrateRotation",
+"kind": "function",
+"confidence": "proven",
+"evidence": "angular velocity from torque and inertia, pitch and roll clamped to 30 degrees, rebuilds matrix",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80067664",
+"name": "RigidBody_GetMass",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns first float; used as mass in the contact formula m2/(m1+m2)",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "8006766C",
+"name": "RigidBody_GetPosition",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies +0x18",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "80067688",
+"name": "RigidBody_GetVelocity",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies +0x24",
+"file": "game/race/rigid_body.cpp"
+},
+{
+"addr": "800676A4",
+"name": "RaceHud_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears seven per-view and ten shared part pointers",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "80067744",
+"name": "RaceHud_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes every HUD part",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "80067968",
+"name": "RaceHud_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates all HUD parts, sets the 0.75 wide screen scale",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "80067D1C",
+"name": "RaceHud_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "second pass over all parts after creation",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "80067E04",
+"name": "RaceHud_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reset pass over all parts, called by RaceManager_ResetRace",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "80067EEC",
+"name": "RaceHud_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "update pass over all parts",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "80067FCC",
+"name": "RaceHud_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draw pass over all parts, reduced set when +0x9C is set",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "800680C4",
+"name": "RaceHud_ResetScale",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets the HUD scale vector to 1",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "800680E0",
+"name": "StageHit_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears nodes, allocates a 0x1F40 byte buffer",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068124",
+"name": "StageHit_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes node array and buffer",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800681AC",
+"name": "StageHit_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "relocates the HIT file: 0x28 header, vertices 0x1C, strips 8, boxes 0x40",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800682A4",
+"name": "StageHit_CheckRay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tries the last hit triangle first, then the box tree",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800683E0",
+"name": "HitGroup_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears count and pointer array",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800683F0",
+"name": "HitGroup_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the pointer array",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068458",
+"name": "HitGroup_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds an array of pointers to StageHit objects of 0x28 bytes",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800685C4",
+"name": "HitGroup_CheckRay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "nearest hit over all StageHit objects",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068728",
+"name": "HitGroup_CheckRays",
+"kind": "function",
+"confidence": "likely",
+"evidence": "runs HitGroup_CheckRay on an array of 0x48 byte rays",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "8006879C",
+"name": "HitNode_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty element constructor for the node array",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800687A0",
+"name": "HitNode_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "element destructor for the node array",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800687E0",
+"name": "HitNode_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "centre and half size from the file box",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068860",
+"name": "HitNode_LinkChildren",
+"kind": "function",
+"confidence": "proven",
+"evidence": "turns eight child indices at box +0x20 into pointers",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068938",
+"name": "HitNode_CheckRay",
+"kind": "function",
+"confidence": "proven",
+"evidence": "recursive ray test through strips and eight children",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068AAC",
+"name": "HitNode_IntersectsSegment",
+"kind": "function",
+"confidence": "proven",
+"evidence": "separating axis test of segment and box",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "80068C28",
+"name": "Hit_IntersectTriangle",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plane test and dominant axis projection of a triangle",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "800690FC",
+"name": "BikeCollider_ClipSegment",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clips a segment to the unit box with outcodes, returns t and normal",
+"file": "game/race/stage_hit.cpp"
+},
+{
+"addr": "8006937C",
+"name": "BikeCollider_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "constructor of the box and point collider",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "80069460",
+"name": "BikeCollider_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "destructor, deletes the ray array",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "800694F4",
+"name": "BikeCollider_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies the Coll block of BikeParam, makes one ray per collision point",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006963C",
+"name": "BikeCollider_SetPointOffset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "gives a vector to front or rear points (z sign, 0.1 limit)",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "80069724",
+"name": "BikeCollider_SetRigidBody",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +0xA4, later read as mass owner",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006972C",
+"name": "BikeCollider_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "resets points, partners and box at a matrix",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "80069904",
+"name": "BikeCollider_SetTransform",
+"kind": "function",
+"confidence": "likely",
+"evidence": "box matrix from offset and size, keeps the inverse of the last one",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "80069BE4",
+"name": "BikeCollider_ClearPointPartners",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the partner pointer of every point",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "80069C10",
+"name": "BikeCollider_MakeRays",
+"kind": "function",
+"confidence": "likely",
+"evidence": "ray per point from last to new position",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "80069E7C",
+"name": "BikeCollider_ApplyHits",
+"kind": "function",
+"confidence": "likely",
+"evidence": "moves hit points to the surface, sets the hit mask",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006A084",
+"name": "BikeCollider_RecheckStageHits",
+"kind": "function",
+"confidence": "likely",
+"evidence": "second stage test for points pushed by other bikes",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006A4E4",
+"name": "BikeCollider_CalcResponse",
+"kind": "function",
+"confidence": "likely",
+"evidence": "push out, impulse and friction from all hit points",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006AE94",
+"name": "BikeCollider_CalcBounds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "world min and max of the box, keeps the last one",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B28C",
+"name": "BikeCollider_FinishRays",
+"kind": "function",
+"confidence": "likely",
+"evidence": "scales the ray points back after the hit test",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B324",
+"name": "BikeCollider_GetSweptMin",
+"kind": "function",
+"confidence": "likely",
+"evidence": "min of last and new bounds, x and z",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B370",
+"name": "BikeCollider_GetSweptMax",
+"kind": "function",
+"confidence": "likely",
+"evidence": "max of last and new bounds, x and z",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B3BC",
+"name": "BikeCollider_CheckRaysAgainstBox",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests points of another bike against this box",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B7B4",
+"name": "BikeCollider_NotifyPartners",
+"kind": "function",
+"confidence": "likely",
+"evidence": "enters both bikes in each other's contact list",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B840",
+"name": "BikeCollider_GetContactRacerNo",
+"kind": "function",
+"confidence": "likely",
+"evidence": "racer number of the first contact, -1 when none",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B88C",
+"name": "BikeCollider_RemoveContact",
+"kind": "function",
+"confidence": "likely",
+"evidence": "removes contact i on both sides",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006B914",
+"name": "BikeCollider_CalcPairImpulse",
+"kind": "function",
+"confidence": "likely",
+"evidence": "impulse between two bikes from their masses",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BC04",
+"name": "BikeCollider_AddContact",
+"kind": "function",
+"confidence": "likely",
+"evidence": "four contact slots with a 60 frame life",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BD54",
+"name": "BikeBounds_CompareMinZ",
+"kind": "function",
+"confidence": "proven",
+"evidence": "qsort callback on the second float",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BD78",
+"name": "BikeBounds_CompareMinX",
+"kind": "function",
+"confidence": "proven",
+"evidence": "qsort callback on the first float",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BD9C",
+"name": "RaceCollision_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "two arrays of ten entries",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BE08",
+"name": "BikeBounds_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty element constructor of the bounds array",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BE0C",
+"name": "RaceCollision_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes both arrays",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BE94",
+"name": "RaceCollision_SetHitGroup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +8",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BE9C",
+"name": "RaceCollision_Clear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "count = 0",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BEA8",
+"name": "RaceCollision_Add",
+"kind": "function",
+"confidence": "likely",
+"evidence": "adds a collider with its pair and stage test flags",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006BF34",
+"name": "RaceCollision_Resolve",
+"kind": "function",
+"confidence": "likely",
+"evidence": "whole collision step for one frame",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006C154",
+"name": "RaceCollision_CheckPairs",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sweep and prune over z and x",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006C318",
+"name": "RaceCollision_CheckPair",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests two bikes in both directions",
+"file": "game/race/bike_collision.cpp"
+},
+{
+"addr": "8006C3C0",
+"name": "StagePathCurve_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "element constructor, clears three words",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "8006C3D4",
+"name": "StagePathCurve_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "element destructor",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "8006C414",
+"name": "StagePathCurve_GetSegment",
+"kind": "function",
+"confidence": "proven",
+"evidence": "four control points of segment i, wraps and can be reversed",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "8006C694",
+"name": "StagePathCurve_AddSegment",
+"kind": "function",
+"confidence": "proven",
+"evidence": "(i + n) modulo segment count",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "8006C6C8",
+"name": "StagePathCurve_FindNearest",
+"kind": "function",
+"confidence": "likely",
+"evidence": "nearest segment and fraction, full or local search",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "8006CA10",
+"name": "ReplayRecorder_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the four buffer pointers",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CA28",
+"name": "ReplayRecorder_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the buffers",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CAA0",
+"name": "ReplayRecorder_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "four buffers of 0x23280 bytes = 36000 records, random seed",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CB20",
+"name": "ReplayRecorder_NewSeed",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores a new random seed",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CB50",
+"name": "ReplayRecorder_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame 0, sets the random seed again",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CB60",
+"name": "ReplayRecorder_Advance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "next frame, stops at 0x8C9F",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CB94",
+"name": "ReplayRecorder_GetInput",
+"kind": "function",
+"confidence": "likely",
+"evidence": "address of the record of a pad in this frame",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CBB0",
+"name": "ReplayRecorder_RecordInput",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes the 4 byte record",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CBE0",
+"name": "ReplayRecorder_MarkEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the current frame as end",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CBEC",
+"name": "ReplayRecorder_IsAtEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "end <= frame",
+"file": "game/race/replay_recorder.cpp"
+},
+{
+"addr": "8006CC08",
+"name": "RaceMonster_LodCallback",
+"kind": "function",
+"confidence": "likely",
+"evidence": "finds the ScnRoot camera and returns 1 beyond distance 70",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006CCEC",
+"name": "RaceMonster_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears models, animations and effects, card -1",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006CDD0",
+"name": "RaceMonster_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes them",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006CFC0",
+"name": "RaceMonster_Init",
+"kind": "function",
+"confidence": "likely",
+"evidence": "allocates two model buffers per detail level, creates two effect objects",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006D090",
+"name": "RaceMonster_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "no card, state 0",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006D0F4",
+"name": "RaceMonster_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine 0..8 (table 80268388): summon, idle, attack, destroy, fade",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006D9FC",
+"name": "RaceMonster_UpdateEffects",
+"kind": "function",
+"confidence": "likely",
+"evidence": "gives matrix and model to both effect objects",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006DA68",
+"name": "RaceMonster_SetupDraw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "scale 0.1 matrix for the model of a view",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006DBB4",
+"name": "RaceMonster_DrawEffects",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 80099F1C on both effect objects",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006DC08",
+"name": "RaceMonster_ApplyCardEffects",
+"kind": "function",
+"confidence": "likely",
+"evidence": "runs the two effect entries of the field card for a timing",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006DEE8",
+"name": "RaceMonster_ApplyEffectsOfCard",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same for a given card id",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E1C0",
+"name": "RaceMonster_ApplyDamage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "subtracts from current life, enters state 5 at zero",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E2DC",
+"name": "RaceMonster_ReduceLife",
+"kind": "function",
+"confidence": "likely",
+"evidence": "subtracts without damage bonus, enters state 5 at zero",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E378",
+"name": "RaceMonster_Summon",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets the card, state 1 or synchro flag 0x10",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E4C0",
+"name": "RaceMonster_RequestRelease",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 7 fade, 30 frames, or later when summoning",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E51C",
+"name": "RaceMonster_RequestDestroy",
+"kind": "function",
+"confidence": "likely",
+"evidence": "destroys when idle, else sets flag 8",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E544",
+"name": "RaceMonster_SetNoSynchroFlag",
+"kind": "function",
+"confidence": "guess",
+"evidence": "sets flag 0x20, which skips the synchro test on the next summon",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E554",
+"name": "RaceMonster_StartIdle",
+"kind": "function",
+"confidence": "likely",
+"evidence": "idle effect and animation, state 3",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E670",
+"name": "RaceMonster_FadeOut",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 8, 30 frames",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E698",
+"name": "RaceMonster_StartAttack",
+"kind": "function",
+"confidence": "likely",
+"evidence": "idle to attack, returns 1, takes a new serial",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E7F4",
+"name": "RaceMonster_IsSummoned",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 3 or later",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E830",
+"name": "RaceMonster_IsIdle",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 3 and no summon in progress",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E864",
+"name": "RaceMonster_IsSynchro",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns flag 0x10 (card type 4 on type 3)",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E870",
+"name": "RaceMonster_IsDestroying",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 6",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E884",
+"name": "RaceMonster_IsDestroyPending",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 5",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E898",
+"name": "RaceMonster_GetCardSummonCost",
+"kind": "function",
+"confidence": "likely",
+"evidence": "card s16 +0x12, subtracted from speed counters on summon",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E8F0",
+"name": "RaceMonster_GetCardAttackCost",
+"kind": "function",
+"confidence": "likely",
+"evidence": "card s16 +0x14, compared with speed counters before an attack",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E90C",
+"name": "RaceMonster_GetAttackBonus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "current attack minus card s16 +8",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E934",
+"name": "RaceMonster_GetDefenseBonus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "current defence minus card s16 +0xA",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E95C",
+"name": "RaceMonster_GetLifeRatio",
+"kind": "function",
+"confidence": "likely",
+"evidence": "+0x19C / +0x19E",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E9A4",
+"name": "RaceMonster_GetMonsterType",
+"kind": "function",
+"confidence": "likely",
+"evidence": "card s16 +0xE",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E9C0",
+"name": "RaceMonster_GetCardType",
+"kind": "function",
+"confidence": "likely",
+"evidence": "card s16 +4",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E9DC",
+"name": "RaceMonster_GetCardLevel",
+"kind": "function",
+"confidence": "guess",
+"evidence": "card s16 +0xC, compared with level style conditions",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006E9F8",
+"name": "RaceMonster_GetPreviousCard",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns +0x190",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006EA00",
+"name": "RaceMonster_AddAttack",
+"kind": "function",
+"confidence": "likely",
+"evidence": "+0x1A0, clamped copy 0..9999",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006EA38",
+"name": "RaceMonster_AddDefense",
+"kind": "function",
+"confidence": "likely",
+"evidence": "+0x1A8, clamped copy 0..9999",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006EA70",
+"name": "RaceMonster_GetFrontPosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "point one radius in front of the monster",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006EB64",
+"name": "RaceMonster_GetFrontMatrix",
+"kind": "function",
+"confidence": "likely",
+"evidence": "matrix at the same point with extra angle",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006EC34",
+"name": "RaceMonster_GetCenterPosition",
+"kind": "function",
+"confidence": "likely",
+"evidence": "monster matrix times centre offset +0x130",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006ECE0",
+"name": "RaceMonster_IsFlag1D8Clear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests byte +0x1D8",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006ECF0",
+"name": "RaceMonster_SetFlag1D8",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets byte +0x1D8",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006ECFC",
+"name": "RaceMonster_UpdateMatrix",
+"kind": "function",
+"confidence": "likely",
+"evidence": "follows the racer, faces its direction",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006F0EC",
+"name": "RaceMonster_CreateModels",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads both detail models, finds Card, Head and Summon parts by name",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006FA28",
+"name": "RaceMonster_OnSummoned",
+"kind": "function",
+"confidence": "likely",
+"evidence": "runs the summon effects of the card",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006FBE8",
+"name": "RaceMonster_UpdateAnimBlend",
+"kind": "function",
+"confidence": "likely",
+"evidence": "blend weights over five frames",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006FD58",
+"name": "RaceMonster_StartDestroy",
+"kind": "function",
+"confidence": "likely",
+"evidence": "destroy effect and animation, state 6",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8006FED8",
+"name": "RaceMonster_DestroyModels",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes models, animations and effects",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "80070034",
+"name": "StagePath_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears three words",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "80070048",
+"name": "StagePath_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the curve array",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "800700B8",
+"name": "StagePath_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds one curve object per path of a .pth file",
+"file": "game/race/stage_path.cpp"
+},
+{
+"addr": "80070180",
+"name": "BikeParam_SplitLine",
+"kind": "function",
+"confidence": "proven",
+"evidence": "splits \"key: value\", skips spaces",
+"file": "game/race/bike_param.cpp"
+},
+{
+"addr": "8007029C",
+"name": "BikeParam_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x320 bytes and sets default values",
+"file": "game/race/bike_param.cpp"
+},
+{
+"addr": "800703C8",
+"name": "BikeParam_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes itself",
+"file": "game/race/bike_param.cpp"
+},
+{
+"addr": "80070408",
+"name": "BikeParam_Parse",
+"kind": "function",
+"confidence": "proven",
+"evidence": "line loop, skips lines that start with //",
+"file": "game/race/bike_param.cpp"
+},
+{
+"addr": "800704D0",
+"name": "BikeParam_ParseLine",
+"kind": "function",
+"confidence": "proven",
+"evidence": "compares 102 key names from MaxSteerAng to BackInt1Rev",
+"file": "game/race/bike_param.cpp"
+},
+{
+"addr": "80071B2C",
+"name": "CRaceCameraBase_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores vtable 802683B0 whose RTTI name is CRaceCameraBase",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "80071B88",
+"name": "CRaceCameraBase_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes itself; called by the destructors of the camera classes",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "80071BC8",
+"name": "CRaceCameraBase_SetRacer",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +8, later read as racer",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "80071BD0",
+"name": "CRaceCameraBase_SetStage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +4, later passed to Stage_UpdateVisibleAreas",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "80071BD8",
+"name": "CRaceCameraBase_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same values as the constructor",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "80071C28",
+"name": "CRaceCameraBase_ApplyToScreens",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies position, target, up, angle to five screens",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "80071F84",
+"name": "CRaceCameraBase_UpdateStageArea",
+"kind": "function",
+"confidence": "likely",
+"evidence": "calls Stage_UpdateVisibleAreas with camera or racer line",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "800720BC",
+"name": "SaveDataManager_NandCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores the NAND result in +0x234 of the object in the user data",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "800720C8",
+"name": "SaveDataManager_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0x254 bytes and stores gSaveDataManager",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072110",
+"name": "SaveDataManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state 0, 0x4000 byte copy buffer",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072168",
+"name": "SaveDataManager_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "switch over job +0xD0; creates SaveData.dat after the banner load",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "8007229C",
+"name": "SaveDataManager_StartCreate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads the banner textures, job 9",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072354",
+"name": "SaveDataManager_StartSave",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens SaveData.dat with access 2 (write), job 1",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "800723F8",
+"name": "SaveDataManager_StartLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens SaveData.dat with access 1 (read), job 2",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "800724A0",
+"name": "SaveDataManager_StartDelete",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes banner.bin, then SaveData.dat, job 4",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072530",
+"name": "SaveDataManager_GetStatus",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns +0x228",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072538",
+"name": "SaveDataManager_GetErrorKind",
+"kind": "function",
+"confidence": "proven",
+"evidence": "maps NAND error codes to 1..8",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "800725E8",
+"name": "SaveDataManager_Exists",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns 1 when SaveData.dat is found",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "8007261C",
+"name": "SaveDataManager_CheckFreeSpace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "file and banner size in 16 KB blocks, two inodes",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072750",
+"name": "SaveDataManager_CalcBlocks",
+"kind": "function",
+"confidence": "proven",
+"evidence": "(size + 0xF0A0) / 128 KB, rounded up",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "800727AC",
+"name": "SaveDataManager_StartBannerCheck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads banner textures, job 5",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072854",
+"name": "SaveDataManager_UpdateLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "read and close",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072A58",
+"name": "SaveDataManager_UpdateSave",
+"kind": "function",
+"confidence": "proven",
+"evidence": "write and close",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80072C2C",
+"name": "SaveDataManager_UpdateCreate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "safe open, write, close for save file and banner",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80073044",
+"name": "SaveDataManager_UpdateDelete",
+"kind": "function",
+"confidence": "proven",
+"evidence": "second delete step",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80073148",
+"name": "SaveDataManager_UpdateBannerCheck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "reads banner.bin and compares it with a new one",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "8007340C",
+"name": "SaveDataManager_UpdateBannerWrite",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes and writes banner.bin again",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "800736E0",
+"name": "SaveDataManager_BuildBanner",
+"kind": "function",
+"confidence": "proven",
+"evidence": "title text and textures into a 0xF0A0 byte banner",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80073814",
+"name": "FontMgr_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears font and texture lists",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80073880",
+"name": "FontMgr_Create",
+"kind": "function",
+"confidence": "likely",
+"evidence": "allocates 0x43B3C bytes and stores gFontMgr",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "800738C8",
+"name": "FontMgr_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads font11_LZ.bin, creates ResFont and TextWriter, wide screen scale 0.75",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80073AF0",
+"name": "FontMgr_PrintAligned",
+"kind": "function",
+"confidence": "likely",
+"evidence": "FontMgr_PrintAlignedZ with depth -0.39",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80073B08",
+"name": "FontMgr_PrintAlignedZ",
+"kind": "function",
+"confidence": "likely",
+"evidence": "adds text, then moves every new line to centre it",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80074978",
+"name": "FontMgr_Print",
+"kind": "function",
+"confidence": "likely",
+"evidence": "FontMgr_AddText with depth -0.39",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80074984",
+"name": "FontMgr_PrintRight",
+"kind": "function",
+"confidence": "likely",
+"evidence": "moves new lines left by the text width, depth -0.39",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80074A4C",
+"name": "FontMgr_PrintRightZ",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same with a given depth",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80074B0C",
+"name": "FontMgr_AddText",
+"kind": "function",
+"confidence": "likely",
+"evidence": "splits text in lines, line breaks, ruby and colour marks into the two line lists",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075AD8",
+"name": "GameData_Get",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns gGameData",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075AE0",
+"name": "TextWriter_CalcStringWidth",
+"kind": "function",
+"confidence": "proven",
+"evidence": "inlined asserts of TextWriterBase.h, strlen, then the length version",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075D04",
+"name": "FontMgr_SetLine",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes position, scale and colour of a base or ruby line",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075D5C",
+"name": "FontMgr_CountChars",
+"kind": "function",
+"confidence": "proven",
+"evidence": "counts characters, a two byte character counts once",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075DBC",
+"name": "FontMgr_CountBytes",
+"kind": "function",
+"confidence": "proven",
+"evidence": "counts bytes, a two byte character counts twice",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075E1C",
+"name": "FontMgr_MoveTrailingChar",
+"kind": "function",
+"confidence": "likely",
+"evidence": "moves a character that may not end a line to the next line",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80075F90",
+"name": "FontMgr_CheckLineBreakRule",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Shift-JIS tables: 0 may not start a line, 1 may not end a line, -1 free",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "8007621C",
+"name": "FontMgr_Flush",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws all collected lines with nw4r TextWriter, frees and clears the lists",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "80244578",
+"name": "sIntroRiderAnimNames",
+"kind": "data",
+"confidence": "proven",
+"evidence": "w99_c01_Player..., 128 byte stride",
+"file": "game/race/race_main.cpp"
+},
+{
+"addr": "802448F8",
+"name": "sStartCamNames",
+"kind": "data",
+"confidence": "proven",
+"evidence": "c01_Start_Cam..., 32 byte stride",
+"file": "game/race/race_main.cpp"
+},
+{
+"addr": "80244B58",
+"name": "sRankingPoints",
+"kind": "data",
+"confidence": "likely",
+"evidence": "20,15,12,10,8,5 ... read by RaceManager_SetupResultRanking",
+"file": "game/race/race_main.cpp"
+},
+{
+"addr": "80244CF8",
+"name": "sControllerButtonTable",
+"kind": "data",
+"confidence": "likely",
+"evidence": "0x20 bytes per controller type, read by CRacePlayerCtrl_ReadPad",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "80244D60",
+"name": "sRaceFilePaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "/Stage01/ and bike, rider, monster paths",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8024CF28",
+"name": "sMonsterArchivePaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "/Monster/MonsterH512_LZ...",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8024CFE8",
+"name": "sRaceGuiArchivePaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "/RaceGUI/RaceGUIStory_LZ...",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8024D168",
+"name": "sRaceResourceStrings",
+"kind": "data",
+"confidence": "proven",
+"evidence": "/Card/Debug/EffectList.dat and other file names",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "8024E660",
+"name": "sGridNodeNames",
+"kind": "data",
+"confidence": "proven",
+"evidence": "grid01... node names",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8024E860",
+"name": "sStartNodeNames",
+"kind": "data",
+"confidence": "proven",
+"evidence": "start01... node names",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8024EA60",
+"name": "sStageSoundAreaIds",
+"kind": "data",
+"confidence": "likely",
+"evidence": "sound ids per stage read by Stage_InitSoundAreas",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8024EB30",
+"name": "sStageSoundAreaRadius",
+"kind": "data",
+"confidence": "likely",
+"evidence": "floats 120, 30 ... read by Stage_InitSoundAreas",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8024EB64",
+"name": "sStageStrings",
+"kind": "data",
+"confidence": "proven",
+"evidence": "area, Eff, start_l, start_r",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "8024EC00",
+"name": "sAICardCooldowns",
+"kind": "data",
+"confidence": "likely",
+"evidence": "six frame counts read by the AI card functions",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "8024EDB8",
+"name": "sSoundDataPath",
+"kind": "data",
+"confidence": "proven",
+"evidence": "sd_data/sd_us",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "8024EE48",
+"name": "sMonsterAnimNames",
+"kind": "data",
+"confidence": "proven",
+"evidence": "Summon... read by RaceMonster_CreateModels",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "8024F2A0",
+"name": "sBikeParamKeys",
+"kind": "data",
+"confidence": "proven",
+"evidence": "102 key names and the scan format",
+"file": "game/race/bike_param.cpp"
+},
+{
+"addr": "8024F788",
+"name": "sSaveDataFileName",
+"kind": "data",
+"confidence": "proven",
+"evidence": "SaveData.dat",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "8024F7C8",
+"name": "sBannerFileName",
+"kind": "data",
+"confidence": "proven",
+"evidence": "banner.bin",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "8024F808",
+"name": "sBannerTexturePaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "/SaveData/banner.tpl and a second path",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "8024FA20",
+"name": "sFontPath",
+"kind": "data",
+"confidence": "proven",
+"evidence": "/DebugFont/font11_LZ.bin",
+"file": "game/system/font_mgr.cpp"
+},
+{
+"addr": "802680D0",
+"name": "jumptable_RaceManager_Update",
+"kind": "data",
+"confidence": "likely",
+"evidence": "used by the update function 8003DF8C",
+"file": "game/race/race_main.cpp"
+},
+{
+"addr": "80268110",
+"name": "jumptable_RaceManager_Draw",
+"kind": "data",
+"confidence": "likely",
+"evidence": "used by the draw dispatcher 8003F540",
+"file": "game/race/race_main.cpp"
+},
+{
+"addr": "80268140",
+"name": "jumptable_RaceManager_SetIntroRiderAnim",
+"kind": "data",
+"confidence": "proven",
+"evidence": "only used by 800477D4",
+"file": "game/race/race_main.cpp"
+},
+{
+"addr": "802681A0",
+"name": "CRacePlayerCtrl_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRacePlayerCtrl",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "802681C0",
+"name": "jumptable_RaceRanking_UpdateTutorialGoal",
+"kind": "data",
+"confidence": "proven",
+"evidence": "only used by 8004E590",
+"file": "game/race/race_ranking.cpp"
+},
+{
+"addr": "802682E0",
+"name": "CRaceAICtrl_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRaceAICtrl",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80268300",
+"name": "CRaceBikeCtrlBase_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRaceBikeCtrlBase",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "80268350",
+"name": "sDebugMenuLabels",
+"kind": "data",
+"confidence": "proven",
+"evidence": "pointers to Continue, DebugCamera, Replay, FOV ...",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "8026837C",
+"name": "sDebugMenuTitles",
+"kind": "data",
+"confidence": "proven",
+"evidence": "pointers to DEBUG_MENU and DEBUG_CAMERA",
+"file": "game/race/debug_camera.cpp"
+},
+{
+"addr": "80268388",
+"name": "jumptable_RaceMonster_Update",
+"kind": "data",
+"confidence": "proven",
+"evidence": "only used by 8006D0F4",
+"file": "game/race/race_monster.cpp"
+},
+{
+"addr": "802683B0",
+"name": "CRaceCameraBase_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRaceCameraBase",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "802683C0",
+"name": "jumptable_SaveDataManager_Update",
+"kind": "data",
+"confidence": "proven",
+"evidence": "only used by 80072168",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "802683E8",
+"name": "jumptable_SaveDataManager_UpdateLoad",
+"kind": "data",
+"confidence": "proven",
+"evidence": "only used by 80072854",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80268420",
+"name": "jumptable_SaveDataManager_UpdateCreate",
+"kind": "data",
+"confidence": "proven",
+"evidence": "only used by 80072C2C",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "80268448",
+"name": "sSaveBannerText",
+"kind": "data",
+"confidence": "proven",
+"evidence": "UTF-16 banner titles, ends with Yu-Gi-Oh! 5D's WB / Save Data",
+"file": "game/system/save_data.cpp"
+},
+{
+"addr": "802A68F0",
+"name": "gBikeParams",
+"kind": "data",
+"confidence": "proven",
+"evidence": "eight BikeParam pointers filled by RaceResource_GetBikeParam",
+"file": "game/race/race_resource.cpp"
+},
+{
+"addr": "802A6910",
+"name": "gRaceHudScale",
+"kind": "data",
+"confidence": "likely",
+"evidence": "0.75,1,1 in wide screen",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "803B11C8",
+"name": "CRacePlayerCtrl_typeinfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "name pointer to CRacePlayerCtrl, base list",
+"file": "game/race/race_player_ctrl.cpp"
+},
+{
+"addr": "803B11D0",
+"name": "CRaceBikeCtrlBase_typeinfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "name pointer to CRaceBikeCtrlBase",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "803B11E8",
+"name": "CRaceAICtrl_typeinfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "name pointer to CRaceAICtrl, base list",
+"file": "game/race/race_ai_ctrl.cpp"
+},
+{
+"addr": "803B1208",
+"name": "CRaceCameraBase_typeinfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "name pointer to CRaceCameraBase",
+"file": "game/race/race_camera_base.cpp"
+},
+{
+"addr": "803B1F10",
+"name": "gStage",
+"kind": "data",
+"confidence": "proven",
+"evidence": "set by Stage_ctor, read by the draw callbacks",
+"file": "game/race/stage.cpp"
+},
+{
+"addr": "803B1F18",
+"name": "gSoundManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "set by SoundManager_Create",
+"file": "game/system/sound_manager.cpp"
+},
+{
+"addr": "803B1F28",
+"name": "gRaceHudWideOffset",
+"kind": "data",
+"confidence": "likely",
+"evidence": "30 in wide screen, else 0",
+"file": "game/race/race_hud.cpp"
+},
+{
+"addr": "803B1F30",
+"name": "gSaveDataManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "set by SaveDataManager_Create",
+"file": "game/system/save_data.cpp"
+}
+]

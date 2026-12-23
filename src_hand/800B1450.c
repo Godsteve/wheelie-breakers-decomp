@@ -1,0 +1,92 @@
+typedef struct AITestCondition {
+    u16 unk0;
+    u8 test;       /* 0x2 index in sAIConditionTests */
+    u8 kind;       /* 0x3 */
+    u16 comparator; /* 0x4 index in sAIComparators */
+    u16 value;     /* 0x6 */
+    u16 unk8;
+} AITestCondition;
+
+typedef struct AITestContext {
+    void *unk0[4];
+    void *racer;      /* 0x10 the racer that decides */
+    void *duel;       /* 0x14 its RacerDuel */
+    void *racers[8];  /* 0x18 */
+    s32 racerCount;   /* 0x38 */
+    s32 unk3C;
+    s32 unk40;
+    f32 unk44[4];
+} AITestContext;
+
+typedef struct AITargets {
+    void *racers[8]; /* 0x00 */
+    s32 count;       /* 0x20 */
+    s32 needed;      /* 0x24 how many must pass; negative: only the racer itself may pass */
+} AITargets;
+
+extern s32 (*sAIComparators[])(s32 a, s32 b);
+s16 Racer_GetDCounter(void *racer);
+extern void *gCardInfo;
+
+typedef struct CardRecord {
+    u16 number; /* 0x0 */
+    u16 kind;   /* 0x2 0 monster */
+    u16 index;  /* 0x4 */
+} CardRecord;
+
+typedef struct MonsterRecord {
+    u8 unk0[0x12];
+    s16 cost; /* 0x12 D counters needed */
+} MonsterRecord;
+
+CardRecord *CardInfo_GetCard(void *info, s32 card);
+MonsterRecord *CardInfo_GetMonster(void *info, s32 index);
+
+/* Condition test on the D counter. Kind 0 compares the counters of the chosen riders with a value; kind 1
+ * compares the racer's own counter with the cost of the monster card in question. Returns 1 when the condition
+ * holds. */
+s32 AIPriority_TestDCounter(AITestContext *context, const AITestCondition *condition, AITargets *targets, s32 card) {
+    s32 hits = 0;
+    s32 i;
+
+    switch (condition->kind) {
+    case 0:
+        /* At least 'needed' of the chosen riders must pass the test. */
+        if (targets->needed >= 0) {
+            for (i = 0; i < targets->count; i++) {
+                if (sAIComparators[condition->comparator](Racer_GetDCounter(targets->racers[i]), condition->value)) {
+                    hits++;
+                    if (targets->needed <= hits) {
+                        return 1;
+                    }
+                }
+            }
+        /* A negative number means: the racer passes and none of the chosen riders does. */
+        } else {
+            if (sAIComparators[condition->comparator](Racer_GetDCounter(context->racer), condition->value)) {
+                for (i = 0; i < targets->count; i++) {
+                    if (sAIComparators[condition->comparator](Racer_GetDCounter(targets->racers[i]), condition->value)) {
+                        return 0;
+                    }
+                }
+                return 1;
+            }
+        }
+        break;
+    case 1: {
+        void *info = gCardInfo;
+        CardRecord *record = CardInfo_GetCard(info, card);
+
+        /* 0 is a monster card. */
+        if (record->kind == 0) {
+            MonsterRecord *monster = CardInfo_GetMonster(info, record->index);
+
+            if (sAIComparators[condition->comparator](Racer_GetDCounter(context->racer), monster->cost)) {
+                return 1;
+            }
+        }
+        break;
+    }
+    }
+    return 0;
+}

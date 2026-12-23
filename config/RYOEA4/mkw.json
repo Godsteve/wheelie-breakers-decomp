@@ -1,0 +1,8 @@
+[
+"mkw/lib/rvl/mtx/rvlVec.c",
+"mkw/lib/egg/core/eggVideo.cpp",
+"mkw/lib/nw4r/ut/ut_dvdLockedFileStream.cpp",
+"mkw/lib/nw4r/g3d/g3d_camera.cpp",
+"mkw/lib/nw4r/math/mathTriangular.cpp",
+"mkw/lib/nw4r/math/mathTypes.cpp"
+]

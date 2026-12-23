@@ -1,0 +1,97 @@
+/* wb-flags: -lang=c++ -inline auto -ipa file -Cpp_exceptions off -fp_contract off -use_lmw_stmw off -sdata 0 -sdata2 0 */
+struct GXColor {
+    u8 r, g, b, a;
+};
+
+namespace nw4hbm {
+namespace ut {
+/* An RGBA colour that can also be read and written as one 32-bit number. */
+struct Color : public GXColor {
+    Color() { ToU32ref() = 0xFFFFFFFF; }
+    Color(u32 value) { ToU32ref() = value; }
+    Color(const GXColor& color) { ToU32ref() = *(const u32*)&color; }
+    ~Color() {}
+
+    Color& operator=(u32 value) {
+        ToU32ref() = value;
+        return *this;
+    }
+    Color& operator=(const GXColor& color) { return *this = *(const u32*)&color; }
+
+    u32& ToU32ref() { return *(u32*)this; }
+    const u32& ToU32ref() const { return *(const u32*)this; }
+    operator u32() const { return ToU32ref(); }
+};
+
+class Font;
+
+struct VEC2 {
+    f32 x, y;
+};
+struct VEC3 {
+    f32 x, y, z;
+};
+
+/* Draws single characters and remembers the cursor, the colours and the scale. */
+class CharWriter {
+public:
+    /* Direction in which the text colour changes. */
+    enum GradationMode { GRADMODE_NONE, GRADMODE_H, GRADMODE_V };
+
+    /* Colours that black and white of the font picture are turned into. */
+    struct ColorMapping {
+        Color min;
+        Color max;
+    };
+    /* Colours of the four corners: left/right, up/down. */
+    struct VertexColor {
+        Color lu, ru;
+        Color ld, rd;
+    };
+    struct TextColor {
+        Color start;
+        Color end;
+        int gradationMode;
+    };
+    struct TextureFilter {
+        int atSmall;
+        int atLarge;
+    };
+
+    void SetTextColor(Color color);
+    void UpdateVertexColor();
+
+    /* 0x00 */ ColorMapping mColorMapping;
+    /* 0x08 */ VertexColor mVertexColor;
+    /* 0x18 */ TextColor mTextColor;
+    /* 0x24 */ VEC2 mScale;
+    /* 0x2C */ VEC3 mCursorPos;
+    /* 0x38 */ TextureFilter mFilter;
+    /* 0x40 */ u8 unk40[2];
+    /* 0x42 */ u8 mAlpha;
+    /* 0x43 */ bool mIsWidthFixed;
+    /* 0x44 */ f32 mFixedWidth;
+    /* 0x48 */ const Font* mFont;
+};
+
+/* Works out the colours of the four corners from the text colour and the gradation direction. */
+inline void CharWriter::UpdateVertexColor() {
+    mVertexColor.lu = mTextColor.start;
+    mVertexColor.ru = mTextColor.gradationMode != GRADMODE_H ? mTextColor.start : mTextColor.end;
+    mVertexColor.ld = mTextColor.gradationMode != GRADMODE_V ? mTextColor.start : mTextColor.end;
+    mVertexColor.rd = mTextColor.gradationMode == GRADMODE_NONE ? mTextColor.start : mTextColor.end;
+
+    /* the transparency of the whole writer is mixed in last */
+    mVertexColor.lu.a = mVertexColor.lu.a * mAlpha / 255;
+    mVertexColor.ru.a = mVertexColor.ru.a * mAlpha / 255;
+    mVertexColor.ld.a = mVertexColor.ld.a * mAlpha / 255;
+    mVertexColor.rd.a = mVertexColor.rd.a * mAlpha / 255;
+}
+
+/* Sets the text colour; with a gradation this is the colour it starts with. */
+void CharWriter::SetTextColor(Color color) {
+    mTextColor.start = color;
+    UpdateVertexColor();
+}
+} // namespace ut
+} // namespace nw4hbm

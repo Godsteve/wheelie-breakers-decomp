@@ -1,0 +1,5290 @@
+[
+{
+"addr": "80013260",
+"name": "main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "entry called by runtime start, creates and runs the system object",
+"file": "game/system/main.cpp"
+},
+{
+"addr": "80013294",
+"name": "MemHeap_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets start, size, id and one free block with magic 0x1E240",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "8001331C",
+"name": "MemHeap_ProcessFrees",
+"kind": "function",
+"confidence": "proven",
+"evidence": "takes pending blocks and merges free neighbours",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013514",
+"name": "MemHeap_Alloc",
+"kind": "function",
+"confidence": "proven",
+"evidence": "best-fit lookup, splits block, marks it used",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "800136B8",
+"name": "MemHeap_Free",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets block state 2 and queues it on the pending list",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "800136DC",
+"name": "MemHeap_GetBlock",
+"kind": "function",
+"confidence": "proven",
+"evidence": "reads block pointer stored at user pointer - 4",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "800136E4",
+"name": "Memory_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds two heaps from OSGetMEM1/MEM2 arenas, ids 1000 and 2000",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "800137CC",
+"name": "Memory_ProcessFrees",
+"kind": "function",
+"confidence": "proven",
+"evidence": "runs MemHeap_ProcessFrees on both heaps each frame",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013800",
+"name": "Memory_GetUsedMEM1",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns used bytes of the first heap",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013810",
+"name": "Memory_GetAllocator",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns 802A4DE0, passed as MEMAllocator to g3d constructors",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "8001381C",
+"name": "Memory_AllocMEM1",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates from heap 1000",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013868",
+"name": "operator_new",
+"kind": "function",
+"confidence": "proven",
+"evidence": "(size, useMEM2), 356 callers, always followed by a constructor",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "800138E0",
+"name": "operator_new_array",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same body as operator_new, used for arrays",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013958",
+"name": "operator_delete",
+"kind": "function",
+"confidence": "proven",
+"evidence": "called from all deleting destructors when flag > 0",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "800139F8",
+"name": "operator_delete_array",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same body as operator_delete, used for arrays",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013A98",
+"name": "Memory_AllocMEM2",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates from heap 2000",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013AE4",
+"name": "Memory_FreeMEM2",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees to heap 2000",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013B30",
+"name": "Memory_AllocAlignedMEM2",
+"kind": "function",
+"confidence": "proven",
+"evidence": "heap 2000 with alignment argument",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013B88",
+"name": "Memory_FreeMEM2Callback",
+"kind": "function",
+"confidence": "likely",
+"evidence": "only referenced through a callback table",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013BD0",
+"name": "MemAllocator_Alloc",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot 0 of the allocator function table 803B2980",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013C4C",
+"name": "MemAllocator_Free",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot 1 of the allocator function table 803B2980",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013CC0",
+"name": "__sinit_memory_cpp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "static initialiser of the heap objects",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013D38",
+"name": "MemHeap_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deleting destructor, destroys the block tree at +1C",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "80013E00",
+"name": "MemTree_InsertNode",
+"kind": "function",
+"confidence": "likely",
+"evidence": "plain ordered insert before the colour fix-up",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "80013E68",
+"name": "MemTree_RemoveNode",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tree node removal with fix-up call",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "8001415C",
+"name": "MemTree_InsertFixup",
+"kind": "function",
+"confidence": "proven",
+"evidence": "red-black insert rotations and recolouring",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "800143D0",
+"name": "MemTree_FindEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "walks down one side of the tree",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "80014428",
+"name": "MemTree_RemoveFixup",
+"kind": "function",
+"confidence": "proven",
+"evidence": "red-black delete rotations and recolouring",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "800147FC",
+"name": "MemTree_Check",
+"kind": "function",
+"confidence": "guess",
+"evidence": "recursive walk with no visible effect",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "800149E4",
+"name": "MemTree_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears root",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "800149F0",
+"name": "MemTree_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deleting destructor called by MemHeap_dtor",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "80014A30",
+"name": "MemTree_Insert",
+"kind": "function",
+"confidence": "proven",
+"evidence": "insert by size plus fix-up",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "80014C54",
+"name": "MemTree_Remove",
+"kind": "function",
+"confidence": "proven",
+"evidence": "removes a given block",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "80014E78",
+"name": "MemTree_FindFit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "finds smallest free block of at least the size",
+"file": "game/system/mem_tree.cpp"
+},
+{
+"addr": "80014EB0",
+"name": "CLwTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets vtable 802675F0 whose RTTI name is CLwTask, links into manager",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80014F04",
+"name": "CLwTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "first method of vtable CLwTask, unlinks from manager",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80014F6C",
+"name": "TaskManager_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates the 0x20 byte singleton 803B1E88",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80014FA4",
+"name": "TaskManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears four heads and four tails",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80014FCC",
+"name": "TaskManager_Remove",
+"kind": "function",
+"confidence": "proven",
+"evidence": "unlinks a task from its priority list",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "8001505C",
+"name": "TaskManager_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "updates four lists with mode 0, 1 or 2 from the main loop",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800150D0",
+"name": "TaskManager_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "calls slots 50/54/58 for running tasks by mode",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800152DC",
+"name": "TaskManager_DrawLate",
+"kind": "function",
+"confidence": "likely",
+"evidence": "calls slots 5C/60/64 for running tasks by mode",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800154E8",
+"name": "TaskManager_UpdateList",
+"kind": "function",
+"confidence": "proven",
+"evidence": "recursive switch on task state (jumptable 80267320)",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015698",
+"name": "TaskManager_DrawList",
+"kind": "function",
+"confidence": "likely",
+"evidence": "recursive helper of TaskManager_Draw",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800158AC",
+"name": "TaskManager_DrawLateList",
+"kind": "function",
+"confidence": "likely",
+"evidence": "recursive helper of TaskManager_DrawLate",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015AC0",
+"name": "TaskManager_PostUpdate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "runs the state transitions for four lists",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015B24",
+"name": "TaskManager_CallSlot6C",
+"kind": "function",
+"confidence": "likely",
+"evidence": "calls slot 6C, only when nothing is paused",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015C88",
+"name": "TaskManager_DeleteDead",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes tasks in the dead states",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015E20",
+"name": "TaskManager_PostUpdateList",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls slot 68 and then moves the state (jumptable 80267454)",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015F40",
+"name": "TaskManager_CallSlot6CList",
+"kind": "function",
+"confidence": "likely",
+"evidence": "recursive helper of CallSlot6C",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80016094",
+"name": "TaskManager_DeleteDeadList",
+"kind": "function",
+"confidence": "proven",
+"evidence": "recursive helper of DeleteDead",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015650",
+"name": "CLwTask_OnInit",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 30, called in state 1",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015658",
+"name": "CLwTask_OnLoadWait",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 34, called every frame in state 2",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015660",
+"name": "CLwTask_OnStart",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 38, state 3, which then becomes 6",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015668",
+"name": "CLwTask_OnSleep",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 3C, called in state 4",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015670",
+"name": "CLwTask_OnWake",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 40, state 5, which then becomes 6",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015678",
+"name": "CLwTask_OnUpdate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "default slot 44, state 6 with mode 0",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015680",
+"name": "CLwTask_OnUpdateMode1",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 48, state 6 with pause mode 1",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015688",
+"name": "CLwTask_OnUpdateMode2",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 4C, state 6 with pause mode 2",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015690",
+"name": "CLwTask_OnWaitChild",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 70, called in states 7 and 8",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015894",
+"name": "CLwTask_OnDraw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 50",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "8001589C",
+"name": "CLwTask_OnDrawMode1",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 54",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800158A4",
+"name": "CLwTask_OnDrawMode2",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 58",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015AA8",
+"name": "CLwTask_OnDrawLate",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 5C",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015AB0",
+"name": "CLwTask_OnDrawLateMode1",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 60",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015AB8",
+"name": "CLwTask_OnDrawLateMode2",
+"kind": "function",
+"confidence": "likely",
+"evidence": "default slot 64",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80015F38",
+"name": "CLwTask_OnPostUpdate",
+"kind": "function",
+"confidence": "guess",
+"evidence": "default slot 68, called before state changes",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "8001608C",
+"name": "CLwTask_OnSlot6C",
+"kind": "function",
+"confidence": "guess",
+"evidence": "default slot 6C, exact use unknown",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80016234",
+"name": "CLwTask_IsDead",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 2C, compares state with the dead states",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80016258",
+"name": "CLwTask_Kill",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot 28, sets state 9 which leads to deletion",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80016264",
+"name": "CLwTask_Wake",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 24, if state 4 sets 0xD, which becomes 5",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "8001627C",
+"name": "CLwTask_Sleep",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 20, sets 0xC, which becomes 4",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "80016288",
+"name": "CLwTask_FinishLoading",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 1C, if state 2 sets 0xB, which becomes 3",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800162A0",
+"name": "CLwTask_RequestState8",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 18, sets 0x10, which becomes 8",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800162AC",
+"name": "CLwTask_RequestState7",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 14, sets 0xF, which becomes 7",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800162B8",
+"name": "CLwTask_RequestRun",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot 10, sets 0xE, which becomes 6",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800162C4",
+"name": "CLwTask_GetState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot 0C, returns field 0",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "800162CC",
+"name": "System_ResetCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "registered with OSSetResetCallback, requests exit mode 0",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "8001635C",
+"name": "System_PowerCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "registered with OSSetPowerCallback, requests exit mode 2",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "800163F0",
+"name": "System_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1E90",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "80016458",
+"name": "System_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "SCInit, then creates and initialises every manager",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "800165B0",
+"name": "System_MainLoop",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frame loop calling all manager updates, draw and swap",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "80016784",
+"name": "System_RequestExit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores exit mode and starts the exit phase",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "80016814",
+"name": "System_SetExitDisabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "byte +18 blocks System_RequestExit",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "8001681C",
+"name": "System_IsExiting",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tests exit phase != 0",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "80016830",
+"name": "System_ProcessExit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fades, stops devices, then reset, menu or power off",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "80016950",
+"name": "CLwGraphics_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1E98 (file name LwGraphics.cpp in panic call)",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016988",
+"name": "CLwGraphics_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "VI/GX setup, frame buffers, panic string LwGraphics.cpp",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016DEC",
+"name": "CLwGraphics_CalcMain",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to SceneManager_CalcMain",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016DF4",
+"name": "CLwGraphics_CalcLate",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to SceneManager_CalcLate",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016DFC",
+"name": "CLwGraphics_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws scenes, debug text and fade",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016E54",
+"name": "CLwGraphics_CopyDisp",
+"kind": "function",
+"confidence": "proven",
+"evidence": "GXCopyDisp to the current frame buffer",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016EA8",
+"name": "CLwGraphics_WaitAndSwap",
+"kind": "function",
+"confidence": "proven",
+"evidence": "waits for retraces and swaps the frame buffer",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016F74",
+"name": "CLwGraphics_SetClearColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores RGBA and marks changed",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016FDC",
+"name": "CLwGraphics_GetClearColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns stored RGBA",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80016FF8",
+"name": "CLwGraphics_ClearZ",
+"kind": "function",
+"confidence": "likely",
+"evidence": "full-screen quad between scene layer groups, resets depth",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "800172D4",
+"name": "CLwGraphics_SetHalfRate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "flag +2C, swap then waits two retraces",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80017300",
+"name": "CLwGraphics_SetThirdRate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "flag +2D, swap then waits three retraces",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "80017330",
+"name": "DebugFont_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1EA0, 0x2281C bytes",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "80017388",
+"name": "DebugFont_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads /DebugFont/font.brfnt",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "80017464",
+"name": "DebugFont_Printf",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vsnprintf into a 0x100 byte entry of the 512 entry queue",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "800175FC",
+"name": "DebugFont_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "prints queued entries with an nw4r text writer",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "8001841C",
+"name": "ut_Color_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "trivial destructor registered for a static colour",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "8001845C",
+"name": "ut_CharWriter_SetTextColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "nw4r ut CharWriter.h assert",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "800185AC",
+"name": "File_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies path and requests the file",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018620",
+"name": "File_ctorPriority",
+"kind": "function",
+"confidence": "likely",
+"evidence": "variant with one more request argument",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800186A0",
+"name": "File_ctorFlags",
+"kind": "function",
+"confidence": "likely",
+"evidence": "variant with flags",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018744",
+"name": "File_ctorBuffer",
+"kind": "function",
+"confidence": "likely",
+"evidence": "variant with destination buffer",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800187DC",
+"name": "File_ctorEx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "variant with all arguments",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018868",
+"name": "File_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases the file entry",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800188EC",
+"name": "File_GetSize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "resolves entry, returns entry size",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018944",
+"name": "File_GetStatus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "resolves entry, returns FileManager_GetEntryStatus",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "8001899C",
+"name": "File_IsLoaded",
+"kind": "function",
+"confidence": "proven",
+"evidence": "true when the status is 0",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018A08",
+"name": "File_GetData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "resolves entry, returns data pointer",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018A60",
+"name": "FileManager_ThreadMain",
+"kind": "function",
+"confidence": "proven",
+"evidence": "OSCreateThread entry, polls DVD status under mutex",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018ACC",
+"name": "FileManager_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1EA8",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018B10",
+"name": "FileManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "DVDInit, request list, mutex and thread",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018DD4",
+"name": "FileManager_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "switch on DVD drive status, finishes reads",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80018F78",
+"name": "FileManager_StartNext",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens the first queued request and starts reading",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "8001933C",
+"name": "FileManager_AddArchive",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ARCInitHandle on a loaded archive",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800193B4",
+"name": "FileManager_ClearArchives",
+"kind": "function",
+"confidence": "proven",
+"evidence": "archive count = 0",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800193C4",
+"name": "FileManager_Request",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tail call used by File constructors to queue a path",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800193CC",
+"name": "FileManager_Release",
+"kind": "function",
+"confidence": "proven",
+"evidence": "drops a reference and frees the entry data",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019550",
+"name": "FileManager_FindEntry",
+"kind": "function",
+"confidence": "proven",
+"evidence": "searches entries by request id or path",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019734",
+"name": "FileManager_GetEntrySize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "entry field 10C",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019820",
+"name": "FileManager_GetEntryStatus",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0 when the entry is ready, used by IsLoaded",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019900",
+"name": "FileManager_GetEntryData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "entry field 108",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "800199EC",
+"name": "FileManager_AddRequest",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fills one of 512 request slots",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019AD0",
+"name": "FileManager_InsertRequest",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sorted insert by priority",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019B60",
+"name": "FileManager_RemoveRequest",
+"kind": "function",
+"confidence": "proven",
+"evidence": "unlinks and clears a request",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019C54",
+"name": "FileManager_AddEntry",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fills one of 640 entries",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019D30",
+"name": "FileManager_ReadChunk",
+"kind": "function",
+"confidence": "proven",
+"evidence": "DVD reads of 32 KB with optional decompression",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "80019F1C",
+"name": "Pad_ExtensionCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "registered with WPADSetExtensionCallback",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "80019F30",
+"name": "Pad_ConnectCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "registered with WPADSetConnectCallback",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "80019F44",
+"name": "Pad_GameDataCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "passed to WPADReadGameData/WriteGameData, stores the result",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "80019F58",
+"name": "Pad_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1EB8",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "80019F90",
+"name": "Pad_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "KPADInit and callbacks",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001A08C",
+"name": "Pad_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "KPADRead for four channels, game data state machine",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001A8E0",
+"name": "Pad_OnExtension",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores device type and selects data format",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001A9F0",
+"name": "Pad_OnConnect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores connection result",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AAD0",
+"name": "Pad_SetDataMode",
+"kind": "function",
+"confidence": "likely",
+"evidence": "chooses the WPAD data format from device and motion mode",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001ABB4",
+"name": "Pad_IsConnected",
+"kind": "function",
+"confidence": "proven",
+"evidence": "device state not 0xFD",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001ABE8",
+"name": "Pad_HasNunchuk",
+"kind": "function",
+"confidence": "proven",
+"evidence": "device state 1",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AC1C",
+"name": "Pad_HasClassic",
+"kind": "function",
+"confidence": "proven",
+"evidence": "device state 2",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AC50",
+"name": "Pad_HasExtension",
+"kind": "function",
+"confidence": "likely",
+"evidence": "true for states other than 0 and 0xFF",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AC8C",
+"name": "Pad_IsJustConnected",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests the connect timer",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001ACC0",
+"name": "Pad_IsHoldRaw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "hold bits, no axis conversion",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AD88",
+"name": "Pad_IsTrigRaw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "trigger bits",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AE50",
+"name": "Pad_IsNotHoldRaw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "inverted test",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001AF18",
+"name": "Pad_IsRepeatRaw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "hold bits with KPAD repeat bit",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B008",
+"name": "Pad_GetStickX",
+"kind": "function",
+"confidence": "proven",
+"evidence": "extension stick x",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B080",
+"name": "Pad_GetStickY",
+"kind": "function",
+"confidence": "proven",
+"evidence": "extension stick y",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B0F8",
+"name": "Pad_GetAccel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies KPAD acc vector",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B19C",
+"name": "Pad_GetClassicTrigger",
+"kind": "function",
+"confidence": "likely",
+"evidence": "classic only (feature 0x104), one float at +78",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B214",
+"name": "Pad_IsHold",
+"kind": "function",
+"confidence": "proven",
+"evidence": "handles core, nunchuk and classic mapping",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B39C",
+"name": "Pad_IsTrig",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same with trigger bits, 75 callers",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B524",
+"name": "Pad_IsRepeat",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same with repeat, used for menu cursors",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B760",
+"name": "Pad_IsTrigAny",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loop over four channels",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B91C",
+"name": "Pad_IsRepeatAny",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loop over four channels",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B99C",
+"name": "Pad_SetEnabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes byte 270[channel]",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B9A8",
+"name": "Pad_StopMotor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "WPADControlMotor(channel, 0) on Home menu open",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001B9EC",
+"name": "Pad_StopSpeaker",
+"kind": "function",
+"confidence": "proven",
+"evidence": "WPADControlSpeaker(channel, 0) on Home menu open",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001BA34",
+"name": "Pad_ReadGameData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "WPADReadGameData into the caller's buffer",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001BAD0",
+"name": "Pad_WriteGameData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "WPADSetGameTitle then WPADWriteGameData or a check read first",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001BBCC",
+"name": "Pad_GetGameDataState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns state 298[channel]",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001BC00",
+"name": "Pad_HasFeature",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x101 core, 0x102 acc, 0x103 nunchuk, 0x104 classic",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001BCEC",
+"name": "Pad_ConvertToClassic",
+"kind": "function",
+"confidence": "proven",
+"evidence": "maps core button bits to classic bits",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "8001BD6C",
+"name": "SceneLayer_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "constructs matrices at 80 and B0",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BDA0",
+"name": "SceneLayer_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees object array",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BDFC",
+"name": "SceneLayer_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "default camera, viewport and object array",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BF90",
+"name": "SceneLayer_SetScnRoot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field F0, used as ScnRoot",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BF98",
+"name": "SceneLayer_SetViewport",
+"kind": "function",
+"confidence": "proven",
+"evidence": "x, y, w, h at 4",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BFAC",
+"name": "SceneLayer_GetViewport",
+"kind": "function",
+"confidence": "proven",
+"evidence": "reads the four viewport floats",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BFD0",
+"name": "SceneLayer_SetScissor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "four floats at 14",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001BFE4",
+"name": "SceneLayer_GetCameraPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 24",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C000",
+"name": "SceneLayer_GetCameraTarget",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 30",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C01C",
+"name": "SceneLayer_SetCameraPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 24",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C038",
+"name": "SceneLayer_SetCameraTarget",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 30",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C054",
+"name": "SceneLayer_SetCameraUp",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 3C, set to 0,1,0",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C070",
+"name": "SceneLayer_SetNear",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 50, passed as near plane",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C078",
+"name": "SceneLayer_SetFar",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 54, passed as far plane",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C080",
+"name": "SceneLayer_GetFovy",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 48",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C088",
+"name": "SceneLayer_SetFovy",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 48",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C090",
+"name": "SceneLayer_SetTwist",
+"kind": "function",
+"confidence": "likely",
+"evidence": "field 58",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C098",
+"name": "SceneLayer_SetAspect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 4C, value from the screen ratio",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C0A0",
+"name": "SceneLayer_SetUseTwist",
+"kind": "function",
+"confidence": "likely",
+"evidence": "byte 5C",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C0A8",
+"name": "SceneLayer_AddObject",
+"kind": "function",
+"confidence": "proven",
+"evidence": "appends to the object array when not full",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C0DC",
+"name": "SceneLayer_RebuildList",
+"kind": "function",
+"confidence": "likely",
+"evidence": "refills the scene group from the array",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C194",
+"name": "SceneLayer_Calc",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ScnRoot CalcWorld/CalcMaterial, then lights",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C1E0",
+"name": "SceneLayer_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "viewport, camera, ScnRoot draw",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C2AC",
+"name": "SceneLayer_ApplyViewport",
+"kind": "function",
+"confidence": "proven",
+"evidence": "GXSetViewport and scissor",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C354",
+"name": "SceneLayer_SetFlags",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ors into 104",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C364",
+"name": "SceneLayer_ClearFlags",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears bits in 104",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C374",
+"name": "SceneLayer_SetOrtho",
+"kind": "function",
+"confidence": "proven",
+"evidence": "byte 5D selects orthographic projection",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C37C",
+"name": "SceneLayer_GetViewMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies matrix at 80",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C3E0",
+"name": "SceneLayer_GetProjMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies matrix at B0",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C464",
+"name": "SceneLayer_SetLightPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "vector at 70, used by UpdateLights",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C480",
+"name": "SceneLayer_SetLightColor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "RGBA at 6C",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C4A4",
+"name": "SceneLayer_SetAmbientColor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "RGBA at 7C",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C4C8",
+"name": "SceneLayer_SetFadeEnabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "byte 108, manager fills the viewport when set",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C4D0",
+"name": "SceneLayer_IsFadeEnabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "byte 108",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C4D8",
+"name": "SceneLayer_SetFadeColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "bytes 109-10C used as fill colour",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C4EC",
+"name": "SceneLayer_GetFadeColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "bytes 109-10C passed to ScreenFilter_FillRect",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C510",
+"name": "SceneLayer_UpdateCamera",
+"kind": "function",
+"confidence": "proven",
+"evidence": "look-at, perspective or ortho into g3d camera",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C69C",
+"name": "SceneLayer_UpdateLights",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes light objects of the ScnRoot",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C7C8",
+"name": "LightObj_dtor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "trivial inline destructor in this file",
+"file": "game/system/scene_layer.cpp"
+},
+{
+"addr": "8001C808",
+"name": "SceneManager_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1EC0",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001C854",
+"name": "SceneManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates 28 layers and the scene roots",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D13C",
+"name": "SceneManager_GetLayer",
+"kind": "function",
+"confidence": "proven",
+"evidence": "layers + index * 0x110, 201 callers",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D164",
+"name": "SceneManager_SetOutlineEnabled",
+"kind": "function",
+"confidence": "guess",
+"evidence": "writes byte 2C",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D16C",
+"name": "SceneManager_SkipOutline",
+"kind": "function",
+"confidence": "guess",
+"evidence": "writes 1 to byte 2D while the Home menu is open",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D178",
+"name": "SceneManager_SetFadeEnabled",
+"kind": "function",
+"confidence": "proven",
+"evidence": "byte 32, gate of DrawFade",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D180",
+"name": "SceneManager_SetFadeColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "bytes 2E-31, used by DrawFade",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D194",
+"name": "SceneManager_CalcMain",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calculates the main layers",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D248",
+"name": "SceneManager_CalcLate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calculates the remaining layers",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D2E4",
+"name": "SceneManager_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws all layers, filters, effects and fades",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D8D4",
+"name": "SceneManager_DrawFade",
+"kind": "function",
+"confidence": "proven",
+"evidence": "full screen quad in fade colour",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001D9E0",
+"name": "SceneManager_GetLayerFog",
+"kind": "function",
+"confidence": "likely",
+"evidence": "picks the ScnRoot by layer index, returns its fog data (index < 32, 0x30 stride at 2278)",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001DA4C",
+"name": "SceneManager_SetPreDrawCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores callback 34 and argument 38",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001DA58",
+"name": "SceneManager_RequestCapture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets 3C, then ScreenFilter_Capture runs once",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001DA64",
+"name": "SceneManager_SetCaptureDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "3D on/off, 3E alpha for ScreenFilter_DrawCapture",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "8001DA70",
+"name": "Mtx34_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty constructor run on every matrix",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DA74",
+"name": "Mtx34_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deleting destructor of the matrix type",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DAB4",
+"name": "Mtx34_Identity",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tail call to PSMTXIdentity",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DAB8",
+"name": "Mtx34_Inverse",
+"kind": "function",
+"confidence": "proven",
+"evidence": "routine computes determinant and cofactors, source = destination",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DAC0",
+"name": "Mtx34_SetRotAxisRad",
+"kind": "function",
+"confidence": "guess",
+"evidence": "degree to index scale, then a one-axis rotation",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DACC",
+"name": "Mtx34_SetRotXYZRad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "three scaled angles to MTX34RotXYZFIdx",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DAE0",
+"name": "Mtx34_SetRotXYZRadV",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same from a vector",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DB00",
+"name": "Mtx34_SetTrans",
+"kind": "function",
+"confidence": "proven",
+"evidence": "translation matrix from vector",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DB50",
+"name": "Mtx34_SetScale",
+"kind": "function",
+"confidence": "proven",
+"evidence": "scale matrix from vector",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DBA0",
+"name": "Mtx34_SetScaleXYZ",
+"kind": "function",
+"confidence": "proven",
+"evidence": "scale matrix from three floats",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DBF0",
+"name": "Mtx34_RotateXYZ",
+"kind": "function",
+"confidence": "proven",
+"evidence": "multiplies by a rotation from a vector",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DC4C",
+"name": "Mtx34_RotateX",
+"kind": "function",
+"confidence": "proven",
+"evidence": "multiplies by an x rotation",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DC9C",
+"name": "Mtx34_RotateY",
+"kind": "function",
+"confidence": "proven",
+"evidence": "multiplies by a y rotation",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DCF0",
+"name": "Mtx34_RotateZ",
+"kind": "function",
+"confidence": "proven",
+"evidence": "multiplies by a z rotation",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DD44",
+"name": "Mtx34_Scale",
+"kind": "function",
+"confidence": "proven",
+"evidence": "multiplies by a scale",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DDA8",
+"name": "Mtx34_Translate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "multiplies by a translation",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DE0C",
+"name": "Mtx34_SetTransColumn",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes column 3",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DE28",
+"name": "Mtx34_GetAxisX",
+"kind": "function",
+"confidence": "proven",
+"evidence": "column 0, normalised",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DEA4",
+"name": "Mtx34_GetAxisY",
+"kind": "function",
+"confidence": "proven",
+"evidence": "column 1, normalised",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DF20",
+"name": "Mtx34_GetAxisZ",
+"kind": "function",
+"confidence": "proven",
+"evidence": "column 2, normalised",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DF9C",
+"name": "Mtx34_GetTrans",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies column 3",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001DFB8",
+"name": "Mtx34_ToEuler",
+"kind": "function",
+"confidence": "likely",
+"evidence": "atan2/asin on matrix elements",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001E258",
+"name": "Mtx34_WorldToLocalPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "subtracts translation, projects on the three normalised axes",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001E7A8",
+"name": "Mtx34_WorldToLocalDir",
+"kind": "function",
+"confidence": "likely",
+"evidence": "projects a vector on the three normalised axes",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001ECCC",
+"name": "Mtx34_MultVecSR",
+"kind": "function",
+"confidence": "proven",
+"evidence": "rotates and scales a vector without translation",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001ED30",
+"name": "Mtx34_Concat",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls PSMTXConcat into a returned matrix",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001ED68",
+"name": "Mtx34_MultVec",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls PSMTXMultVec",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001ED7C",
+"name": "Mtx34_MultAssign",
+"kind": "function",
+"confidence": "proven",
+"evidence": "concatenates in place",
+"file": "game/math/matrix.cpp"
+},
+{
+"addr": "8001EDB0",
+"name": "Quat_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty constructor",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EDB4",
+"name": "Quat_Copy",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies four floats",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EDD8",
+"name": "Quat_Set",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores four floats",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EDEC",
+"name": "Quat_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deleting destructor",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EE2C",
+"name": "Quat_Normalize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "routine divides four components by their length",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EE34",
+"name": "Mtx34_FromQuat",
+"kind": "function",
+"confidence": "proven",
+"evidence": "quaternion to matrix routine",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EE60",
+"name": "Quat_Add",
+"kind": "function",
+"confidence": "proven",
+"evidence": "adds four components",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EEA4",
+"name": "Quat_Mult",
+"kind": "function",
+"confidence": "proven",
+"evidence": "quaternion product",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EF18",
+"name": "Quat_Scale",
+"kind": "function",
+"confidence": "proven",
+"evidence": "scales four components",
+"file": "game/math/quaternion.cpp"
+},
+{
+"addr": "8001EF4C",
+"name": "Bezier_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty constructor",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001EF50",
+"name": "Bezier_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deleting destructor",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001EF90",
+"name": "Bezier_SetPoints",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies four vectors",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001EFF4",
+"name": "Bezier_GetPoint",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cubic Bernstein weights with t^3",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001F0F4",
+"name": "Bezier_GetTangent",
+"kind": "function",
+"confidence": "proven",
+"evidence": "quadratic weights of the first derivative",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001F1E0",
+"name": "Bezier_GetLength",
+"kind": "function",
+"confidence": "proven",
+"evidence": "four-point Gauss-Legendre of the tangent, weights 80267A70",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001F48C",
+"name": "Bezier_GetLengthTo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same up to parameter t",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001F74C",
+"name": "Bezier_FindParamByLength",
+"kind": "function",
+"confidence": "likely",
+"evidence": "iterates on GetLengthTo to match a length",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8001FCC4",
+"name": "Bezier_FindNearestPoint",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Graphics Gems nearest point on curve, table 80243510",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "800203F4",
+"name": "Bezier_FindRoots",
+"kind": "function",
+"confidence": "likely",
+"evidence": "root search of a Bernstein polynomial, splits at extrema",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "80020C00",
+"name": "Bezier_FindExtrema",
+"kind": "function",
+"confidence": "likely",
+"evidence": "solves the derivative (cubic case) for split points",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "8002105C",
+"name": "Bezier_ClipRoots",
+"kind": "function",
+"confidence": "likely",
+"evidence": "convex hull crossing and recursion",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "80021A34",
+"name": "Vec3_Normalize",
+"kind": "function",
+"confidence": "proven",
+"evidence": "VEC3Normalize wrapper",
+"file": "game/math/vec3.cpp"
+},
+{
+"addr": "80021A44",
+"name": "Vec3_Length",
+"kind": "function",
+"confidence": "proven",
+"evidence": "square root of the squared length",
+"file": "game/math/vec3.cpp"
+},
+{
+"addr": "80021AD4",
+"name": "Vec3_Dot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "dot product wrapper",
+"file": "game/math/vec3.cpp"
+},
+{
+"addr": "80021AF4",
+"name": "Vec3_Cross",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cross product wrapper",
+"file": "game/math/vec3.cpp"
+},
+{
+"addr": "80021B08",
+"name": "Quat_FromMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "matrix trace test and square root, inverse of Mtx34_FromQuat",
+"file": "game/math/vec3.cpp"
+},
+{
+"addr": "80021B34",
+"name": "Vec3_Reject",
+"kind": "function",
+"confidence": "proven",
+"evidence": "a - b * dot(a, b)",
+"file": "game/math/vec3.cpp"
+},
+{
+"addr": "80021B74",
+"name": "Random_Seed",
+"kind": "function",
+"confidence": "proven",
+"evidence": "MT19937 seeding",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "80021D9C",
+"name": "Random_NextState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "MT19937 state update",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "800220B4",
+"name": "Random_Get",
+"kind": "function",
+"confidence": "proven",
+"evidence": "MT19937 tempering, absolute value",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "80022140",
+"name": "ScreenFilter_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates copy textures",
+"file": "game/system/screen_filter.cpp"
+},
+{
+"addr": "800222E8",
+"name": "ScreenFilter_DrawOutline",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies the frame alpha (format 0x27, A8), samples it three times with 1 pixel shifts and draws the difference",
+"file": "game/system/screen_filter.cpp"
+},
+{
+"addr": "80022964",
+"name": "ScreenFilter_FillRect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "one-colour quad",
+"file": "game/system/screen_filter.cpp"
+},
+{
+"addr": "80022C50",
+"name": "ScreenFilter_Capture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies the screen to the colour texture",
+"file": "game/system/screen_filter.cpp"
+},
+{
+"addr": "80022CC8",
+"name": "ScreenFilter_DrawCapture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws the captured screen with alpha",
+"file": "game/system/screen_filter.cpp"
+},
+{
+"addr": "80023060",
+"name": "HomeButton_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1EE0",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "80023098",
+"name": "HomeButton_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads files under /HomeButton2, HBM data",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "8002322C",
+"name": "HomeButton_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "HBMCalc, opens with the Home button, handles the choice",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "80023628",
+"name": "HomeButton_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "HBMDraw",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "8002372C",
+"name": "HomeButton_IsOpen",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state == 2",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "80023740",
+"name": "Effect_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates an instance through EffectManager_CreateEffect",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800237FC",
+"name": "Effect_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases the instance",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023860",
+"name": "Effect_SetPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 10",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023888",
+"name": "Effect_SetScale",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 1C",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800238A4",
+"name": "Effect_SetRot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector at 28",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800238CC",
+"name": "Effect_SetMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "matrix at 34, sets the use matrix flag",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "8002395C",
+"name": "Effect_SetLoop",
+"kind": "function",
+"confidence": "guess",
+"evidence": "sets or clears instance flag 0x10000",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "8002398C",
+"name": "Effect_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "advances the instance by the tick step",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023B88",
+"name": "Effect_AddToDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "queues in the 3D draw list",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023B94",
+"name": "Effect_AddToDraw2D",
+"kind": "function",
+"confidence": "likely",
+"evidence": "queues in the second draw list",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023BA0",
+"name": "Effect_IsFinished",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns instance flag bit 0x4000",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023BB0",
+"name": "Effect_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws the instance",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023BC8",
+"name": "EffectManager_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates singleton 803B1EE8",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023C00",
+"name": "EffectManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "work buffer of 0x4BD640 bytes and renderer",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023DA8",
+"name": "EffectManager_LoadFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "registers an effect file, 100 slots",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80023F48",
+"name": "EffectManager_UnloadFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "removes an effect file",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "8002401C",
+"name": "EffectManager_CreateEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "finds the effect in the files",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800240A0",
+"name": "EffectManager_AddDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "list of 512",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800240C4",
+"name": "EffectManager_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sorted draw with view matrix",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80024390",
+"name": "EffectManager_AddDraw2D",
+"kind": "function",
+"confidence": "likely",
+"evidence": "list of 16",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800243B4",
+"name": "EffectManager_Draw2D",
+"kind": "function",
+"confidence": "likely",
+"evidence": "drawn after the 3D layers with layer 18 matrices",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80024680",
+"name": "EffectManager_GetTickStep",
+"kind": "function",
+"confidence": "proven",
+"evidence": "100, 200 or 300 by frame rate flags",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800246B0",
+"name": "EffectManager_ClearDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears both counts at the end of the frame",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "800246C0",
+"name": "Model_ctorFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "resource file and index, g3d ScnMdl construct",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "800247CC",
+"name": "Model_ctorRes",
+"kind": "function",
+"confidence": "proven",
+"evidence": "from an already bound resource",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "800248B0",
+"name": "Model_ctorFileByName",
+"kind": "function",
+"confidence": "likely",
+"evidence": "resource file and model name",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "800249DC",
+"name": "Model_ctorResByName",
+"kind": "function",
+"confidence": "likely",
+"evidence": "bound resource and model name",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024ADC",
+"name": "Model_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "destroys the scene object and an owned resource",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024B64",
+"name": "Model_GetResFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns the resource wrapper at 0",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024B6C",
+"name": "Model_SetAnim",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ScnMdl virtual 34 with animation object, 144 callers",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024B84",
+"name": "Model_RemoveAnim",
+"kind": "function",
+"confidence": "likely",
+"evidence": "ScnMdl virtual 38, the slot after SetAnmObj",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024B98",
+"name": "Model_RemoveAnimByKind",
+"kind": "function",
+"confidence": "likely",
+"evidence": "table 802437B0 to ScnMdl virtual 3C",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024C10",
+"name": "Model_BindTexture",
+"kind": "function",
+"confidence": "proven",
+"evidence": "binds resource references",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024C40",
+"name": "Model_BindAllTextures",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds all models of a file",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024CC0",
+"name": "Model_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds matrix from own transform, adds to a layer",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024D58",
+"name": "Model_DrawMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "adds to a layer with a given matrix",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024DD8",
+"name": "Model_SetOutlineIds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes GX destination alpha (BP register 0x42) per material, step 4, returns the next id",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024E8C",
+"name": "Model_ClearOutlineIds",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes destination alpha 0xFF for each material",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024F2C",
+"name": "Model_GetNodeCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "ResMdl query at 8021D3D4, 0 without a model",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024F48",
+"name": "Model_FindNode",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResMdl lookup by name, returns success",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024F9C",
+"name": "Model_GetResNode",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResNode by index",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80024FF0",
+"name": "Model_SetAlpha",
+"kind": "function",
+"confidence": "proven",
+"evidence": "changes material colour alpha and blend state",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80025198",
+"name": "Model_SetColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets material colour",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80025250",
+"name": "Model_BlendColor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "mixes material colour with a colour",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "8002534C",
+"name": "Model_ResetMaterials",
+"kind": "function",
+"confidence": "likely",
+"evidence": "restores material copies",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "80025404",
+"name": "Model_SetZTest",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per material Z mode (1,3,1) or (0,7,0)",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "800254D4",
+"name": "Model_IsValid",
+"kind": "function",
+"confidence": "proven",
+"evidence": "flag 0x10000000 not set",
+"file": "game/system/model.cpp"
+},
+{
+"addr": "800254E8",
+"name": "Motion_ctorFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "character animation from a file, bound to a model",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "80025648",
+"name": "Motion_ctorRes",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResAnmChr assert",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "80025780",
+"name": "Motion_ctorResByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "same by name",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "800258D4",
+"name": "Motion_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "destroys the animation object",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "8002595C",
+"name": "Motion_SetRate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AnmObj virtual 28 with rate * base rate",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "8002597C",
+"name": "Motion_Restart",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frame 0 and rate",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "800259D4",
+"name": "Motion_GetAnmObj",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns field 4",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "800259DC",
+"name": "Motion_IsFinished",
+"kind": "function",
+"confidence": "proven",
+"evidence": "current frame >= frame count",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "80025A48",
+"name": "ScnObj_IsFarFromCamera",
+"kind": "function",
+"confidence": "guess",
+"evidence": "callback, distance of a ScnMdl to the camera",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "80025B2C",
+"name": "g3d_IsDerivedFrom",
+"kind": "function",
+"confidence": "likely",
+"evidence": "compares type name objects",
+"file": "game/system/motion.cpp"
+},
+{
+"addr": "80025B48",
+"name": "Racer_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears the fields of the 0x5CC byte racer, allocates 3 and 5 contact records",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80025DE4",
+"name": "Racer_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes models, motions and controllers",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002626C",
+"name": "Racer_LoadModels",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads rider and bike models, node names",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80027394",
+"name": "Racer_SetStartPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vector 2F0 and angle 2FC",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800274B0",
+"name": "Racer_SetStage",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores 20 and gravity source",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800274C8",
+"name": "Racer_InitPhysics",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates rigid body, engine and wheels from parameters",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800277F4",
+"name": "Racer_InitDuel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates RacerDuel (0x490) at +10 and sets its owner data",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80027878",
+"name": "Racer_SetRaceManager",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores 24 and forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800278C4",
+"name": "Racer_SetRaceVoice",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores 1C and RacerDuel +4, object 800A3908",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800278D4",
+"name": "Racer_SetTutorialControl",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates CRaceTutorialCtrl and makes it active",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80027974",
+"name": "Racer_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns every state to the start position",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80028294",
+"name": "Racer_ApplyTutorialSetup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "start position and duel setup from tutorial data",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800282FC",
+"name": "Racer_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "control, physics, collision, duel items and engine sound",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800296E8",
+"name": "Racer_UpdateDisplay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "model matrices and motions for drawing",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002997C",
+"name": "Racer_UpdateFadeAlpha",
+"kind": "function",
+"confidence": "likely",
+"evidence": "model alpha near the camera",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800299FC",
+"name": "Racer_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws rider, bike and shadow models",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029B2C",
+"name": "Racer_DrawEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "adds its effects to the draw list",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029BE4",
+"name": "Racer_Lock",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets the no-control flag before the start",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029C08",
+"name": "Racer_StartEngineSound",
+"kind": "function",
+"confidence": "proven",
+"evidence": "starts engine sound handle",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029C54",
+"name": "Racer_Unlock",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the no-control flag at the start signal",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029C70",
+"name": "Racer_SetAutoDrive",
+"kind": "function",
+"confidence": "proven",
+"evidence": "makes the AI controller active",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029D28",
+"name": "Racer_IsAutoDrive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests the matching flag",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029D34",
+"name": "Racer_SetTemporaryAI",
+"kind": "function",
+"confidence": "proven",
+"evidence": "swaps 0 between player and AI controller, flag 0x400000",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029DC0",
+"name": "Racer_StartDown",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called when life points reach zero, sets flag 4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029F40",
+"name": "Racer_SetControlEnabled",
+"kind": "function",
+"confidence": "guess",
+"evidence": "flag 0x40000000 skips control in Racer_Update",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029F68",
+"name": "Racer_SetFlags",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ors into 508",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029F78",
+"name": "Racer_ClearFlags",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears bits in 508",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029F88",
+"name": "Racer_GetFlags",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns 508",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029F90",
+"name": "Racer_PlayPendingCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029F98",
+"name": "Racer_UpdateDuel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel_Update",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029FAC",
+"name": "Racer_OnAttackHit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029FB4",
+"name": "Racer_ApplyMagic",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029FC0",
+"name": "Racer_CheckTraps",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029FD4",
+"name": "Racer_TriggerMonsterEffect",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to 8003526C",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80029FE8",
+"name": "Racer_TriggerMonsterEffectEx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to 80035294",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A000",
+"name": "Racer_AddLifeNeg",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A00C",
+"name": "Racer_DamageMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A018",
+"name": "Racer_DamageWithMessage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "damage plus HUD message 4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A058",
+"name": "Racer_GetForwardSpeed",
+"kind": "function",
+"confidence": "proven",
+"evidence": "velocity on the forward axis",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A1BC",
+"name": "Racer_GetMaxSpeed",
+"kind": "function",
+"confidence": "proven",
+"evidence": "from engine and wheel radius",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A234",
+"name": "Racer_GetTurnRadius",
+"kind": "function",
+"confidence": "likely",
+"evidence": "uses wheel grip and speed",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A2EC",
+"name": "Racer_GetParamOffsetPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "bike parameter vector 1DC in world space",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A2FC",
+"name": "Racer_GetBoxSize",
+"kind": "function",
+"confidence": "likely",
+"evidence": "2D8 vector widened by the tilt 4E0",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A330",
+"name": "Racer_GetModel",
+"kind": "function",
+"confidence": "likely",
+"evidence": "parts 0-3 are 80, 84, 40, 44",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A380",
+"name": "Racer_GetWheelContact",
+"kind": "function",
+"confidence": "likely",
+"evidence": "byte 500[index]",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A38C",
+"name": "Racer_GetLifePoints",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RacerDuel lifePoints",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A398",
+"name": "Racer_SetLifePoints",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A3A4",
+"name": "Racer_GetDCounter",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RacerDuel dCounter",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A3B0",
+"name": "Racer_GetMonsterAttack",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A3B8",
+"name": "Racer_GetLap",
+"kind": "function",
+"confidence": "likely",
+"evidence": "field 512, written by SetLap",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A3C0",
+"name": "Racer_IsFinalLap",
+"kind": "function",
+"confidence": "guess",
+"evidence": "flag 0x1000000",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A3CC",
+"name": "Racer_CanBeTargeted",
+"kind": "function",
+"confidence": "proven",
+"evidence": "false with flag 0x100, else RacerDuel_CanBeTargeted",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A3EC",
+"name": "Racer_IsControllable",
+"kind": "function",
+"confidence": "likely",
+"evidence": "neither flag 4 nor flag 1",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A418",
+"name": "Racer_GetRearPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "local (0,0,-param 1F0) in world space",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A45C",
+"name": "Racer_GetEffectCenterPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "matrix 30C translated by offset 2C4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A508",
+"name": "Racer_GetEffectCenterMtx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "position plus 2C4, yaw only",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A5D8",
+"name": "Racer_SetInput",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes accel, brake, steer and reverse",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A620",
+"name": "Racer_ToggleBackward",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flips flag 0x20000 (half turn), sound 0x420 and HUD message",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A72C",
+"name": "Racer_SummonMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "passes monster data and own position to the Monster object",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A73C",
+"name": "Racer_GetFieldMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RacerDuel fieldMonster",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A748",
+"name": "Racer_IsMonsterSynchro",
+"kind": "function",
+"confidence": "guess",
+"evidence": "forwards to Monster 8006E864",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A750",
+"name": "Racer_DrawCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A758",
+"name": "Racer_SearchDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002A77C",
+"name": "Racer_CollectTargets",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fills an index list for target types 0-8",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AB30",
+"name": "Racer_SetRank",
+"kind": "function",
+"confidence": "proven",
+"evidence": "504, sets rank up/down flags 0x20/0x10",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AB70",
+"name": "Racer_GetRank",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 504",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AB78",
+"name": "Racer_SetLap",
+"kind": "function",
+"confidence": "proven",
+"evidence": "512, best 514, clears once-per-lap cards",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002ABA4",
+"name": "Racer_SetFinalLap",
+"kind": "function",
+"confidence": "guess",
+"evidence": "flag 0x1000000 when the lap equals the last lap",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002ABB4",
+"name": "Racer_SetWrongWay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flag 0x80 and HUD message 3",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AC18",
+"name": "Racer_SetSpeedLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4F4 and engine max speed",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AC24",
+"name": "Racer_SetAccelLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4F8 and engine power",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AC30",
+"name": "Racer_SetHandlingLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4FC and wheel grip",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AC90",
+"name": "Racer_AddSpeedLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4F4 += value",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002ACA4",
+"name": "Racer_AddAccelLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4F8 += value",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002ACB8",
+"name": "Racer_AddHandlingLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4FC += value",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD20",
+"name": "Racer_SetLifeBonus",
+"kind": "function",
+"confidence": "guess",
+"evidence": "RacerDuel field 12C",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD2C",
+"name": "Racer_GetSpeedLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 4F4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD34",
+"name": "Racer_GetDuel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 10",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD3C",
+"name": "Racer_GetPendingMagicType",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD44",
+"name": "Racer_AddDuelLog",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to RacerDuel_AddLog",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD50",
+"name": "Racer_DiscardRandomHand",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD58",
+"name": "Racer_DestroyRandomTrap",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD60",
+"name": "Racer_AddDCounter",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002AD70",
+"name": "Racer_SetBoost",
+"kind": "function",
+"confidence": "proven",
+"evidence": "flag 0x10000, sound 0x3C5 and boost effect",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B09C",
+"name": "Racer_StartSpin",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts the spin handled by UpdateSpin",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B0C0",
+"name": "Racer_ReturnMonsterToDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to RacerDuel",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B0C8",
+"name": "Racer_ApplySlowdown",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reduces speed by a damage value",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B22C",
+"name": "Racer_ApplyStatus",
+"kind": "function",
+"confidence": "proven",
+"evidence": "switch over card effect ids, then RacerDuel_AddEffect",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B3C4",
+"name": "Racer_IsPointInBox",
+"kind": "function",
+"confidence": "proven",
+"evidence": "inverse matrix, compares with the box",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B52C",
+"name": "Racer_SetIntroPose",
+"kind": "function",
+"confidence": "guess",
+"evidence": "blends result motion CC or D4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B650",
+"name": "Racer_SetFinishState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "5A8, ends duel effects",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B6A4",
+"name": "Racer_StartModelEffect",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts the object 57C created in the constructor",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B724",
+"name": "Racer_StopModelEffect",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stops the object 57C",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B75C",
+"name": "Racer_ReattachAnims",
+"kind": "function",
+"confidence": "guess",
+"evidence": "binds animations 68 and C0 to the bike and rider models again",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B7FC",
+"name": "Racer_HalveSpeed",
+"kind": "function",
+"confidence": "likely",
+"evidence": "scales velocity down and adds an impulse",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002B8D8",
+"name": "Racer_StopSounds",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stops all sound handles",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BA64",
+"name": "Racer_StartRetireTimer",
+"kind": "function",
+"confidence": "likely",
+"evidence": "retire state 1 with timer 0x708",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BA98",
+"name": "Racer_IsRetiring",
+"kind": "function",
+"confidence": "likely",
+"evidence": "retire state > 1",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BAB0",
+"name": "Racer_IsRetired",
+"kind": "function",
+"confidence": "likely",
+"evidence": "retire state == 3",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BAE4",
+"name": "Racer_OnLifeZero",
+"kind": "function",
+"confidence": "proven",
+"evidence": "called from AddLifePoints at zero, sets timers 0x78/0xB4 and 0xF0",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB34",
+"name": "Racer_ResetTimer5A4",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears 5A4 on each card or attack",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB40",
+"name": "Racer_GetTimer5A4",
+"kind": "function",
+"confidence": "likely",
+"evidence": "field 5A4, read by the AI",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB48",
+"name": "Racer_GetTimer520",
+"kind": "function",
+"confidence": "likely",
+"evidence": "field 520, read by the AI",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB50",
+"name": "Racer_GetRankAtLap",
+"kind": "function",
+"confidence": "guess",
+"evidence": "field 524, rank stored in SetLap",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB58",
+"name": "Racer_StartTimer520",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets 0",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB64",
+"name": "Racer_StopTimer520",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets -1",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BB70",
+"name": "Racer_CalcSteerAngle",
+"kind": "function",
+"confidence": "proven",
+"evidence": "steer input to angle with speed limit",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BD28",
+"name": "Racer_CalcBrake",
+"kind": "function",
+"confidence": "proven",
+"evidence": "front and rear brake torque",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002BF34",
+"name": "Racer_UpdatePhysics",
+"kind": "function",
+"confidence": "proven",
+"evidence": "suspension, tyre, drag and boost forces",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002DEB4",
+"name": "Racer_AlignToGround",
+"kind": "function",
+"confidence": "likely",
+"evidence": "rotates the body to the ground normal",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002E400",
+"name": "Racer_LimitTilt",
+"kind": "function",
+"confidence": "likely",
+"evidence": "limits body tilt after physics",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002E9BC",
+"name": "Racer_UpdateSpin",
+"kind": "function",
+"confidence": "likely",
+"evidence": "spin state 580",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002EFBC",
+"name": "Racer_UpdateSlowdown",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clamps velocity to 58C",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002F0E4",
+"name": "Racer_UpdateWheelNodes",
+"kind": "function",
+"confidence": "proven",
+"evidence": "wheel, fork and handle nodes",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002F6B0",
+"name": "Racer_UpdateHeadingMtx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "lean and jump matrices from 30C",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002FD0C",
+"name": "Racer_SetTireEffect",
+"kind": "function",
+"confidence": "likely",
+"evidence": "effect type 1-3 per slot, called from tyre physics",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8002FF48",
+"name": "Racer_UpdateEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "moves and updates its effects",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80030694",
+"name": "Racer_UpdateLeanMotion",
+"kind": "function",
+"confidence": "likely",
+"evidence": "blends rider motions by steer",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "8003093C",
+"name": "Racer_UpdateCollisionSound",
+"kind": "function",
+"confidence": "proven",
+"evidence": "impact and scrape sounds",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80030D34",
+"name": "Racer_UpdateLean",
+"kind": "function",
+"confidence": "proven",
+"evidence": "lean angle from steer and speed",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "800310CC",
+"name": "Racer_UpdateRetire",
+"kind": "function",
+"confidence": "proven",
+"evidence": "retire state machine 5BC with timer 5C0",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80031240",
+"name": "Racer_UpdateDrift",
+"kind": "function",
+"confidence": "likely",
+"evidence": "drift constants 803B1EF0/1EF4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80031554",
+"name": "__sinit_racer_cpp",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes 803B1EF0 and 803B1EF4",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80031568",
+"name": "RaceCamera_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates Behind, Round, Replay, Summon, Course and Back cameras (RTTI)",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "8003166C",
+"name": "RaceCamera_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes them",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031764",
+"name": "RaceCamera_SetBehindParams",
+"kind": "function",
+"confidence": "likely",
+"evidence": "three floats from the bike parameters to CRaceCameraBehind",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "8003176C",
+"name": "RaceCamera_SetBackEyeOffset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "vector per index 0/1 from the bike parameters to CRaceCameraBack 80124384",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031780",
+"name": "RaceCamera_SetBackTargetOffset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "second vector per index 0/1 to CRaceCameraBack 801243A8",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031794",
+"name": "RaceCamera_SetResources",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards resources",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "800317DC",
+"name": "RaceCamera_SetStage",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards stage to cameras",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031854",
+"name": "RaceCamera_SetTarget",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards racer to cameras",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "800318D8",
+"name": "RaceCamera_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "first mode",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031988",
+"name": "RaceCamera_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "applies the requested mode, updates the current camera",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031B00",
+"name": "RaceCamera_UpdateFinal",
+"kind": "function",
+"confidence": "likely",
+"evidence": "final position and up vector",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031C88",
+"name": "RaceCamera_ApplyToLayers",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes camera to the scene layers",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031D2C",
+"name": "RaceCamera_GetPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "current camera position",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031D4C",
+"name": "RaceCamera_GetDirection",
+"kind": "function",
+"confidence": "proven",
+"evidence": "normalised target - position",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031E10",
+"name": "RaceCamera_GetUp",
+"kind": "function",
+"confidence": "guess",
+"evidence": "current camera vector 24",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031E30",
+"name": "RaceCamera_PreDraw",
+"kind": "function",
+"confidence": "guess",
+"evidence": "called through the scene pre-draw callback, 80071F84",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031E38",
+"name": "RaceCamera_SetLookBack",
+"kind": "function",
+"confidence": "proven",
+"evidence": "switches mode 6 (Back) and 0",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031EC4",
+"name": "RaceCamera_SetBehindTurnsFast",
+"kind": "function",
+"confidence": "guess",
+"evidence": "writes CRaceCameraBehind byte BD",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031ED8",
+"name": "RaceCamera_StartSummon",
+"kind": "function",
+"confidence": "likely",
+"evidence": "CRaceCameraSummon setup, then its reset",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F1C",
+"name": "RaceCamera_GetBehindHeight",
+"kind": "function",
+"confidence": "likely",
+"evidence": "debug tunable of CRaceCameraBehind",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F28",
+"name": "RaceCamera_SetBehindHeight",
+"kind": "function",
+"confidence": "likely",
+"evidence": "debug tunable",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F34",
+"name": "RaceCamera_GetBehindDistance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "debug tunable",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F40",
+"name": "RaceCamera_SetBehindDistance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "debug tunable",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F4C",
+"name": "RaceCamera_GetBehindPitch",
+"kind": "function",
+"confidence": "likely",
+"evidence": "debug tunable",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F58",
+"name": "RaceCamera_SetBehindPitch",
+"kind": "function",
+"confidence": "likely",
+"evidence": "debug tunable",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F64",
+"name": "RaceCamera_RequestMode",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field 20",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80031F6C",
+"name": "RaceCamera_ApplyMode",
+"kind": "function",
+"confidence": "proven",
+"evidence": "jumptable of seven modes",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "800320E8",
+"name": "RaceCamera_SetFovy",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same float 30 in all six cameras",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "8003214C",
+"name": "RaceCamera_SetBackFovy",
+"kind": "function",
+"confidence": "guess",
+"evidence": "writes CRaceCameraBack float AC",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80032160",
+"name": "RaceCamera_SetReplayAutoZoom",
+"kind": "function",
+"confidence": "guess",
+"evidence": "forwards to CRaceCameraReplay 8011394C",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80032174",
+"name": "RaceCamera_ResetReplayBox",
+"kind": "function",
+"confidence": "guess",
+"evidence": "forwards to CRaceCameraReplay 80113954",
+"file": "game/race/race_camera.cpp"
+},
+{
+"addr": "80032188",
+"name": "RacerDuel_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears fields, creates two effect models",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800322A0",
+"name": "RacerDuel_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes them",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800323C8",
+"name": "RacerDuel_SetOwner",
+"kind": "function",
+"confidence": "proven",
+"evidence": "racer, manager and index",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800323E4",
+"name": "RacerDuel_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "4000 life points, shuffles 25 cards, first hand",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80032818",
+"name": "RacerDuel_ApplyTutorialSetup",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fixed hand, deck and life from tutorial data",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80032AF0",
+"name": "RacerDuel_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "gauge, timers, effects, hand and HUD",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80032DD8",
+"name": "RacerDuel_UpdateEffectModels",
+"kind": "function",
+"confidence": "likely",
+"evidence": "barrier and magic models",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80032E90",
+"name": "RacerDuel_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws effect models",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80032F9C",
+"name": "RacerDuel_AddDGauge",
+"kind": "function",
+"confidence": "proven",
+"evidence": "1000 points give one counter, max 12",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003300C",
+"name": "RacerDuel_SetDestinyDrawThreshold",
+"kind": "function",
+"confidence": "guess",
+"evidence": "writes 136",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033014",
+"name": "RacerDuel_SetLifeBonus",
+"kind": "function",
+"confidence": "guess",
+"evidence": "writes 12C",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003301C",
+"name": "RacerDuel_DrawCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deck to hand, hand limit 6",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003314C",
+"name": "RacerDuel_SearchDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "takes a card of a type from the deck",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003334C",
+"name": "RacerDuel_RequestAttack",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets 24A when a monster is on the field",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033364",
+"name": "RacerDuel_MoveHandCursor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cursor 23E left or right with wrap",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033450",
+"name": "RacerDuel_UseSelectedCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "UseHandCard at the cursor",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003346C",
+"name": "RacerDuel_DiscardSelected",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cursor card and cooldown",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033528",
+"name": "RacerDuel_UseHandCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores pending card and slot",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003359C",
+"name": "RacerDuel_DiscardHandCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "removes and records a hand card",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033650",
+"name": "RacerDuel_PlayPendingCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "monster, attack, magic or trap",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800337BC",
+"name": "RacerDuel_MonsterAttack",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates the attack projectile and pays cost",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033F2C",
+"name": "Racer_GetMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies matrix 30C",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033F90",
+"name": "RaceMonster_GetMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies matrix 140",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80033FF4",
+"name": "RacerDuel_OnAttackHit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "damage to monster or life points, traps",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80034850",
+"name": "RacerDuel_ApplyMagic",
+"kind": "function",
+"confidence": "proven",
+"evidence": "looks up the magic card and runs its effects",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80034EC0",
+"name": "RacerDuel_CheckTraps",
+"kind": "function",
+"confidence": "proven",
+"evidence": "compares set cards with the event, runs three effects",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003526C",
+"name": "RacerDuel_TriggerMonsterEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "needs a field monster, calls 8006DC08",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80035294",
+"name": "RacerDuel_TriggerMonsterEffectEx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "calls Monster 8006DEE8",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800352B0",
+"name": "RacerDuel_CheckCondition",
+"kind": "function",
+"confidence": "proven",
+"evidence": "38 condition ids",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80035760",
+"name": "RacerDuel_ExecuteEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "50 effect ids",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800376DC",
+"name": "RacerDuel_NewEffectId",
+"kind": "function",
+"confidence": "proven",
+"evidence": "increments 13C",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800376F4",
+"name": "RacerDuel_RemoveEffectsById",
+"kind": "function",
+"confidence": "proven",
+"evidence": "scans 20 slots",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037774",
+"name": "RacerDuel_IsAffected",
+"kind": "function",
+"confidence": "likely",
+"evidence": "byte 27D[index], set for racers changed by an effect",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037798",
+"name": "RacerDuel_AddLog",
+"kind": "function",
+"confidence": "proven",
+"evidence": "appends to log arrays, limit 10",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800377E0",
+"name": "RacerDuel_ShowMessage",
+"kind": "function",
+"confidence": "proven",
+"evidence": "queues into 3F0[4], shown by UpdateMessageHud",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003781C",
+"name": "RacerDuel_HideMessage",
+"kind": "function",
+"confidence": "proven",
+"evidence": "queues into 400[4]",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037858",
+"name": "RacerDuel_OnMonsterDestroyed",
+"kind": "function",
+"confidence": "proven",
+"evidence": "records the card, no field monster, dCounter 0",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800378E8",
+"name": "RacerDuel_Revive",
+"kind": "function",
+"confidence": "likely",
+"evidence": "life points 4000 after being down",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037904",
+"name": "RacerDuel_SetDownFlags",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flags 0x1007 when down",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037914",
+"name": "RacerDuel_HasDeckCards",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deckPos >= deckCount",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037934",
+"name": "RacerDuel_CanUseSelected",
+"kind": "function",
+"confidence": "likely",
+"evidence": "cursor, busy flags, state and playable bit",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800379C4",
+"name": "RacerDuel_CanUseHandCard",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same for a given slot",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037A3C",
+"name": "RacerDuel_IsHandFull",
+"kind": "function",
+"confidence": "proven",
+"evidence": "handCount >= 6",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037A58",
+"name": "RacerDuel_CanAttack",
+"kind": "function",
+"confidence": "likely",
+"evidence": "inverted flag 4",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037A68",
+"name": "RacerDuel_HasFieldMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fieldMonster >= 0",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037A78",
+"name": "RacerDuel_HasEffect45",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flag set by effect 45",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037A84",
+"name": "RacerDuel_HasEffect36",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flag set by effect 36",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037A90",
+"name": "RacerDuel_HasGoodEffect",
+"kind": "function",
+"confidence": "guess",
+"evidence": "any active effect of one id group",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037ADC",
+"name": "RacerDuel_HasBadEffect",
+"kind": "function",
+"confidence": "guess",
+"evidence": "any active effect of the other id group",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037B28",
+"name": "RacerDuel_HasCostModifier",
+"kind": "function",
+"confidence": "likely",
+"evidence": "fields 236 or 23A not zero",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037B50",
+"name": "RacerDuel_HasEffect14",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 14 (racer flag 0x40000)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037C10",
+"name": "RacerDuel_HasSpeedUp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 30 (speed level +)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037CD0",
+"name": "RacerDuel_HasSpeedDown",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 31 (speed level -)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037D90",
+"name": "RacerDuel_HasGaugeRateUp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 10 (gauge rate +)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037E50",
+"name": "RacerDuel_HasGaugeRateDown",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 11 (gauge rate -)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037F10",
+"name": "RacerDuel_HasEffect26",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 26 (monster value + through 8006EA00)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80037FD0",
+"name": "RacerDuel_HasEffect27",
+"kind": "function",
+"confidence": "likely",
+"evidence": "active effect 27 (monster value -)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038090",
+"name": "RacerDuel_SetLifePoints",
+"kind": "function",
+"confidence": "proven",
+"evidence": "122 and optional change mark 2F8",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800380A8",
+"name": "RacerDuel_GetPendingMagicType",
+"kind": "function",
+"confidence": "likely",
+"evidence": "database lookup of the pending card",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038110",
+"name": "RacerDuel_GetHandCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "88[index]",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003813C",
+"name": "RacerDuel_GetHandCardType",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0 monster, 1 magic, 2 trap",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800381A0",
+"name": "RacerDuel_GetSetCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CC[index]",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800381CC",
+"name": "RacerDuel_GetMonsterAttack",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0 without a field monster",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800381F0",
+"name": "RacerDuel_AddLifeNeg",
+"kind": "function",
+"confidence": "proven",
+"evidence": "negates and calls AddLifePoints",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800381FC",
+"name": "RacerDuel_DamageMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field monster damage plus sound",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038280",
+"name": "RacerDuel_DiscardRandomHand",
+"kind": "function",
+"confidence": "proven",
+"evidence": "random cards of a type",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038528",
+"name": "RacerDuel_DestroyRandomTrap",
+"kind": "function",
+"confidence": "proven",
+"evidence": "random set card",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038658",
+"name": "RacerDuel_AddDCounter",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clamps 0 to 12",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800386B8",
+"name": "RacerDuel_SummonFromHand",
+"kind": "function",
+"confidence": "proven",
+"evidence": "picks a monster card in hand by filter",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038804",
+"name": "RacerDuel_AddGaugeRate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "12A += value",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038814",
+"name": "RacerDuel_ReturnMonsterToDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "puts the card back and shuffles",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038A20",
+"name": "RacerDuel_SetBarrier",
+"kind": "function",
+"confidence": "proven",
+"evidence": "counter 294 and flag 0x800000",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038AD8",
+"name": "RacerDuel_SetFlag80000",
+"kind": "function",
+"confidence": "proven",
+"evidence": "set or clear",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038B00",
+"name": "RacerDuel_SetFlag1000000",
+"kind": "function",
+"confidence": "proven",
+"evidence": "set or clear",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038B30",
+"name": "RacerDuel_CountMonsterDamage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "42C += 1, called from Monster damage code",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038B40",
+"name": "RacerDuel_IsPerfect",
+"kind": "function",
+"confidence": "likely",
+"evidence": "statistics 424, 428 and 42C are all zero",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038B7C",
+"name": "RacerDuel_ClearMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "removes the field monster",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038BC0",
+"name": "RacerDuel_EndMonsterEffects",
+"kind": "function",
+"confidence": "likely",
+"evidence": "removes monster-bound effects",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038C60",
+"name": "RacerDuel_StartBarrierEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "assigns effect 800993FC to model 44[2]",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038D9C",
+"name": "RacerDuel_ClearLapUsedCards",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the once-per-lap bits in SetLap",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038DB8",
+"name": "RacerDuel_AreTargetsReady",
+"kind": "function",
+"confidence": "guess",
+"evidence": "checks timer 278 of each target of a magic card",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038EB0",
+"name": "RacerDuel_ShowActivation",
+"kind": "function",
+"confidence": "proven",
+"evidence": "type and 0x78 frame timer",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038EC0",
+"name": "RacerDuel_EndAllEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RemoveEffect for all active slots",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038F3C",
+"name": "RacerDuel_CanBeTargeted",
+"kind": "function",
+"confidence": "proven",
+"evidence": "life left and not auto-driving",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80038F88",
+"name": "RacerDuel_ShuffleCards",
+"kind": "function",
+"confidence": "proven",
+"evidence": "random swaps",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800390EC",
+"name": "RacerDuel_UpdateHand",
+"kind": "function",
+"confidence": "proven",
+"evidence": "hand state timers and removal",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80039568",
+"name": "RacerDuel_UpdateSetCards",
+"kind": "function",
+"confidence": "proven",
+"evidence": "set card state timers",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "800396C4",
+"name": "RacerDuel_UpdateCardHud",
+"kind": "function",
+"confidence": "likely",
+"evidence": "hand cards, playable marks and costs",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003A43C",
+"name": "RacerDuel_UpdateHandHud",
+"kind": "function",
+"confidence": "likely",
+"evidence": "hand slots on the HUD",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003A5D0",
+"name": "RacerDuel_UpdateMeters",
+"kind": "function",
+"confidence": "proven",
+"evidence": "life, counter and speed level to the HUD",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003A6E8",
+"name": "RacerDuel_UpdateMessageHud",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plays queued messages 3F0 and 400 on HUD object 44[index]",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003AC90",
+"name": "RacerDuel_UpdateEffectModelMtx",
+"kind": "function",
+"confidence": "proven",
+"evidence": "matrices of the barrier models",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003B114",
+"name": "RacerDuel_UpdateLogHud",
+"kind": "function",
+"confidence": "likely",
+"evidence": "shows log entries",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003B2F0",
+"name": "RacerDuel_UpdateCutIn",
+"kind": "function",
+"confidence": "likely",
+"evidence": "cut-in state 450-470",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003B530",
+"name": "RacerDuel_UpdateActivationHud",
+"kind": "function",
+"confidence": "proven",
+"evidence": "uses 414 and 418",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003B604",
+"name": "RacerDuel_UpdateStatusBits",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fills 28C",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003B6B4",
+"name": "RacerDuel_UpdatePlayable",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cost and conditions per hand card",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003BA70",
+"name": "RacerDuel_AddHandCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "appends card with state 1",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003BB64",
+"name": "RacerDuel_RemoveHandCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state and timer by removal type",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003BCA0",
+"name": "RacerDuel_RemoveSetCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state and timer by removal type",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003BDE0",
+"name": "RacerDuel_SummonMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "field monster, cost and effects",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C050",
+"name": "RacerDuel_MonsterAttackCommand",
+"kind": "function",
+"confidence": "proven",
+"evidence": "checks cost and starts the attack",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C234",
+"name": "RacerDuel_ActivateMagic",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cost, targets, effects",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C454",
+"name": "RacerDuel_ApplyMagicToTargets",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CollectTargets, then ApplyMagic on each",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C538",
+"name": "RacerDuel_ShootMagicProjectile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fills a projectile",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C648",
+"name": "RacerDuel_CalcEffectValue",
+"kind": "function",
+"confidence": "proven",
+"evidence": "13 value kinds (life percent, counters, attack)",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C818",
+"name": "RacerDuel_AddEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "finds a free slot of 20",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003C900",
+"name": "RacerDuel_RemoveEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "undoes the effect by id",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003CBC0",
+"name": "RacerDuel_AddLifePoints",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clamps 0 to 9999",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003CD28",
+"name": "RacerDuel_TryDestinyDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "once, low life, last rank",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003CFEC",
+"name": "RacerDuel_SendStatusToHud",
+"kind": "function",
+"confidence": "likely",
+"evidence": "status 1, 2 or none to manager event 800482C0",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "8003D064",
+"name": "RaceManager_PreDrawCallback",
+"kind": "function",
+"confidence": "proven",
+"evidence": "registered with SetPreDrawCallback, layer - 6 selects the view",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003D08C",
+"name": "RaceManager_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears fields",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003D164",
+"name": "RaceManager_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes parts",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003D1CC",
+"name": "RaceManager_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates racers, stage, cameras, ranking, HUD, projectiles",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003DF8C",
+"name": "RaceManager_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "16 state jump table on C8, runs 2F8 steps",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003ECD4",
+"name": "RaceManager_UpdatePaused",
+"kind": "function",
+"confidence": "proven",
+"evidence": "pause menu processing",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F2DC",
+"name": "RaceManager_UpdateErrorPause",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called while the Home menu is open",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F364",
+"name": "RaceManager_UpdateDisplay",
+"kind": "function",
+"confidence": "proven",
+"evidence": "racers and stage display update",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F4E0",
+"name": "RaceManager_UpdateFade",
+"kind": "function",
+"confidence": "proven",
+"evidence": "counts 2D4/2D8, writes fade alpha 2DC",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F540",
+"name": "RaceManager_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws racers and stage, debug text \"Area:%d[\"",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F758",
+"name": "RaceManager_DrawEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "effects of racers and projectiles",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F834",
+"name": "RaceManager_GetRacer",
+"kind": "function",
+"confidence": "proven",
+"evidence": "racers[index]",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F844",
+"name": "RaceManager_GetRacerByRank",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Ranking lookup, then racers[]",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "8003F89C",
+"name": "RaceManager_OnRacerFinish",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called by Ranking when a racer passes the last lap, fills results",
+"file": "game/race/race_manager.cpp"
+},
+{
+"addr": "803B1E80",
+"name": "g_memInitialized",
+"kind": "data",
+"confidence": "proven",
+"evidence": "tested before every allocation",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "802A4D80",
+"name": "g_memHeaps",
+"kind": "data",
+"confidence": "proven",
+"evidence": "heap objects, MEM1 at +C and MEM2 at +3C",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "802A4D8C",
+"name": "g_heapMEM1",
+"kind": "data",
+"confidence": "proven",
+"evidence": "heap id 1000",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "802A4DBC",
+"name": "g_heapMEM2",
+"kind": "data",
+"confidence": "proven",
+"evidence": "heap id 2000",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "802A4DE0",
+"name": "g_memAllocator",
+"kind": "data",
+"confidence": "proven",
+"evidence": "returned by Memory_GetAllocator",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "803B2980",
+"name": "s_memAllocatorFuncs",
+"kind": "data",
+"confidence": "proven",
+"evidence": "alloc and free function pair",
+"file": "game/system/memory.cpp"
+},
+{
+"addr": "803B1E88",
+"name": "g_taskManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "803B1180",
+"name": "rtti_CLwTask",
+"kind": "data",
+"confidence": "proven",
+"evidence": "points to the string CLwTask",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "802675F0",
+"name": "vtbl_CLwTask",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CLwTask",
+"file": "game/system/lw_task.cpp"
+},
+{
+"addr": "803B1E90",
+"name": "g_system",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/system.cpp"
+},
+{
+"addr": "803B1E98",
+"name": "g_graphics",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "803B1EA0",
+"name": "g_debugFont",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "802A4E00",
+"name": "g_debugFontMutex",
+"kind": "data",
+"confidence": "proven",
+"evidence": "locked in Printf",
+"file": "game/system/debug_font.cpp"
+},
+{
+"addr": "803B1EA8",
+"name": "g_fileManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "803B1EAC",
+"name": "g_dvdStatus",
+"kind": "data",
+"confidence": "proven",
+"evidence": "written by the thread, read by Update",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "803B1EB0",
+"name": "g_fileThreadStop",
+"kind": "data",
+"confidence": "likely",
+"evidence": "set to 1 when the system exits",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "802A4E18",
+"name": "g_dvdMutex",
+"kind": "data",
+"confidence": "proven",
+"evidence": "guards g_dvdStatus",
+"file": "game/system/file.cpp"
+},
+{
+"addr": "803B1EB8",
+"name": "g_padManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/pad.cpp"
+},
+{
+"addr": "803B1EC0",
+"name": "g_sceneManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/scene_manager.cpp"
+},
+{
+"addr": "802A5E30",
+"name": "g_randomState",
+"kind": "data",
+"confidence": "proven",
+"evidence": "624 words",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "803B1EC8",
+"name": "g_randomLeft",
+"kind": "data",
+"confidence": "proven",
+"evidence": "words left before the next state",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "803B1ECC",
+"name": "g_randomInitialized",
+"kind": "data",
+"confidence": "proven",
+"evidence": "seeded flag",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "803B1ED0",
+"name": "g_randomNext",
+"kind": "data",
+"confidence": "proven",
+"evidence": "next word pointer",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "803B1ED4",
+"name": "g_randomCallCount",
+"kind": "data",
+"confidence": "likely",
+"evidence": "incremented by Random_Get",
+"file": "game/math/random.cpp"
+},
+{
+"addr": "803B1EE0",
+"name": "g_homeButton",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "80243570",
+"name": "s_homeButtonPaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "path strings, 0x40 stride",
+"file": "game/system/home_button.cpp"
+},
+{
+"addr": "803B1EE8",
+"name": "g_effectManager",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton",
+"file": "game/system/effect.cpp"
+},
+{
+"addr": "80267A70",
+"name": "s_gaussWeights",
+"kind": "data",
+"confidence": "proven",
+"evidence": "0.34785, 0.65215 weights",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "80243510",
+"name": "s_bezierZ",
+"kind": "data",
+"confidence": "proven",
+"evidence": "Graphics Gems z table",
+"file": "game/math/bezier.cpp"
+},
+{
+"addr": "80293770",
+"name": "g_rmodeNtsc480i",
+"kind": "data",
+"confidence": "likely",
+"evidence": "GXRenderModeObj picked by TV format",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "802937AC",
+"name": "g_rmodeNtsc480p",
+"kind": "data",
+"confidence": "likely",
+"evidence": "progressive variant",
+"file": "LwGraphics.cpp"
+},
+{
+"addr": "803B1EF0",
+"name": "g_driftMaxAngle",
+"kind": "data",
+"confidence": "guess",
+"evidence": "set by __sinit_racer_cpp, used in UpdateDrift",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "803B1EF4",
+"name": "g_driftAngleStep",
+"kind": "data",
+"confidence": "guess",
+"evidence": "set by __sinit_racer_cpp, used in UpdateDrift",
+"file": "game/race/racer.cpp"
+},
+{
+"addr": "80267CF0",
+"name": "s_handCardStateTimes",
+"kind": "data",
+"confidence": "proven",
+"evidence": "s16 frames per hand card state",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80267D00",
+"name": "s_setCardStateTimes",
+"kind": "data",
+"confidence": "proven",
+"evidence": "s16 frames per set card state",
+"file": "game/race/racer_duel.cpp"
+},
+{
+"addr": "80244568",
+"name": "s_countdownFrames",
+"kind": "data",
+"confidence": "proven",
+"evidence": "180, 120, 60, 0: sounds 0x4E9 x3 and 0x4EA",
+"file": "game/race/race_manager.cpp"
+}
+]

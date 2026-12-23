@@ -1,0 +1,38 @@
+/* wb-flags: -lang=c++ -ipa file -inline auto -fp_contract off -Cpp_exceptions off -use_lmw_stmw off -sdata 0 -sdata2 0 */
+#include "wb/hbm_remote.h"
+
+extern "C" {
+void OSCancelAlarm(OSAlarm *alarm);
+void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
+void OSSetAlarmUserData(OSAlarm *alarm, void *data);
+}
+
+namespace homebutton {
+
+/* The answer to "play", the last step of switching a speaker on: from now on it takes sounds, or
+   does not. If the remote was busy the command is repeated a moment later. */
+void RemoteSpk::SpeakerPlayCallback(s32 chan, s32 result) {
+    RemoteSpk *speaker = GetInstance();
+
+    if (speaker == NULL) {
+        return;
+    }
+    switch (result) {
+    case WPAD_ERR_OK:
+        speaker->info[chan].playReady = true;
+        break;
+    case WPAD_ERR_TRANSFER:
+        speaker->info[chan].playReady = false;
+        break;
+    case WPAD_ERR_NO_CONTROLLER:
+        speaker->info[chan].playReady = false;
+        break;
+    case WPAD_ERR_BUSY:
+        OSSetAlarmUserData(&speaker->info[chan].alarm, (void *)chan);
+        OSCancelAlarm(&speaker->info[chan].alarm);
+        OSSetAlarm(&speaker->info[chan].alarm, MILLISECONDS_TO_TICKS(50), DelaySpeakerPlayCallback);
+        break;
+    }
+}
+
+}

@@ -1,0 +1,12 @@
+# never publish: the original game, build output, compilers
+/orig/
+/build/
+*.dol
+*.iso
+*.wbfs
+*.rvz
+__pycache__/
+.ninja_*
+build.ninja
+objdiff.json
+compile_commands.json

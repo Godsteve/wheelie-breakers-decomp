@@ -1,0 +1,4274 @@
+[
+{
+"addr": "800A0160",
+"name": "StoryScript_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "dispatches ops through table 802692B0, updates characters, window, SE queue",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A038C",
+"name": "StoryScript_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws background, characters, window, text lines, fade",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A0468",
+"name": "StoryScript_OpFadeOut",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 02; fade alpha rises to black",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A0584",
+"name": "StoryScript_OpFadeIn",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 03; fade alpha falls",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A06A4",
+"name": "StoryScript_OpChrSlideIn",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 04; slides one character in, moves a present one aside",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A08F4",
+"name": "StoryScript_OpChrSlideInPair",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 05; two characters slide in",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A0B18",
+"name": "StoryScript_OpChrSlideOut",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 06; slides out and hides, recentres the other",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A0DFC",
+"name": "StoryScript_OpChrSlideOutAll",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 07; every visible character slides out",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A10BC",
+"name": "StoryScript_OpLoadChr",
+"kind": "function",
+"confidence": "proven",
+"evidence": "op 00; Request(id,0), creates CScriptChr when loaded",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A11A0",
+"name": "StoryScript_OpLoadBg",
+"kind": "function",
+"confidence": "proven",
+"evidence": "op 01; Request(id,1), creates CScriptBg and CScriptBgSolid",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1324",
+"name": "StoryScript_OpSay",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 12; speaker focus, mouth/face, text and name to the window, waits for A",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1508",
+"name": "StoryScript_OpShowBg",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 0B; makes one background visible",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1600",
+"name": "StoryScript_OpShowBgSolid",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 0C; hides all, shows the solid variant or the normal one",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1734",
+"name": "StoryScript_OpSetText0",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 13; text to line object 0",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A17B8",
+"name": "StoryScript_OpSetText1",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 14; text to line object 1",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1840",
+"name": "StoryScript_OpWaitFrames",
+"kind": "function",
+"confidence": "proven",
+"evidence": "op 11; counts down byte +2",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1890",
+"name": "StoryScript_OpSetFace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 08; face number to character",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A18D8",
+"name": "StoryScript_OpWaitButton",
+"kind": "function",
+"confidence": "proven",
+"evidence": "op 10; returns the A button trigger",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A18EC",
+"name": "StoryScript_OpPlayBgm",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 09; starts bgm handle +90",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1980",
+"name": "StoryScript_OpStopBgm",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 0A; stops bgm handle +90",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A19C0",
+"name": "StoryScript_OpPlaySeWait",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 0E; plays a sound and waits for its end, -1 skips",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1A74",
+"name": "StoryScript_OpQueueSe",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 0F; fills a free entry of the 16-entry SE queue with id and delay",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1ACC",
+"name": "StoryScript_OpCrossFadeBg",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 19; two backgrounds, alpha of the upper one falls",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1D30",
+"name": "StoryScript_OpChrAppear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 15; places a character and plays its appear anim",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A1F68",
+"name": "StoryScript_OpChrAppearPair",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 16; same for two characters",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A20F0",
+"name": "StoryScript_OpChrDisappear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 17; appear anim backwards or a slide, then hides",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A25DC",
+"name": "StoryScript_OpChrVanishAll",
+"kind": "function",
+"confidence": "likely",
+"evidence": "op 18; removes every visible character",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A2760",
+"name": "StoryScript_SetState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "on a changed state, sets the fade value for the old and new state",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A2854",
+"name": "StoryScript_InitOpTable",
+"kind": "function",
+"confidence": "proven",
+"evidence": "static init: copies the null member pointer into entry 0D",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "800A287C",
+"name": "CScriptObjBase_Create",
+"kind": "function",
+"confidence": "likely",
+"evidence": "model from resource and name, position zero; base of the RTTI script classes",
+"file": "src/story/CScriptObjBase.cpp"
+},
+{
+"addr": "800A2978",
+"name": "CScriptObjBase_Release",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the resource +4 and the model +8",
+"file": "src/story/CScriptObjBase.cpp"
+},
+{
+"addr": "800A29DC",
+"name": "CScriptObjBase_SetPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies a vec3 to +C",
+"file": "src/story/CScriptObjBase.cpp"
+},
+{
+"addr": "800A29E8",
+"name": "CScriptObjBase_GetPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns this+C",
+"file": "src/story/CScriptObjBase.cpp"
+},
+{
+"addr": "800A29F0",
+"name": "CScriptObjBase_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/story/CScriptObjBase.cpp"
+},
+{
+"addr": "800A29F4",
+"name": "ScriptData_GetChrInfo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "802693E8 + id*0x6C, id < 22",
+"file": "src/story/ScriptData.cpp"
+},
+{
+"addr": "800A2A18",
+"name": "ScriptData_GetBgInfo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "80269CC8 + id*8",
+"file": "src/story/ScriptData.cpp"
+},
+{
+"addr": "800A2A38",
+"name": "ScriptData_GetBgSolidInfo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "80269D38 + id*8",
+"file": "src/story/ScriptData.cpp"
+},
+{
+"addr": "800A2A58",
+"name": "ScriptResource_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears request flags and file pointers",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A2AF0",
+"name": "ScriptResource_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "Release then delete",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A2B44",
+"name": "ScriptResource_Release",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes all async files",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A2C64",
+"name": "ScriptResource_Request",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts the async load for id and type 0 chr, 1 bg",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A2E60",
+"name": "ScriptResource_IsLoaded",
+"kind": "function",
+"confidence": "likely",
+"evidence": "file-ready test for type 0 chr, 1 bg, 2 bg solid",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A2EF4",
+"name": "ScriptResource_LoadCommon",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads /story_window.brres",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A3000",
+"name": "ScriptResource_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "waits for the common files",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A3070",
+"name": "ScriptResource_IsReady",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests state",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A3084",
+"name": "ScriptResource_GetChrData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "data of chr file +2C[id]",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A30B4",
+"name": "ScriptResource_GetBgData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "data of bg file +84[id]",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A30E4",
+"name": "ScriptResource_GetBgSolidData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "data of bg solid file +BC[id]",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A3114",
+"name": "ScriptResource_GetWindowData",
+"kind": "function",
+"confidence": "guess",
+"evidence": "data of file +F8",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A311C",
+"name": "ScriptResource_GetPosData",
+"kind": "function",
+"confidence": "guess",
+"evidence": "data of file +F4",
+"file": "src/story/ScriptResource.cpp"
+},
+{
+"addr": "800A3124",
+"name": "ScriptTextLine_Clear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears all fields",
+"file": "src/story/ScriptTextLine.cpp"
+},
+{
+"addr": "800A3178",
+"name": "ScriptTextLine_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "advances the shown length while typing",
+"file": "src/story/ScriptTextLine.cpp"
+},
+{
+"addr": "800A31AC",
+"name": "ScriptTextLine_Set",
+"kind": "function",
+"confidence": "likely",
+"evidence": "text, speed, position, colour",
+"file": "src/story/ScriptTextLine.cpp"
+},
+{
+"addr": "800A3240",
+"name": "ScriptTextLine_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "if used and text set, tail call to the text draw",
+"file": "src/story/ScriptTextLine.cpp"
+},
+{
+"addr": "800A326C",
+"name": "ScriptTextLine_IsFinished",
+"kind": "function",
+"confidence": "likely",
+"evidence": "typing flag test",
+"file": "src/story/ScriptTextLine.cpp"
+},
+{
+"addr": "800A327C",
+"name": "CScriptTextWindow_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs RTTI vtable 80269DA8",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A3304",
+"name": "CScriptTextWindow_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot 8, makes lines and the evm_on/evm_off anims",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A3434",
+"name": "CScriptTextWindow_Term",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot C",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A34D4",
+"name": "CScriptTextWindow_AddText",
+"kind": "function",
+"confidence": "likely",
+"evidence": "fills the next free line",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A35E8",
+"name": "CScriptTextWindow_Close",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears lines and plays the closing anim unless told to keep it",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A369C",
+"name": "CScriptTextWindow_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steps lines and window anim",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A3848",
+"name": "CScriptTextWindow_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot 10",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "800A3908",
+"name": "RaceVoice_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "8 rider ids to -1; 0x1FC object, race manager +48",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3940",
+"name": "RaceVoice_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "only frees itself",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3980",
+"name": "RaceVoice_SetRider",
+"kind": "function",
+"confidence": "proven",
+"evidence": "character id [i] and pad-speaker byte +10[i]",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3994",
+"name": "RaceVoice_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears all 8 slots and announcer fields",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3A90",
+"name": "RaceVoice_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "runs UpdatePlaying, dispatches request kinds 0-15h, then UpdateNavi",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3D38",
+"name": "RaceVoice_Request",
+"kind": "function",
+"confidence": "likely",
+"evidence": "queues kind for a rider if free, returns the ticket number",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3E28",
+"name": "RaceVoice_PrepareLine",
+"kind": "function",
+"confidence": "likely",
+"evidence": "80061598 with sound id +1B8 and handle +1D0, sets flag +1D4; callers pass 62h",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3E88",
+"name": "RaceVoice_StartPreparedLine",
+"kind": "function",
+"confidence": "likely",
+"evidence": "80061794 on handle +1D0 with volume 1, pitch 1, clears +1D4",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3ED8",
+"name": "RaceVoice_IsPreparedLineReady",
+"kind": "function",
+"confidence": "likely",
+"evidence": "true when no line is prepared or sound status is 2; retries on 0 or 4",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A3F5C",
+"name": "RaceVoice_RequestNavi",
+"kind": "function",
+"confidence": "likely",
+"evidence": "queues an announcer line (kind +1D6, args +1DA, +1DC); kinds 4,5,6,E,F have priority",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A4098",
+"name": "RaceVoice_IsNaviPlaying",
+"kind": "function",
+"confidence": "proven",
+"evidence": "handle +1CC not 0",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A40AC",
+"name": "RaceVoice_IsFrontVoicePlaying",
+"kind": "function",
+"confidence": "likely",
+"evidence": "handle +1CC or +1F0 not 0",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A40D4",
+"name": "RaceVoice_IsTicketActive",
+"kind": "function",
+"confidence": "proven",
+"evidence": "compares the ticket with all 8 playing and queued tickets",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A4220",
+"name": "RaceVoice_PlaySimple",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sound id from 80254B60 by kind column 80269DC8",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A43D4",
+"name": "RaceVoice_PlayKind4",
+"kind": "function",
+"confidence": "likely",
+"evidence": "kind 4 (from 8003BDE0); finds the rider's current monster (player +244) in 80269E20 for a monster-specific id",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A47B4",
+"name": "RaceVoice_PlayKind5",
+"kind": "function",
+"confidence": "likely",
+"evidence": "kind 5 (from 8003BDE0); monster-specific ids, chains several through +98",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A4D2C",
+"name": "RaceVoice_PlayKind6",
+"kind": "function",
+"confidence": "likely",
+"evidence": "kind 6 (from 8003C050); finds the current monster in 80269EC0, columns 1Ch+",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A4F94",
+"name": "RaceVoice_PlayKind8",
+"kind": "function",
+"confidence": "likely",
+"evidence": "request kind 8 only",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A5114",
+"name": "RaceVoice_PlayKind9",
+"kind": "function",
+"confidence": "likely",
+"evidence": "request kind 9 only",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A52A8",
+"name": "RaceVoice_PlayKind19",
+"kind": "function",
+"confidence": "likely",
+"evidence": "request kind 13h only",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A543C",
+"name": "RaceVoice_PlayKind20",
+"kind": "function",
+"confidence": "likely",
+"evidence": "request kinds 14h and 15h",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A55D0",
+"name": "RaceVoice_PlayKind10",
+"kind": "function",
+"confidence": "likely",
+"evidence": "request kinds A and B, picks one of two at random",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A578C",
+"name": "RaceVoice_UpdatePlaying",
+"kind": "function",
+"confidence": "likely",
+"evidence": "3D position update, chains to the next queued id, clears finished slots",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A5AA0",
+"name": "RaceVoice_UpdateNavi",
+"kind": "function",
+"confidence": "likely",
+"evidence": "picks announcer ids by kind 1-10h with random choice, plays up to 5 in a row",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "800A6530",
+"name": "ProfileSelectView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6534",
+"name": "ProfileSelectView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6634",
+"name": "ProfileSelectView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6AC0",
+"name": "ProfileSelectView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6C14",
+"name": "ProfileSelectView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6C18",
+"name": "ProfileSelectView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6D94",
+"name": "ProfileSelectView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/ProfileSelectView.cpp"
+},
+{
+"addr": "800A6EFC",
+"name": "ProfileSelectView_IsItemEnabled",
+"kind": "function",
+"confidence": "likely",
+"evidence": "item 0 needs an empty profile slot (800963B0)",
+"file": "src/menu/ProfileView.cpp"
+},
+{
+"addr": "800A6F7C",
+"name": "ProfileSelectCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CProfileSelectTask_Init; class name invented",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A6F98",
+"name": "ProfileSelectCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A7004",
+"name": "ProfileSelectCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A70D0",
+"name": "ProfileSelectCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A7118",
+"name": "ProfileSelectCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A7170",
+"name": "ProfileSelectCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A72EC",
+"name": "ProfileSelectCtrl_GetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/ProfileSelectCtrl.cpp"
+},
+{
+"addr": "800A72F4",
+"name": "CProfileSelectTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; installs the vtable",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A7340",
+"name": "CProfileSelectTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; vtable slot 08",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A73C8",
+"name": "CProfileSelectTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; slot 30, state 1",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A745C",
+"name": "CProfileSelectTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; slot 34, state 2",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A748C",
+"name": "CProfileSelectTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; slot 44, state 6",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A7728",
+"name": "CProfileSelectTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; slot 68",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A7764",
+"name": "CProfileSelectTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileSelectTask, vtable 8026A238; slot 70, states 7/8",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "800A77EC",
+"name": "ProfileDataView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A77F4",
+"name": "ProfileDataView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A792C",
+"name": "ProfileDataView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A7FA8",
+"name": "ProfileDataView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A81E8",
+"name": "ProfileDataView_IsDecideFinished",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A83CC",
+"name": "ProfileDataView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A8784",
+"name": "ProfileDataView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A8A3C",
+"name": "ProfileDataView_Decide",
+"kind": "function",
+"confidence": "likely",
+"evidence": "A button by page: list, yes/no, ok",
+"file": "src/menu/ProfileView.cpp"
+},
+{
+"addr": "800A8CEC",
+"name": "ProfileDataView_Cancel",
+"kind": "function",
+"confidence": "likely",
+"evidence": "B button by page",
+"file": "src/menu/ProfileView.cpp"
+},
+{
+"addr": "800A8D94",
+"name": "ProfileDataView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/ProfileDataView.cpp"
+},
+{
+"addr": "800A8F28",
+"name": "ProfileDataCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CProfileDataTask_Init; class name invented",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A8F4C",
+"name": "ProfileDataCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A8FB8",
+"name": "ProfileDataCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A90F4",
+"name": "ProfileDataCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A913C",
+"name": "ProfileDataCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A9190",
+"name": "ProfileDataCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A9398",
+"name": "ProfileDataCtrl_GetResult",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A93A0",
+"name": "ProfileDataCtrl_GetSlot",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/ProfileDataCtrl.cpp"
+},
+{
+"addr": "800A93A8",
+"name": "CProfileDataTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; installs the vtable",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A9418",
+"name": "CProfileDataTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; vtable slot 08",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A94A0",
+"name": "CProfileDataTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; slot 30, state 1",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A9544",
+"name": "CProfileDataTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; slot 34, state 2",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A9574",
+"name": "CProfileDataTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; slot 44, state 6",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A986C",
+"name": "CProfileDataTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; slot 68",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A98A8",
+"name": "CProfileDataTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CProfileDataTask, vtable 8026A650; slot 70, states 7/8",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "800A9930",
+"name": "ModelGroup_DefaultLODFunc",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns 0",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9938",
+"name": "ModelGroup_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "array of max models plus a g3d group",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A99A8",
+"name": "ModelGroup_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees array and group",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9A20",
+"name": "ModelGroup_Add",
+"kind": "function",
+"confidence": "proven",
+"evidence": "appends if count < max, inserts the scene object at the end of the group",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9A6C",
+"name": "ModelGroup_SetLODFunc",
+"kind": "function",
+"confidence": "guess",
+"evidence": "forwards the group to 80240368",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9A74",
+"name": "ModelGroup_Draw",
+"kind": "function",
+"confidence": "guess",
+"evidence": "80239110 and 8001C0A8 on the group",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9AC0",
+"name": "ModelGroup_SetOutlineIds",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 80024DD8 on every model",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9B38",
+"name": "ModelGroup_ClearOutlineIds",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 80024E8C on every model",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9B9C",
+"name": "ModelGroup_SetAlpha",
+"kind": "function",
+"confidence": "likely",
+"evidence": "80024FF0 on every model",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9C10",
+"name": "ModelGroup_SetColor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 80025198 on every model",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9C7C",
+"name": "ModelGroup_BlendColor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 80025250 on every model",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9CE8",
+"name": "ModelGroup_ResetMaterials",
+"kind": "function",
+"confidence": "guess",
+"evidence": "calls 8002534C on every model",
+"file": "src/gfx/ModelGroup.cpp"
+},
+{
+"addr": "800A9D4C",
+"name": "MenuDialogOk_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800A9D50",
+"name": "MenuDialogOk_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800A9E50",
+"name": "MenuDialogOk_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800AA478",
+"name": "MenuDialogOk_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800AA580",
+"name": "MenuDialogOk_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800AA584",
+"name": "MenuDialogOk_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800AA7BC",
+"name": "MenuDialogOk_SetMessage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +D4",
+"file": "src/menu/MenuDialog.cpp"
+},
+{
+"addr": "800AA7C4",
+"name": "MenuDialogOk_SetMessage2",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +D8",
+"file": "src/menu/MenuDialog.cpp"
+},
+{
+"addr": "800AA7CC",
+"name": "MenuDialogOk_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800AA960",
+"name": "MenuDialogOk_IsButtonAnimEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/MenuDialogOk.cpp"
+},
+{
+"addr": "800AAA34",
+"name": "MenuDialogYesNo_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AAA38",
+"name": "MenuDialogYesNo_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AAB38",
+"name": "MenuDialogYesNo_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AAFD0",
+"name": "MenuDialogYesNo_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AB100",
+"name": "MenuDialogYesNo_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AB104",
+"name": "MenuDialogYesNo_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AB280",
+"name": "MenuDialogYesNo_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AB37C",
+"name": "MenuDialogYesNo_SetMessage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +124",
+"file": "src/menu/MenuDialog.cpp"
+},
+{
+"addr": "800AB384",
+"name": "MenuDialogYesNo_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AB518",
+"name": "MenuDialogYesNo_IsButtonAnimEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/MenuDialogYesNo.cpp"
+},
+{
+"addr": "800AB5EC",
+"name": "MenuDialogYesNo_SetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deselects the old button, selects the new one, jumps the anims to the end",
+"file": "src/menu/MenuDialog.cpp"
+},
+{
+"addr": "800AB6A0",
+"name": "MenuBaseView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; title bar and scrolling help; class name invented",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800AB6D0",
+"name": "MenuBaseView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; title bar and scrolling help; class name invented",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800AB7B4",
+"name": "MenuBaseView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; title bar and scrolling help; class name invented",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABB5C",
+"name": "MenuBaseView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; title bar and scrolling help; class name invented",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABB60",
+"name": "MenuBaseView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; title bar and scrolling help; class name invented",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABBFC",
+"name": "MenuBaseView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; title bar and scrolling help; class name invented",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABE64",
+"name": "MenuBaseView_SetTitle",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +B0, drawn in the title bar",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABE6C",
+"name": "MenuBaseView_SetHelpText",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +B4 and resets the scroll",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABEAC",
+"name": "MenuBaseView_SetHelpVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores +AC",
+"file": "src/menu/MenuBaseView.cpp"
+},
+{
+"addr": "800ABEB4",
+"name": "OptionCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by COptionTask_Init; class name invented",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ABED8",
+"name": "OptionCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800AC008",
+"name": "OptionCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800AC1E8",
+"name": "OptionCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800AC230",
+"name": "OptionCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800AC39C",
+"name": "OptionCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACBE8",
+"name": "OptionCtrl_GetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACBF0",
+"name": "OptionCtrl_SetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACBF8",
+"name": "OptionCtrl_GetPage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACC00",
+"name": "OptionCtrl_SetPage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACC08",
+"name": "OptionCtrl_UpdateNewMarks",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACC10",
+"name": "OptionCtrl_ShowEditHelp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACC18",
+"name": "OptionCtrl_RefreshTop",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/OptionCtrl.cpp"
+},
+{
+"addr": "800ACC24",
+"name": "COptionTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; installs the vtable",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800ACC70",
+"name": "COptionTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; vtable slot 08",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800ACD24",
+"name": "COptionTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; slot 30, state 1",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800ACDB8",
+"name": "COptionTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; slot 34, state 2",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800ACDE8",
+"name": "COptionTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; slot 44, state 6",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800AD0CC",
+"name": "COptionTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; slot 68",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800AD108",
+"name": "COptionTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class COptionTask, vtable 8026AE88; slot 70, states 7/8",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "800AD20C",
+"name": "OptionTopView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AD210",
+"name": "OptionTopView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AD2F4",
+"name": "OptionTopView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AD720",
+"name": "OptionTopView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AD870",
+"name": "OptionTopView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AD874",
+"name": "OptionTopView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800ADA28",
+"name": "OptionTopView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800ADB50",
+"name": "OptionTopView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800ADCE4",
+"name": "OptionSoundView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800ADCE8",
+"name": "OptionSoundView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800ADE4C",
+"name": "OptionSoundView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AE3F0",
+"name": "OptionSoundView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AE594",
+"name": "OptionSoundView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AE598",
+"name": "OptionSoundView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AE7B0",
+"name": "OptionSoundView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AEA00",
+"name": "OptionSoundView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AEB94",
+"name": "OptionSoundView_SetCursorState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to SetButtonState for the current cursor",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AEBD4",
+"name": "OptionSoundView_SetGuideVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the active byte",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AEBDC",
+"name": "OptionSoundView_ShowHelp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets base help text for the cursor",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800AEBFC",
+"name": "AICardData_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the table pointers",
+"file": "src/ai/AICardData.cpp"
+},
+{
+"addr": "800AED20",
+"name": "AICardData_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees the loaded tables",
+"file": "src/ai/AICardData.cpp"
+},
+{
+"addr": "800AEDE0",
+"name": "AICardData_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads the arq/ang/apr card files and sets the tables",
+"file": "src/ai/AICardData.cpp"
+},
+{
+"addr": "800AEFDC",
+"name": "AICardData_GetPriority",
+"kind": "function",
+"confidence": "likely",
+"evidence": "table 0[chara], chara < 15h",
+"file": "src/ai/AICardData.cpp"
+},
+{
+"addr": "800AF000",
+"name": "AICardData_GetCondition",
+"kind": "function",
+"confidence": "proven",
+"evidence": "+58 + n*10",
+"file": "src/ai/AICardData.cpp"
+},
+{
+"addr": "800AF038",
+"name": "AICardData_FindForbidden",
+"kind": "function",
+"confidence": "likely",
+"evidence": "searches the ang tables for a card",
+"file": "src/ai/AICardData.cpp"
+},
+{
+"addr": "800AF0BC",
+"name": "AIPriority_TestTrue",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns 1, test table 8026B688",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF0C4",
+"name": "AIPriority_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears 0x60 bytes of fields",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF10C",
+"name": "AIPriority_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "only frees itself",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF14C",
+"name": "AIPriority_SetOwner",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores +C +10 +14 +18",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF160",
+"name": "AIPriority_SetContext",
+"kind": "function",
+"confidence": "likely",
+"evidence": "fills the condition context",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF260",
+"name": "AIPriority_SelectTargets",
+"kind": "function",
+"confidence": "likely",
+"evidence": "collects targets that pass the condition",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF554",
+"name": "AIPriority_GetCardScore",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sums priorities of entries whose conditions hold",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF670",
+"name": "AIPriority_IsCardForbidden",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests the forbidden list conditions",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF73C",
+"name": "AIPriority_GetDiscardScore",
+"kind": "function",
+"confidence": "likely",
+"evidence": "score used for discards",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF7A0",
+"name": "AIPriority_CmpEq",
+"kind": "function",
+"confidence": "proven",
+"evidence": "a == b, comparator table 8026B6B0",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF7B0",
+"name": "AIPriority_CmpGe",
+"kind": "function",
+"confidence": "proven",
+"evidence": "a >= b",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF7C4",
+"name": "AIPriority_CmpLe",
+"kind": "function",
+"confidence": "proven",
+"evidence": "a <= b",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF7D8",
+"name": "AIPriority_CmpGt",
+"kind": "function",
+"confidence": "proven",
+"evidence": "a > b",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF7F0",
+"name": "AIPriority_CmpLt",
+"kind": "function",
+"confidence": "proven",
+"evidence": "a < b",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AF808",
+"name": "AIPriority_IsInArea",
+"kind": "function",
+"confidence": "likely",
+"evidence": "position in range test used by the geometry condition",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800AFA5C",
+"name": "AIPriority_TestFieldMonster",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; own or enemy monster values",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B0194",
+"name": "AIPriority_TestHand",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; hand cards",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B1450",
+"name": "AIPriority_TestDCounter",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; D counters",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B1618",
+"name": "AIPriority_TestSetCards",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; set cards",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B17E0",
+"name": "AIPriority_TestLp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; life points",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B1A64",
+"name": "AIPriority_TestStatus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; status effects",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B2538",
+"name": "AIPriority_TestPlace",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; race place",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B2694",
+"name": "AIPriority_TestLap",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; lap",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B2898",
+"name": "AIPriority_TestGeometry",
+"kind": "function",
+"confidence": "likely",
+"evidence": "test table entry; distance and direction",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "800B2FE4",
+"name": "LayoutText_CreateInstance",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates the singleton 803B1FA0",
+"file": "src/menu/LayoutText.cpp"
+},
+{
+"addr": "800B301C",
+"name": "LayoutText_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/menu/LayoutText.cpp"
+},
+{
+"addr": "800B3020",
+"name": "LayoutText_ParseName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "splits font_18_C_a into size index and alignment",
+"file": "src/menu/LayoutText.cpp"
+},
+{
+"addr": "800B31E4",
+"name": "OptionDestinyDrawView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B31E8",
+"name": "OptionDestinyDrawView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B32CC",
+"name": "OptionDestinyDrawView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B36FC",
+"name": "OptionDestinyDrawView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B38C8",
+"name": "OptionDestinyDrawView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3A6C",
+"name": "OptionDestinyDrawView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3B84",
+"name": "OptionDestinyDrawView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; texts Destiny Draw ON/OFF; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3D18",
+"name": "OptionDestinyDrawView_LoadFromProfile",
+"kind": "function",
+"confidence": "likely",
+"evidence": "cursor from profile +916",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3DC0",
+"name": "OptionDestinyDrawView_StoreToProfile",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes profile +916",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3E10",
+"name": "OptionDestinyDrawView_SetCursorState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to SetButtonState",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3E50",
+"name": "OptionDestinyDrawView_SetGuideVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the active byte",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3E58",
+"name": "OptionDestinyDrawView_ShowHelp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets base help text for the cursor",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3E78",
+"name": "OptionDataView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; texts Data Management, Save, Load, Auto Save; loaded but never drawn; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3E84",
+"name": "OptionDataView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; texts Data Management, Save, Load, Auto Save; loaded but never drawn; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B3FA0",
+"name": "OptionDataView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; texts Data Management, Save, Load, Auto Save; loaded but never drawn; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B4428",
+"name": "OptionDataView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; texts Data Management, Save, Load, Auto Save; loaded but never drawn; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B4564",
+"name": "OptionEditView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B4568",
+"name": "OptionEditView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B4680",
+"name": "OptionEditView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B4D9C",
+"name": "OptionEditView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B4ECC",
+"name": "OptionEditView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B50FC",
+"name": "OptionEditView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5258",
+"name": "OptionEditView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B53EC",
+"name": "OptionEditView_SetCursorState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tail call to SetButtonState for the current cursor",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B542C",
+"name": "OptionEditView_SetGuideVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the active byte",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5434",
+"name": "OptionEditView_ShowHelp",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets base help text for the cursor",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5454",
+"name": "OptionEditView_UpdateNewMarks",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads profile bits +9CC and sets the new flags",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B570C",
+"name": "OptionDsLinkView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; texts \"WCS 2009\" Link-up, waiting for a Nintendo DS; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5720",
+"name": "OptionDsLinkView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; texts \"WCS 2009\" Link-up, waiting for a Nintendo DS; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5820",
+"name": "OptionDsLinkView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; texts \"WCS 2009\" Link-up, waiting for a Nintendo DS; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5E10",
+"name": "OptionDsLinkView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; texts \"WCS 2009\" Link-up, waiting for a Nintendo DS; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5EB0",
+"name": "OptionDsLinkView_Begin",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates the 0x328 link object with 80106FC0",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B5F38",
+"name": "OptionDsLinkView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; texts \"WCS 2009\" Link-up, waiting for a Nintendo DS; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B60BC",
+"name": "OptionDsLinkView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; texts \"WCS 2009\" Link-up, waiting for a Nintendo DS; class name invented",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B64F8",
+"name": "OptionDsLinkView_SetGuideVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores the active byte",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B6500",
+"name": "OptionDsLinkView_GetResult",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns +145; success unlocks item 0x10000",
+"file": "src/menu/OptionView.cpp"
+},
+{
+"addr": "800B6508",
+"name": "TutorialData_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears 0xC bytes",
+"file": "src/race/TutorialData.cpp"
+},
+{
+"addr": "800B651C",
+"name": "TutorialData_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees file and table",
+"file": "src/race/TutorialData.cpp"
+},
+{
+"addr": "800B6588",
+"name": "TutorialData_LoadRequest",
+"kind": "function",
+"confidence": "proven",
+"evidence": "async load of /Tutorial/Tutorial.dat",
+"file": "src/race/TutorialData.cpp"
+},
+{
+"addr": "800B65DC",
+"name": "TutorialData_IsLoading",
+"kind": "function",
+"confidence": "likely",
+"evidence": "file-ready test",
+"file": "src/race/TutorialData.cpp"
+},
+{
+"addr": "800B661C",
+"name": "TutorialData_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "offset to pointer fix-up in 0xCC-byte steps",
+"file": "src/race/TutorialData.cpp"
+},
+{
+"addr": "800B66B0",
+"name": "TutorialData_GetLesson",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns lesson n",
+"file": "src/race/TutorialData.cpp"
+},
+{
+"addr": "800B66E0",
+"name": "TuneUpCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CTuneUpTask_Init; class name invented",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B6704",
+"name": "TuneUpCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B678C",
+"name": "TuneUpCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B6860",
+"name": "TuneUpCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B68A8",
+"name": "TuneUpCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B6900",
+"name": "TuneUpCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B6A80",
+"name": "TuneUpCtrl_GetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B6A88",
+"name": "TuneUpCtrl_IsDeciding",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/TuneUpCtrl.cpp"
+},
+{
+"addr": "800B6A90",
+"name": "CTuneUpTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; installs the vtable",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B6ADC",
+"name": "CTuneUpTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; vtable slot 08",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B6B64",
+"name": "CTuneUpTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; slot 30, state 1",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B6BF8",
+"name": "CTuneUpTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; slot 34, state 2",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B6C28",
+"name": "CTuneUpTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; slot 44, state 6",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B6EFC",
+"name": "CTuneUpTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; slot 68",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B6F38",
+"name": "CTuneUpTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTuneUpTask, vtable 8026C228; slot 70, states 7/8",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "800B702C",
+"name": "TuneUpView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7030",
+"name": "TuneUpView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7164",
+"name": "TuneUpView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7878",
+"name": "TuneUpView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B79C4",
+"name": "TuneUpView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B79C8",
+"name": "TuneUpView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7BD8",
+"name": "TuneUpView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7CC4",
+"name": "TuneUpView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7E58",
+"name": "TuneUpView_IsButtonAnimEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7F2C",
+"name": "TuneUpView_sinit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "static init of vec3 802A6A30 (-140,0,0)",
+"file": "src/menu/TuneUpView.cpp"
+},
+{
+"addr": "800B7F4C",
+"name": "StoryView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B7F50",
+"name": "StoryView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B80E8",
+"name": "StoryView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B8828",
+"name": "StoryView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B89E0",
+"name": "StoryView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B89E4",
+"name": "StoryView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B8D80",
+"name": "StoryView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B8E58",
+"name": "StoryView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B8FF8",
+"name": "StoryView_IsButtonAnimEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/StoryView.cpp"
+},
+{
+"addr": "800B90CC",
+"name": "StoryCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CStoryTask_Init; class name invented",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B90E4",
+"name": "StoryCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B9150",
+"name": "StoryCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B9218",
+"name": "StoryCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B9260",
+"name": "StoryCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B92B4",
+"name": "StoryCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B941C",
+"name": "StoryCtrl_GetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B9424",
+"name": "StoryCtrl_IsDeciding",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/StoryCtrl.cpp"
+},
+{
+"addr": "800B942C",
+"name": "CStoryTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; installs the vtable",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B9478",
+"name": "CStoryTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; vtable slot 08",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B951C",
+"name": "CStoryTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; slot 30, state 1",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B95D0",
+"name": "CStoryTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; slot 34, state 2",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B9600",
+"name": "CStoryTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; slot 44, state 6",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B98CC",
+"name": "CStoryTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; slot 68",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B9908",
+"name": "CStoryTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTask, vtable 8026C8D0; slot 70, states 7/8",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "800B9990",
+"name": "StorySelectCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CStorySelectTask_Init; class name invented",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B99B0",
+"name": "StorySelectCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B9A38",
+"name": "StorySelectCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B9B08",
+"name": "StorySelectCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B9B50",
+"name": "StorySelectCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B9BA8",
+"name": "StorySelectCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B9DF4",
+"name": "StorySelectCtrl_IsDeciding",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/StorySelectCtrl.cpp"
+},
+{
+"addr": "800B9DFC",
+"name": "CStorySelectTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; installs the vtable",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800B9E48",
+"name": "CStorySelectTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; vtable slot 08",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800B9ED0",
+"name": "CStorySelectTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; slot 30, state 1",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800B9F64",
+"name": "CStorySelectTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; slot 34, state 2",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800B9F94",
+"name": "CStorySelectTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; slot 44, state 6",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800BA16C",
+"name": "CStorySelectTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; slot 68",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800BA1A8",
+"name": "CStorySelectTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStorySelectTask, vtable 8026C958; slot 70, states 7/8",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "800BA230",
+"name": "StorySelectView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BA234",
+"name": "StorySelectView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BA334",
+"name": "StorySelectView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BA79C",
+"name": "StorySelectView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BAAAC",
+"name": "StorySelectView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BAAB0",
+"name": "StorySelectView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BAD18",
+"name": "StorySelectView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BAF38",
+"name": "StorySelectView_GetSelectedStage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "table 8026CD98[row*4+column]",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BAF5C",
+"name": "StorySelectView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BB0F0",
+"name": "StorySelectView_IsButtonAnimEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "800BB1C4",
+"name": "RaceMonsterHud_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot +34 of the HUD manager 80067968",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BB270",
+"name": "RaceMonsterHud_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models and anims",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BB454",
+"name": "RaceMonsterHud_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads the plate model and digit textures",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC048",
+"name": "RaceMonsterHud_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC04C",
+"name": "RaceMonsterHud_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "initial state",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC100",
+"name": "RaceMonsterHud_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC104",
+"name": "RaceMonsterHud_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the plate",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC2B4",
+"name": "RaceMonsterHud_SetState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "0 hides the plate, 1-5 show it with one of four anims",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC404",
+"name": "RaceMonsterHud_SetPos",
+"kind": "function",
+"confidence": "likely",
+"evidence": "vec3 from the monster position (8006EC34)",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC420",
+"name": "RaceMonsterHud_SetNumber",
+"kind": "function",
+"confidence": "likely",
+"evidence": "which 0/1 = monster values 1A4/1AC, style up/down/equal against the card base value",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC740",
+"name": "RaceMonsterHud_SetGauge",
+"kind": "function",
+"confidence": "likely",
+"evidence": "ratio monster 19C/19E to frame 0-99",
+"file": "src/race/RaceMonsterHud.cpp"
+},
+{
+"addr": "800BC808",
+"name": "StoryInterCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CStoryInterTask_Init; class name invented",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BC82C",
+"name": "StoryInterCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BC8B4",
+"name": "StoryInterCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BC984",
+"name": "StoryInterCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BC9CC",
+"name": "StoryInterCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BCA24",
+"name": "StoryInterCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BCBA4",
+"name": "StoryInterCtrl_GetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/StoryInterCtrl.cpp"
+},
+{
+"addr": "800BCBAC",
+"name": "CStoryInterTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; installs the vtable",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BCBF8",
+"name": "CStoryInterTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; vtable slot 08",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BCC8C",
+"name": "CStoryInterTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; slot 30, state 1",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BCD20",
+"name": "CStoryInterTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; slot 34, state 2",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BCD50",
+"name": "CStoryInterTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; slot 44, state 6",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BD000",
+"name": "CStoryInterTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; slot 68",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BD03C",
+"name": "CStoryInterTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryInterTask, vtable 8026CF08; slot 70, states 7/8",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "800BD13C",
+"name": "StoryInterView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BD140",
+"name": "StoryInterView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BD260",
+"name": "StoryInterView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BD88C",
+"name": "StoryInterView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BD9C4",
+"name": "StoryInterView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BD9C8",
+"name": "StoryInterView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BDD28",
+"name": "StoryInterView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/StoryInterView.cpp"
+},
+{
+"addr": "800BDE78",
+"name": "CStoryScriptTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; installs the vtable",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BDEF4",
+"name": "CStoryScriptTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; vtable slot 08",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BDF6C",
+"name": "CStoryScriptTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; slot 30, state 1",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BDFF0",
+"name": "CStoryScriptTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; slot 34, state 2",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE020",
+"name": "CStoryScriptTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; slot 44, state 6",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE448",
+"name": "CStoryScriptTask_Main2",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot 48, returns 0",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE450",
+"name": "CStoryScriptTask_Main3",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot 4C, returns 0",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE458",
+"name": "CStoryScriptTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; slot 68",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE4A0",
+"name": "CStoryScriptTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryScriptTask, vtable 8026E090; slot 70, states 7/8",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE548",
+"name": "CStoryScriptTask_ScanScriptDir",
+"kind": "function",
+"confidence": "likely",
+"evidence": "opens /Script, keeps names ending in dat in the +1C list",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "800BE6D0",
+"name": "StoryTitleCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CStoryTitleTask_Init; class name invented",
+"file": "src/menu/StoryTitleCtrl.cpp"
+},
+{
+"addr": "800BE6F4",
+"name": "StoryTitleCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/StoryTitleCtrl.cpp"
+},
+{
+"addr": "800BE77C",
+"name": "StoryTitleCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/StoryTitleCtrl.cpp"
+},
+{
+"addr": "800BE860",
+"name": "StoryTitleCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/StoryTitleCtrl.cpp"
+},
+{
+"addr": "800BE8A8",
+"name": "StoryTitleCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/StoryTitleCtrl.cpp"
+},
+{
+"addr": "800BE8F8",
+"name": "StoryTitleCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/StoryTitleCtrl.cpp"
+},
+{
+"addr": "800BEA5C",
+"name": "CStoryTitleTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; installs the vtable",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BEAA8",
+"name": "CStoryTitleTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; vtable slot 08",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BEB30",
+"name": "CStoryTitleTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; slot 30, state 1",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BEBC8",
+"name": "CStoryTitleTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; slot 34, state 2",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BEBF8",
+"name": "CStoryTitleTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; slot 44, state 6",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BED50",
+"name": "CStoryTitleTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; slot 68",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BED8C",
+"name": "CStoryTitleTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CStoryTitleTask, vtable 8026E118; slot 70, states 7/8",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "800BEE14",
+"name": "StoryTitleView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BEE18",
+"name": "StoryTitleView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BEEC8",
+"name": "StoryTitleView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BF0C0",
+"name": "StoryTitleView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BF0CC",
+"name": "StoryTitleView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BF0D0",
+"name": "StoryTitleView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BF1AC",
+"name": "StoryTitleView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/StoryTitleView.cpp"
+},
+{
+"addr": "800BF1B4",
+"name": "TutorialMenuCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CTutorialMenuTask_Init; class name invented",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF1D4",
+"name": "TutorialMenuCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF25C",
+"name": "TutorialMenuCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF320",
+"name": "TutorialMenuCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF368",
+"name": "TutorialMenuCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF3C0",
+"name": "TutorialMenuCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF4D0",
+"name": "TutorialMenuCtrl_GetCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "one-field accessor or forwarder used by the task",
+"file": "src/menu/TutorialMenuCtrl.cpp"
+},
+{
+"addr": "800BF4D8",
+"name": "CTutorialMenuTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; installs the vtable",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF528",
+"name": "CTutorialMenuTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; vtable slot 08",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF5B0",
+"name": "CTutorialMenuTask_SetSaveFlag",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores byte +24, tested before the save task starts",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF5B8",
+"name": "CTutorialMenuTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; slot 30, state 1",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF64C",
+"name": "CTutorialMenuTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; slot 34, state 2",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF67C",
+"name": "CTutorialMenuTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; slot 44, state 6",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF95C",
+"name": "CTutorialMenuTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; slot 68",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BF998",
+"name": "CTutorialMenuTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CTutorialMenuTask, vtable 8026E340; slot 70, states 7/8",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "800BFA20",
+"name": "TutorialMenuView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800BFA24",
+"name": "TutorialMenuView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800BFB24",
+"name": "TutorialMenuView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800BFF8C",
+"name": "TutorialMenuView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800C011C",
+"name": "TutorialMenuView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800C0120",
+"name": "TutorialMenuView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800C02B4",
+"name": "TutorialMenuView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/TutorialMenuView.cpp"
+},
+{
+"addr": "800C03FC",
+"name": "GrandprixCtrl_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears fields, called by CGrandprixTask_Init; class name invented",
+"file": "src/menu/GrandprixCtrl.cpp"
+},
+{
+"addr": "800C041C",
+"name": "GrandprixCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes the view, then itself; class name invented",
+"file": "src/menu/GrandprixCtrl.cpp"
+},
+{
+"addr": "800C04A4",
+"name": "GrandprixCtrl_Setup",
+"kind": "function",
+"confidence": "likely",
+"evidence": "creates and loads the view; class name invented",
+"file": "src/menu/GrandprixCtrl.cpp"
+},
+{
+"addr": "800C0570",
+"name": "GrandprixCtrl_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state machine over Input, called from the task Main; class name invented",
+"file": "src/menu/GrandprixCtrl.cpp"
+},
+{
+"addr": "800C05B8",
+"name": "GrandprixCtrl_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to the view while active; class name invented",
+"file": "src/menu/GrandprixCtrl.cpp"
+},
+{
+"addr": "800C0610",
+"name": "GrandprixCtrl_Input",
+"kind": "function",
+"confidence": "likely",
+"evidence": "reads pad trigger/repeat, moves the cursor, plays 4FB/4FC/4F9; class name invented",
+"file": "src/menu/GrandprixCtrl.cpp"
+},
+{
+"addr": "800C07C4",
+"name": "CGrandprixTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; installs the vtable",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C0810",
+"name": "CGrandprixTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; vtable slot 08",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C0898",
+"name": "CGrandprixTask_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; slot 30, state 1",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C092C",
+"name": "CGrandprixTask_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; slot 34, state 2",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C095C",
+"name": "CGrandprixTask_Main",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; slot 44, state 6",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C0B38",
+"name": "CGrandprixTask_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; slot 68",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C0B74",
+"name": "CGrandprixTask_WaitChild",
+"kind": "function",
+"confidence": "proven",
+"evidence": "RTTI class CGrandprixTask, vtable 8026E5F8; slot 70, states 7/8",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "800C0BFC",
+"name": "GrandprixView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called right after new; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C0C00",
+"name": "GrandprixView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models, anims and resource file; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C0D34",
+"name": "GrandprixView_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads brres models/anims and layout nodes; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C1308",
+"name": "GrandprixView_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "binds texts by message id and starts the open anims; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C15E4",
+"name": "GrandprixView_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-frame step called by the ctrl; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C15E8",
+"name": "GrandprixView_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the models, then texts, button guide; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C1950",
+"name": "GrandprixView_MoveCursor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "changes cursor field, refreshes help text; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C1ACC",
+"name": "GrandprixView_SetButtonState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "switches button anim by state; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C1C60",
+"name": "GrandprixView_IsButtonAnimEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "tests end of the current button anim; class name invented",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C1D34",
+"name": "GrandprixView_sinit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "static init of vec3 802A6AA0 (-20,0.5,-10)",
+"file": "src/menu/GrandprixView.cpp"
+},
+{
+"addr": "800C1D58",
+"name": "RaceNoticeHud_ctor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "slot +44 of the HUD manager; what it shows is not confirmed",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C1E6C",
+"name": "RaceNoticeHud_dtor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "frees models and anims",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C2328",
+"name": "RaceNoticeHud_Load",
+"kind": "function",
+"confidence": "guess",
+"evidence": "loads f01_01..f14_02",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C4940",
+"name": "RaceNoticeHud_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C4944",
+"name": "RaceNoticeHud_Reset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "initial state",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C4990",
+"name": "RaceNoticeHud_Update",
+"kind": "function",
+"confidence": "guess",
+"evidence": "steps anims",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C4B84",
+"name": "RaceNoticeHud_Draw",
+"kind": "function",
+"confidence": "guess",
+"evidence": "draws active parts",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C50F0",
+"name": "RaceNoticeHud_SetState",
+"kind": "function",
+"confidence": "guess",
+"evidence": "31-way switch 8026EFB8, on/off for 14 parts",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C5674",
+"name": "RaceNoticeHud_IsAnimEnd",
+"kind": "function",
+"confidence": "guess",
+"evidence": "switch 8026F034, anim end by part",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C58E0",
+"name": "RaceNoticeHud_SetTime",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clamps to 360000 frames, splits by 3600 and 60 into minutes, seconds and hundredths for the digit models",
+"file": "src/race/RaceNoticeHud.cpp"
+},
+{
+"addr": "800C5BB4",
+"name": "CRaceTutorialCtrl_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs RTTI vtable 8026F078",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "800C5BF0",
+"name": "CRaceTutorialCtrl_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees itself, base dtor",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "800C5C48",
+"name": "CRaceTutorialCtrl_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "800C5C4C",
+"name": "CRaceBikeCtrlBase_CallReset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "virtual call of slot 8, called from 800278D4",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "800C5C5C",
+"name": "CRaceTutorialCtrl_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot 8",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "800C5C68",
+"name": "CRaceTutorialCtrl_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable slot C",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "800C5D1C",
+"name": "RaceDeckHud_ctor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "slot +54 of the HUD manager",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C5D64",
+"name": "RaceDeckHud_dtor",
+"kind": "function",
+"confidence": "guess",
+"evidence": "frees models and anims",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C5F54",
+"name": "RaceDeckHud_Load",
+"kind": "function",
+"confidence": "guess",
+"evidence": "loads models h02_01/h03_01 and digits",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C6BF0",
+"name": "RaceDeckHud_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C6BF4",
+"name": "RaceDeckHud_Reset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "initial state",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C6CB4",
+"name": "RaceDeckHud_Update",
+"kind": "function",
+"confidence": "guess",
+"evidence": "steps anims",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C6D28",
+"name": "RaceDeckHud_Draw",
+"kind": "function",
+"confidence": "guess",
+"evidence": "draws the models",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C6F88",
+"name": "RaceDeckHud_SetState",
+"kind": "function",
+"confidence": "guess",
+"evidence": "switch 8026F098, on/off pairs for 4 parts",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C709C",
+"name": "RaceDeckHud_IsAnimEnd",
+"kind": "function",
+"confidence": "guess",
+"evidence": "anim end by part",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C714C",
+"name": "RaceDeckHud_SetNumber",
+"kind": "function",
+"confidence": "guess",
+"evidence": "two digits 0-99; 800396C4 passes player +82 minus +84",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C724C",
+"name": "RaceDeckHud_SetDrawnCard",
+"kind": "function",
+"confidence": "guess",
+"evidence": "frame of the drawn-card anim, from the queue at player +478",
+"file": "src/race/RaceDeckHud.cpp"
+},
+{
+"addr": "800C728C",
+"name": "RaceStatusHud_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "slot +64 of the HUD manager",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C72B4",
+"name": "RaceStatusHud_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frees models and anims",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7380",
+"name": "RaceStatusHud_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "loads l01_01..l04_01",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7A80",
+"name": "RaceStatusHud_Empty",
+"kind": "function",
+"confidence": "proven",
+"evidence": "empty function",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7A84",
+"name": "RaceStatusHud_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "all icons off",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7AA4",
+"name": "RaceStatusHud_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steps anims",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7B14",
+"name": "RaceStatusHud_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws active icons",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7C28",
+"name": "RaceStatusHud_SetMessage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "icon 0-3 on/off; 8003A6E8 sets them from active effect ids 1F, 21, B, E",
+"file": "src/race/RaceStatusHud.cpp"
+},
+{
+"addr": "800C7CC4",
+"name": "CardListView_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears the object",
+"file": "src/menu/CardListView.cpp"
+},
+{
+"addr": "800C7CF4",
+"name": "CardListView_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "Release then delete",
+"file": "src/menu/CardListView.cpp"
+},
+{
+"addr": "800C7D48",
+"name": "CardListView_Clear",
+"kind": "function",
+"confidence": "likely",
+"evidence": "memsets all arrays, sets the widescreen scale at +DD4",
+"file": "src/menu/CardListView.cpp"
+},
+{
+"addr": "800C7E5C",
+"name": "CardListView_Release",
+"kind": "function",
+"confidence": "likely",
+"evidence": "deletes models of the 4 blocks and 126 card icons each",
+"file": "src/menu/CardListView.cpp"
+},
+{
+"addr": "80254B60",
+"name": "sRaceVoiceIds",
+"kind": "data",
+"confidence": "proven",
+"evidence": "16 characters x 0xF4 bytes (61 sound ids), indexed by character*0xF4",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "802692B0",
+"name": "sStoryScriptOpTable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "26 member function pointers of 12 bytes, indexed by opcode",
+"file": "src/story/StoryScript.cpp"
+},
+{
+"addr": "802693E8",
+"name": "sScriptChrInfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "22 x 0x6C: evc name, /story_xxx.brres, face and anim names",
+"file": "src/story/ScriptData.cpp"
+},
+{
+"addr": "80269CC8",
+"name": "sScriptBgInfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "14 x 8 background names",
+"file": "src/story/ScriptData.cpp"
+},
+{
+"addr": "80269D38",
+"name": "sScriptBgSolidInfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "14 x 8 _sold background names",
+"file": "src/story/ScriptData.cpp"
+},
+{
+"addr": "80269DA8",
+"name": "CScriptTextWindow_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CScriptTextWindow",
+"file": "src/story/CScriptTextWindow.cpp"
+},
+{
+"addr": "80269DC8",
+"name": "sRaceVoiceKindColumn",
+"kind": "data",
+"confidence": "proven",
+"evidence": "s32 per request kind, column of sRaceVoiceIds",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "80269E20",
+"name": "sRaceVoiceMonsters",
+"kind": "data",
+"confidence": "proven",
+"evidence": "16 characters x 5 s16 monster numbers, searched by RaceVoice_PlayKind4",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "80269EC0",
+"name": "sRaceVoiceMonstersKind6",
+"kind": "data",
+"confidence": "proven",
+"evidence": "16 characters x 5 s16 monster numbers, searched by RaceVoice_PlayKind6",
+"file": "src/race/RaceVoice.cpp"
+},
+{
+"addr": "8026A238",
+"name": "CProfileSelectTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CProfileSelectTask.cpp"
+},
+{
+"addr": "8026A650",
+"name": "CProfileDataTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CProfileDataTask.cpp"
+},
+{
+"addr": "8026AE88",
+"name": "COptionTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/COptionTask.cpp"
+},
+{
+"addr": "8026B688",
+"name": "sAIConditionTests",
+"kind": "data",
+"confidence": "proven",
+"evidence": "function pointers called by condition type",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "8026B6B0",
+"name": "sAIComparators",
+"kind": "data",
+"confidence": "proven",
+"evidence": "5 function pointers Eq GE LE GT LT",
+"file": "src/ai/AIPriority.cpp"
+},
+{
+"addr": "8026C228",
+"name": "CTuneUpTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CTuneUpTask.cpp"
+},
+{
+"addr": "8026C8D0",
+"name": "CStoryTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CStoryTask.cpp"
+},
+{
+"addr": "8026C958",
+"name": "CStorySelectTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CStorySelectTask.cpp"
+},
+{
+"addr": "8026CD98",
+"name": "sStorySelectStageTable",
+"kind": "data",
+"confidence": "likely",
+"evidence": "4 pages x 4 stage ids read by BAF38",
+"file": "src/menu/StorySelectView.cpp"
+},
+{
+"addr": "8026CF08",
+"name": "CStoryInterTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CStoryInterTask.cpp"
+},
+{
+"addr": "8026D2E0",
+"name": "sStoryScriptPaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "stage*0x100 + mode*0x40 path strings Script/st_001_a_op.dat ...",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "8026E090",
+"name": "CStoryScriptTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CStoryScriptTask.cpp"
+},
+{
+"addr": "8026E118",
+"name": "CStoryTitleTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CStoryTitleTask.cpp"
+},
+{
+"addr": "8026E340",
+"name": "CTutorialMenuTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CTutorialMenuTask.cpp"
+},
+{
+"addr": "8026E5F8",
+"name": "CGrandprixTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name pointer in word 0",
+"file": "src/menu/CGrandprixTask.cpp"
+},
+{
+"addr": "8026F078",
+"name": "CRaceTutorialCtrl_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name, base CRaceBikeCtrlBase",
+"file": "src/race/CRaceTutorialCtrl.cpp"
+},
+{
+"addr": "803B1FA0",
+"name": "gLayoutText",
+"kind": "data",
+"confidence": "likely",
+"evidence": "singleton written by B2FE4",
+"file": "src/menu/LayoutText.cpp"
+}
+]

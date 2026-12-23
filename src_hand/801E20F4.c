@@ -1,0 +1,87 @@
+/* wb-flags: -ipa file -inline auto -fp_contract off -Cpp_exceptions off -use_lmw_stmw off -sdata 0 -sdata2 0 */
+/* The part of a hardware voice (AX voice) that this file touches.
+   "block" is the parameter block that is handed to the DSP. */
+typedef struct AxVoice {
+    u8  links[0x14];
+    void* userContext;          /* 0x14: the synthesizer that owns the voice */
+    u32 indexKey;               /* 0x18: key into the voice index list */
+    u32 syncFlags;              /* 0x1C: which parts of the block have changed */
+    u8  pad20[0x10];
+    u16 srcSelect;              /* 0x30: which resampler the DSP uses */
+    u8  pad32[6];
+    u16 state;                  /* 0x38: 0 = stopped, 1 = running */
+    u8  pad3A[0x5C];
+    u16 loopFlag;               /* 0x96 */
+    u16 sampleFormat;           /* 0x98 */
+    u16 loopAddress[2];         /* 0x9A: all addresses are high half, low half */
+    u16 endAddress[2];          /* 0x9E */
+    u16 currentAddress[2];      /* 0xA2 */
+    u16 adpcmCoefs[16];         /* 0xA6 */
+    u16 adpcmGain;              /* 0xC6 */
+    u16 adpcmPredScale;         /* 0xC8 */
+    u16 adpcmHistory[2];        /* 0xCA */
+    u16 srcRatio[2];            /* 0xCE: playback speed, 16.16 fixed point */
+    u16 srcAddressFraction;     /* 0xD2 */
+    u16 srcLastSamples[4];      /* 0xD4 */
+    u16 loopPredScale;          /* 0xDC */
+    u16 loopHistory[2];         /* 0xDE */
+} AxVoice;
+
+/* How a region of keys plays its sample. */
+typedef struct SynRegion {
+    u8  baseNote;              /* 0x00: key at which the sample sounds unchanged */
+    s16 tuneCents;               /* 0x02: in cents */
+    s32 attenuation;            /* 0x04 */
+    u32 loopStart;              /* 0x08: in samples */
+    u32 loopLength;             /* 0x0C: in samples */
+} SynRegion;
+
+typedef struct SynSample {
+    u16 format;                 /* 0x00 */
+    u16 sampleRate;             /* 0x02: in Hz */
+    u32 offset;                 /* 0x04: from the start of the sample memory */
+    u32 length;                 /* 0x08: in samples */
+} SynSample;
+
+/* Decoder state of a compressed sample. */
+typedef struct SynAdpcm {
+    u16 coefs[16];              /* 0x00 */
+    u16 gain;                   /* 0x20 */
+    u16 predScale;              /* 0x22 */
+    u16 history[2];             /* 0x24 */
+    u16 loopPredScale;          /* 0x28 */
+    u16 loopHistory[2];         /* 0x2A */
+} SynAdpcm;
+
+struct Synth;
+
+/* One sounding note. */
+typedef struct SynVoice {
+    void* next;                 /* 0x00 */
+    AxVoice* axVoice;           /* 0x04 */
+    struct Synth* synth;        /* 0x08 */
+    u8  midiChannel;            /* 0x0C */
+    u8  key;                    /* 0x0D */
+    u8  velocity;               /* 0x0E */
+    SynRegion* region;          /* 0x10 */
+    void* articulation;         /* 0x14 */
+    SynSample* sample;          /* 0x18 */
+    SynAdpcm* adpcm;            /* 0x1C */
+    s32 isLooped;               /* 0x20 */
+    f32 sampleRateRatio;        /* 0x24: sample rate against the output rate */
+    s32 cents;                  /* 0x28: distance to the unity note, 16.16 fixed point */
+    s32 attenuation;            /* 0x2C */
+    u32 envelopeState;          /* 0x30 */
+    u8  pad34[0x18];
+} SynVoice;                     /* 0x4C bytes */
+
+/* Works out the pitch of a new note: how fast the sample runs against the
+   32 kHz output, and how far the key is from the one the sample was recorded at. */
+void __HBMSYNSetupPitch(SynVoice* voice) {
+    SynRegion* region = voice->region;
+
+    voice->sampleRateRatio = (f32)voice->sample->sampleRate / 32000.0f;
+
+    voice->cents = (voice->key - region->baseNote) * 100;
+    voice->cents = (voice->cents + region->tuneCents) << 16;
+}

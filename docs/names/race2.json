@@ -1,0 +1,3818 @@
+[
+{
+"addr": "80079F74",
+"name": "FontMgr_CalcStringWidth",
+"kind": "function",
+"confidence": "proven",
+"evidence": "NW4R TextWriterBase.h asserts; sums widths with the writer of the chosen font",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007A7C0",
+"name": "FontMgr_GetLineHeight",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns 43AA8/B0/B8/C0 by font kind, optional gap 43AC8",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007A8A8",
+"name": "FontMgr_LoadFont",
+"kind": "function",
+"confidence": "proven",
+"evidence": "loads /DebugFont/font11_LZ.bin and the other fonts by kind, CharWriter.h assert",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007AFB8",
+"name": "FontMgr_ReleaseFont",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees writer/font/file of one font slot",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B300",
+"name": "FontMgr_IsFontLoaded",
+"kind": "function",
+"confidence": "proven",
+"evidence": "polls the font file and ready flag; menus wait on it",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B3B8",
+"name": "FontMgr_SetUnk43A9C",
+"kind": "function",
+"confidence": "guess",
+"evidence": "plain setter",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B3C4",
+"name": "FontMgr_SetNextLineY",
+"kind": "function",
+"confidence": "guess",
+"evidence": "plain setter",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B3D0",
+"name": "FontMgr_GetNextLineY",
+"kind": "function",
+"confidence": "guess",
+"evidence": "plain getter",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B3DC",
+"name": "String_ReplaceAll",
+"kind": "function",
+"confidence": "proven",
+"evidence": "replaces every occurrence of a token in a buffer (used for the player name token)",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B48C",
+"name": "FontMgr_BeginClip",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets clip count 43AD4 for text drawing",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B49C",
+"name": "FontMgr_AddClipRange",
+"kind": "function",
+"confidence": "likely",
+"evidence": "appends a 0x18 record (max 4) at 43ADC",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "8007B520",
+"name": "CardInfo_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0x28 singleton gCardInfo",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B588",
+"name": "CardInfo_LoadDefault",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens /Card/CardInfo.dat",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B604",
+"name": "CardInfo_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens the given CardInfo path",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B678",
+"name": "CardInfo_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "waits for file then parses it",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B718",
+"name": "CardInfo_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "returns 1 while file is busy",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B7CC",
+"name": "CardInfo_GetCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "index into 0x2C records, count at header+6",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B7FC",
+"name": "CardInfo_GetMonster",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x40 records, count at header+8; card type 0",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B82C",
+"name": "CardInfo_GetMagic",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x20 records, count header+A; card type 1",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B85C",
+"name": "CardInfo_GetTrap",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x2C records, count header+C; card type 2",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B88C",
+"name": "CardInfo_GetShot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x44 records, count header+E; read by the projectile code",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B8BC",
+"name": "CardInfo_GetDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x4C records, count header+10; +48 is name text id",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B8EC",
+"name": "CardInfo_GetPlayerDeck",
+"kind": "function",
+"confidence": "likely",
+"evidence": "0x7A records, 21 entries built after parse",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B914",
+"name": "CardInfo_GetCardDetailName",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+08; drawn as main text box 0 in card lists/detail",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007B9A0",
+"name": "CardInfo_GetCardName",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+0C; name line in race card HUD and card window",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BA2C",
+"name": "CardInfo_GetCardShortName",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+10; box 0 of one list screen",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BAB8",
+"name": "CardInfo_GetCardDetailDescription",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+18; box 2 of card detail",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BB44",
+"name": "CardInfo_GetCardDetailTypeLine",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+1C; box 1 of card detail",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BBD0",
+"name": "CardInfo_GetCardTypeLine",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+20; extra text for one card type in the race card window",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BC5C",
+"name": "CardInfo_GetCardDescription",
+"kind": "function",
+"confidence": "likely",
+"evidence": "TextData_GetText of card+24; scrolling description in race HUD",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BCE8",
+"name": "CardInfo_Parse",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets the six table pointers from header counts and builds player decks",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "8007BEB8",
+"name": "AnmSet_ctorIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates own G3dRes then loads all anim kinds by index",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007BF60",
+"name": "AnmSet_ctorName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates own G3dRes then loads all anim kinds by name",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C008",
+"name": "AnmSet_ctorSharedIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "uses caller's G3dRes, by index",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C064",
+"name": "AnmSet_ctorSharedName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "uses caller's G3dRes, by name",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C0C0",
+"name": "AnmSet_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "destroys chr/clr/shp/texsrt/texpat/vis AnmObj and own resource",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C198",
+"name": "AnmSet_SetRate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls AnmObj SetUpdateRate on each kind",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C298",
+"name": "AnmSet_Restart",
+"kind": "function",
+"confidence": "proven",
+"evidence": "SetFrame(0) and rate reset on each kind",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C414",
+"name": "AnmSet_Attach",
+"kind": "function",
+"confidence": "proven",
+"evidence": "attaches each kind to the model",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007C4C4",
+"name": "AnmSet_LoadIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResFile GetResAnm* by index for six kinds",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007CA24",
+"name": "AnmSet_LoadName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResFile GetResAnm* by name for six kinds",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007CF84",
+"name": "AnmSet_IsEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "compares frame with max frame +20",
+"file": "src/game/graphics/anm_set.cpp"
+},
+{
+"addr": "8007D170",
+"name": "Anm_ctorOwnName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates own G3dRes, one anim kind by name",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D214",
+"name": "Anm_ctorIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "one anim kind by index",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D2A8",
+"name": "Anm_ctorName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "one anim kind by name",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D33C",
+"name": "Anm_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "destroys the AnmObj of its kind and own resource",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D404",
+"name": "Anm_GetObj",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns AnmObj by kind +1C",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D464",
+"name": "Anm_UpdateFrame",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AnmObj vtable+24",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D4FC",
+"name": "Anm_SetFrame",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AnmObj vtable+1C",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D594",
+"name": "Anm_SetRate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AnmObj vtable+28",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D634",
+"name": "Anm_Restart",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frame 0 and stored rate",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D78C",
+"name": "Anm_Stop",
+"kind": "function",
+"confidence": "proven",
+"evidence": "rate 0",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D838",
+"name": "Anm_GetFrame",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AnmObj vtable+20",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D8D4",
+"name": "Anm_IsEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frame compared with max frame +20",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007D9D0",
+"name": "Anm_LoadIndex",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResFile GetResAnm* by index, switch on kind",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007DE9C",
+"name": "Anm_LoadName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "ResFile GetResAnm* by name, switch on kind",
+"file": "src/game/graphics/anm.cpp"
+},
+{
+"addr": "8007E368",
+"name": "RaceCardHud_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x834 object",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "8007E6A0",
+"name": "RaceCardHud_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees all models/anims/layouts of the object",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "8007EB48",
+"name": "RaceCardHud_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates hand/set/notice card models and a01..a06 anims",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80081FA0",
+"name": "RaceCardHud_Reset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty; called from HUD container Reset",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80081FA4",
+"name": "RaceCardHud_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called from HUD container Start",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "8008206C",
+"name": "RaceCardHud_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "per-frame states and text scroll",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80082268",
+"name": "RaceCardHud_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws hand, set and notice models plus card text",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "800829E0",
+"name": "RaceCardHud_SetHandCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "card texture frame for hand slot",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80082A30",
+"name": "RaceCardHud_SetSetCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "card texture frame for set slot",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80082AC0",
+"name": "RaceCardHud_SetNoticeCard",
+"kind": "function",
+"confidence": "proven",
+"evidence": "notice card frame and card name text",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80082B88",
+"name": "RaceCardHud_SetCostInfo",
+"kind": "function",
+"confidence": "likely",
+"evidence": "number/cost display of one slot, switch on type",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80082E5C",
+"name": "RaceCardHud_SetHandCardState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state switch (jump table 802686A4)",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80083B2C",
+"name": "RaceCardHud_ShiftHandCard",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies one hand slot's display to another",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80083D3C",
+"name": "RaceCardHud_SetSetCardState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state switch (jump table 802686EC)",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "800842E4",
+"name": "RaceCardHud_SetNoticeState",
+"kind": "function",
+"confidence": "likely",
+"evidence": "0 none, 1 in, 2 out",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80084448",
+"name": "RaceCardHud_IsNoticeStateEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "end test of the notice anim",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "800844E0",
+"name": "RaceCardHud_DrawCardText",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws name and scrolling description",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80084930",
+"name": "RaceCardHud_SetSelectedCardText",
+"kind": "function",
+"confidence": "proven",
+"evidence": "gets name + description text of the selected card",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80084A64",
+"name": "AnmBlend_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates blend AnmObj of the given kind with max children",
+"file": "src/game/graphics/anm_blend.cpp"
+},
+{
+"addr": "80084BA8",
+"name": "AnmBlend_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "destroys the blend AnmObj",
+"file": "src/game/graphics/anm_blend.cpp"
+},
+{
+"addr": "80084C48",
+"name": "AnmBlend_Add",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Attach(index, AnmObj), count+1",
+"file": "src/game/graphics/anm_blend.cpp"
+},
+{
+"addr": "80084D24",
+"name": "AnmBlend_Clear",
+"kind": "function",
+"confidence": "proven",
+"evidence": "DetachAll, count 0",
+"file": "src/game/graphics/anm_blend.cpp"
+},
+{
+"addr": "80084DDC",
+"name": "AnmBlend_SetWeight",
+"kind": "function",
+"confidence": "proven",
+"evidence": "AnmObj vtable+48",
+"file": "src/game/graphics/anm_blend.cpp"
+},
+{
+"addr": "80084E00",
+"name": "AnmBlend_GetObj",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns the blend AnmObj by kind",
+"file": "src/game/graphics/anm_blend.cpp"
+},
+{
+"addr": "80084E54",
+"name": "RaceGaugeHud_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x2A4 object",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80084F64",
+"name": "RaceGaugeHud_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees models/anims",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "8008522C",
+"name": "RaceGaugeHud_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates c01..c08 models and anims",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087464",
+"name": "RaceGaugeHud_Reset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty; container Reset",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087468",
+"name": "RaceGaugeHud_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "container Start",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "800876B0",
+"name": "RaceGaugeHud_Update",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty; container Update",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "800876B4",
+"name": "RaceGaugeHud_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws counters, charge bar and speed meter",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087A34",
+"name": "RaceGaugeHud_SetVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "sets +114 and +118 to 1 or 2",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087A5C",
+"name": "RaceGaugeHud_SetDCounter",
+"kind": "function",
+"confidence": "proven",
+"evidence": "lights 0..12 counter lamps",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087BA4",
+"name": "RaceGaugeHud_SetBoostGlow",
+"kind": "function",
+"confidence": "likely",
+"evidence": "lamp from racer status bit 0x10000",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087C10",
+"name": "RaceGaugeHud_SetDCounterCharge",
+"kind": "function",
+"confidence": "proven",
+"evidence": "charge anim frame = 99 * ratio, clamped to 0..99",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087CA0",
+"name": "RaceGaugeHud_SetSpeedLevel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "level 0..19 into table 80268710",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087D74",
+"name": "RaceGaugeHud_SetSpeedRatio",
+"kind": "function",
+"confidence": "proven",
+"evidence": "meter anim frame from ratio and level max",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80087EA8",
+"name": "RaceLifeHud_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x138 object",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80087F64",
+"name": "RaceLifeHud_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees models/anims",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80088100",
+"name": "RaceLifeHud_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates b01..b03 and four digit models",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80088F2C",
+"name": "RaceLifeHud_Reset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty; container Reset",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80088F30",
+"name": "RaceLifeHud_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "container Start",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80088F78",
+"name": "RaceLifeHud_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "counts shown value to target with SE 4ED-4F1",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "8008930C",
+"name": "RaceLifeHud_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws base and digits",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80089484",
+"name": "RaceLifeHud_SetVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "SetState(3) or clears all states",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "800894B0",
+"name": "RaceLifeHud_StartChange",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores target and start value, starts count",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80089570",
+"name": "RaceLifeHud_SetState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "states 0..3 choose anims",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "8008993C",
+"name": "RaceLifeHud_SetValue",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clamps to 0, stores +130, calls SetDigits",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80089950",
+"name": "RaceLifeHud_SetDigits",
+"kind": "function",
+"confidence": "proven",
+"evidence": "splits value in 4 digits",
+"file": "src/game/race/hud/race_life_hud.cpp"
+},
+{
+"addr": "80089B8C",
+"name": "TitleDisp_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "empty constructor called from Title_Init",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089B90",
+"name": "TitleDisp_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees title model and layout",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089C5C",
+"name": "TitleDisp_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds title models from TitleFiles",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089E88",
+"name": "TitleDisp_Start",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089E8C",
+"name": "TitleDisp_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws title",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089F24",
+"name": "Title_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears members",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089F38",
+"name": "Title_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes display and files",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80089FA4",
+"name": "Title_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates TitleDisp",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A024",
+"name": "Title_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "updates and tests start",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A06C",
+"name": "Title_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to TitleDisp_Draw",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A0AC",
+"name": "Title_CheckStart",
+"kind": "function",
+"confidence": "proven",
+"evidence": "pad test for start",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A15C",
+"name": "TitleFiles_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears members",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A16C",
+"name": "TitleFiles_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "closes files",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A210",
+"name": "TitleFiles_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens title files",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A2D8",
+"name": "TitleFiles_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state 1 to 2 when three files are loaded",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A344",
+"name": "TitleFiles_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tests load state",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A358",
+"name": "TitleFiles_GetBg",
+"kind": "function",
+"confidence": "proven",
+"evidence": "File_GetData of Menu/titlebg.brres",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A360",
+"name": "TitleFiles_GetPos",
+"kind": "function",
+"confidence": "proven",
+"evidence": "File_GetData of Menu/titlebg_pos.brres",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A368",
+"name": "CTitleTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs vtable of RTTI CTitleTask",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A3C4",
+"name": "CTitleTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CTitleTask vtable+08",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A468",
+"name": "CTitleTask_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CTitleTask vtable+30",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A4F4",
+"name": "CTitleTask_OnLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CTitleTask vtable+34",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A624",
+"name": "CTitleTask_OnUpdate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CTitleTask vtable+44; 0x708 frames idle starts the demo",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A80C",
+"name": "CTitleTask_OnDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CTitleTask vtable+68",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A840",
+"name": "CTitleTask_OnChildEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CTitleTask vtable+70",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "8008A8C8",
+"name": "MainMenuDisp_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "empty constructor",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008A8CC",
+"name": "MainMenuDisp_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees models/anims",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008AA98",
+"name": "MainMenuDisp_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds buttons",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B1A4",
+"name": "MainMenuDisp_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "starts button anims",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B300",
+"name": "MainMenuDisp_Update",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B304",
+"name": "MainMenuDisp_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws buttons",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B4B4",
+"name": "MainMenuDisp_MoveCursor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "changes state of old and new button",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B59C",
+"name": "MainMenuDisp_SetButtonState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "attaches the anim of a state",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B730",
+"name": "MainMenuDisp_IsButtonAnmEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Anm_IsEnd of a button",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B804",
+"name": "MainMenu_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears members",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B820",
+"name": "MainMenu_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes display",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B88C",
+"name": "MainMenu_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates MainMenuDisp",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B9A8",
+"name": "MainMenu_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state update",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008B9F0",
+"name": "MainMenu_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards draw",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BA50",
+"name": "MainMenu_UpdateSelect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "cursor and decide input",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BBD4",
+"name": "MainMenu_GetCursor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BBDC",
+"name": "MainMenu_IsDecided",
+"kind": "function",
+"confidence": "likely",
+"evidence": "getter of decided flag",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BBE4",
+"name": "CMMenuTestTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs vtable of RTTI CMMenuTestTask",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BC30",
+"name": "CMMenuTestTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CMMenuTestTask vtable+08",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BCB8",
+"name": "CMMenuTestTask_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+30; loads fonts and menu data",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BD4C",
+"name": "CMMenuTestTask_OnLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+34",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008BD7C",
+"name": "CMMenuTestTask_OnUpdate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+44; starts child tasks by cursor",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008C1EC",
+"name": "CMMenuTestTask_OnDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+68",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008C228",
+"name": "CMMenuTestTask_OnChildEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+70",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "8008C388",
+"name": "RacerStatusHud_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears two impl pointers",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C398",
+"name": "RacerStatusHud_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes either impl",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C420",
+"name": "RacerStatusHud_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "impl 1EBC for up to 2 players, impl E4 for 3+",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C4AC",
+"name": "RacerStatusHud_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to impl",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C4F8",
+"name": "RacerStatusHud_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "forwards to impl",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C544",
+"name": "RacerStatusHud_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to impl",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C590",
+"name": "RacerStatusHud_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards to impl",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C5DC",
+"name": "RacerStatusHud_SetVisible",
+"kind": "function",
+"confidence": "guess",
+"evidence": "stores a per-racer value (impl0 +118C, impl1 +48)",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C608",
+"name": "RacerStatusHud_SetRacer",
+"kind": "function",
+"confidence": "likely",
+"evidence": "racer, char, player",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C674",
+"name": "RacerStatusHud_SetRank",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called with racer rank",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C6A0",
+"name": "RacerStatusHud_SetFieldMonster",
+"kind": "function",
+"confidence": "guess",
+"evidence": "stores impl field 1230",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C6B4",
+"name": "RacerStatusHud_SetSetCardCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called with racer set-card count",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C6D0",
+"name": "RacerStatusHud_SetHandCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "called with racer hand count",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C6EC",
+"name": "RacerStatusHud_SetFace",
+"kind": "function",
+"confidence": "guess",
+"evidence": "face frame change on damage",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C700",
+"name": "RacerStatusHud_SetLife",
+"kind": "function",
+"confidence": "likely",
+"evidence": "4-digit life of the racer",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C714",
+"name": "RacerStatusHud_SetResultLabel",
+"kind": "function",
+"confidence": "guess",
+"evidence": "stores impl field 1290",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C728",
+"name": "RacerStatusHud_SetRacerStatusIcon",
+"kind": "function",
+"confidence": "likely",
+"evidence": "icon row 0, 27 kinds",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C748",
+"name": "RacerStatusHud_SetMonsterStatusIcon",
+"kind": "function",
+"confidence": "likely",
+"evidence": "icon row 1, 27 kinds",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C768",
+"name": "RacerStatusHud_SetSetCardIcon",
+"kind": "function",
+"confidence": "guess",
+"evidence": "per set-slot icon",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C790",
+"name": "RacerStatusHud_SetHandCardIcon",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per hand-slot icon",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C7B8",
+"name": "RacerStatusHud_SetUsedCard",
+"kind": "function",
+"confidence": "guess",
+"evidence": "icon frame",
+"file": "src/game/race/hud/racer_status_hud.cpp"
+},
+{
+"addr": "8008C7CC",
+"name": "RaceResultHud_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x9B8 object",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008CA5C",
+"name": "RaceResultHud_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees models/anims/layouts",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008CD8C",
+"name": "RaceResultHud_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "i_m03 models, retry/next buttons",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008E918",
+"name": "RaceResultHud_Reset",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008E91C",
+"name": "RaceResultHud_Start",
+"kind": "function",
+"confidence": "likely",
+"evidence": "container Start",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008E9A8",
+"name": "RaceResultHud_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "states 0..15 (jump table 80269040)",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008EF74",
+"name": "RaceResultHud_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls the three part draws",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008F004",
+"name": "RaceResultHud_UpdateRowsOut",
+"kind": "function",
+"confidence": "likely",
+"evidence": "plays rows out",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008F110",
+"name": "RaceResultHud_UpdateRowsOutFinal",
+"kind": "function",
+"confidence": "likely",
+"evidence": "plays rows out at the end",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008F204",
+"name": "RaceResultHud_UpdateMenu",
+"kind": "function",
+"confidence": "proven",
+"evidence": "button cursor and decide",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008F310",
+"name": "RaceResultHud_DrawRanking",
+"kind": "function",
+"confidence": "proven",
+"evidence": "rows with names, times, points",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "8008F4C4",
+"name": "RaceResultHud_DrawReward",
+"kind": "function",
+"confidence": "proven",
+"evidence": "reward list text",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "800900F4",
+"name": "RaceResultHud_DrawMenu",
+"kind": "function",
+"confidence": "proven",
+"evidence": "buttons and help text",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80090250",
+"name": "RaceResultHud_SetEntry",
+"kind": "function",
+"confidence": "proven",
+"evidence": "formats %01d'%02d''%02d time and %02dpts",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80090668",
+"name": "RaceResultHud_SetEntryName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores name pointer in row",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80090678",
+"name": "RaceResultHud_Open",
+"kind": "function",
+"confidence": "likely",
+"evidence": "first state 1 (or 12 when mode +780 is 2), clears row anims",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "800906D0",
+"name": "RaceResultHud_IsFinished",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state or next state is 15",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "800906F8",
+"name": "RaceResultHud_SetMenuState",
+"kind": "function",
+"confidence": "proven",
+"evidence": "3 open, 4 select, 5 decide, 6 cancel",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80090BE4",
+"name": "RaceResultHud_SortByTotalPoints",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sorts rows by total points (GP)",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80091DC4",
+"name": "RaceResultHud_SetRewardValue",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sprintf %d%s into reward string",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80091DE8",
+"name": "RaceResultHud_IsRankingOpen",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state range test",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80091E0C",
+"name": "CRaceGameTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs vtable of RTTI CRaceGameTask",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80091E58",
+"name": "CRaceGameTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+08",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80091F20",
+"name": "CRaceGameTask_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+30",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80091F30",
+"name": "CRaceGameTask_OnLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+34",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80091F74",
+"name": "CRaceGameTask_OnUpdate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+44; runs race load/run/result states",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80092534",
+"name": "CRaceGameTask_VCall48",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+48, forwards to race 8003ECD4",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80092570",
+"name": "CRaceGameTask_VCall4C",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+4C, forwards to race 8003F2DC",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "800925AC",
+"name": "CRaceGameTask_VCall50",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+50, forwards to race 8003F364",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "800925E8",
+"name": "CRaceGameTask_VCall54",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+54, empty",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "800925F0",
+"name": "CRaceGameTask_VCall5C",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+5C, forwards to race 8003F4E0",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "8009262C",
+"name": "CRaceGameTask_OnDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+68, forwards to race 8003F540",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80092668",
+"name": "CRaceGameTask_OnDraw2",
+"kind": "function",
+"confidence": "likely",
+"evidence": "vtable+6C, forwards to race 8003F758",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "800926A4",
+"name": "CRaceGameTask_OnChildEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+70, empty",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "800926AC",
+"name": "CRaceGameTask_SetupRace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fills 0x1CC RaceSetting from GameData",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80092E38",
+"name": "GameData_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0x7D50 singleton gGameData",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80092E70",
+"name": "GameData_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears slots and defaults",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800930D8",
+"name": "GameData_SetMode",
+"kind": "function",
+"confidence": "likely",
+"evidence": "writes 3204 = arg and 34B0 = 2",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800930E8",
+"name": "GameData_SetUnk3208",
+"kind": "function",
+"confidence": "guess",
+"evidence": "setter",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800930F0",
+"name": "GameData_SetLapCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "setter 320C",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800930F8",
+"name": "GameData_SetRacerCount",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter 3210",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093100",
+"name": "GameData_SetPlayerCount",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter 3214",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093108",
+"name": "GameData_SetCourse",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter 34A8",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093110",
+"name": "GameData_SetBgm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter 34AC",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093118",
+"name": "GameData_SetPlayerPad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter 34B8[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093128",
+"name": "GameData_GetMode",
+"kind": "function",
+"confidence": "likely",
+"evidence": "getter 3204",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093130",
+"name": "GameData_GetUnk3208",
+"kind": "function",
+"confidence": "guess",
+"evidence": "getter",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093138",
+"name": "GameData_GetLapCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "getter 320C",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093140",
+"name": "GameData_GetRacerCount",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 3210",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093148",
+"name": "GameData_GetPlayerCount",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 3214",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093150",
+"name": "GameData_GetRacerAppearance",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns char, bike and two gear ids of a racer",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009318C",
+"name": "GameData_GetRacerDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns 3258 + n*3A for n in 0..7",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800931B4",
+"name": "GameData_GetRacerBikeParam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns 3428 + n*A for n in 0..7",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800931DC",
+"name": "GameData_GetStartRank",
+"kind": "function",
+"confidence": "likely",
+"evidence": "getter 3478[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800931EC",
+"name": "GameData_GetCourse",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 34A8",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800931F4",
+"name": "GameData_GetBgm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 34AC",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800931FC",
+"name": "GameData_GetPlayerPad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 34B8[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009320C",
+"name": "GameData_GetRacerName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 34D8[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009321C",
+"name": "GameData_GetBikeName",
+"kind": "function",
+"confidence": "guess",
+"evidence": "getter 34F8[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009322C",
+"name": "GameData_SetResultRank",
+"kind": "function",
+"confidence": "likely",
+"evidence": "setter 3518[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009323C",
+"name": "GameData_GetResultRank",
+"kind": "function",
+"confidence": "likely",
+"evidence": "getter 3518[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009324C",
+"name": "GameData_SetupStoryRace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "story opponent table 80251028",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800935FC",
+"name": "GameData_SetupGrandPrixRace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "GP table [gp][race]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093B48",
+"name": "GameData_SetupTutorial",
+"kind": "function",
+"confidence": "likely",
+"evidence": "mode 3 with fixed values",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093DE4",
+"name": "GameData_StampSaveTime",
+"kind": "function",
+"confidence": "proven",
+"evidence": "OSGetTime into slot+9A8",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093E1C",
+"name": "GameData_SetGrandPrix",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter 3538",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093E24",
+"name": "GameData_GetGrandPrix",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 3538",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093E2C",
+"name": "GameData_SetGrandPrixProgress",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+918[gp]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093E44",
+"name": "GameData_GetGrandPrixProgress",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+918[gp]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093E5C",
+"name": "GameData_SetupVersus",
+"kind": "function",
+"confidence": "likely",
+"evidence": "34B0=2, start ranks in reverse racer order, default bgm by course from 80253DB0",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093EB8",
+"name": "GameData_InitVersusProfiles",
+"kind": "function",
+"confidence": "likely",
+"evidence": "34B0=2 and clears the four profile flags 5784",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093ED8",
+"name": "GameData_LoadPlayerProfileFromActive",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies active slot into profile/deck",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80093F78",
+"name": "GameData_LoadPlayerProfileFromSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "copies the given slot into profile/deck",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009401C",
+"name": "GameData_LoadPlayerProfileFromRemote",
+"kind": "function",
+"confidence": "proven",
+"evidence": "memcpy 86C bytes from 5980[] to 35D4[], builds deck",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800940B8",
+"name": "GameData_GetPlayerProfile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "35D4 + n*86C",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800940C8",
+"name": "GameData_GetPlayerDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "5788 + n*7A",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800940D8",
+"name": "GameData_GetUnk5970",
+"kind": "function",
+"confidence": "guess",
+"evidence": "getter 5970[]",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800940E8",
+"name": "GameData_SetPlayerCharacter",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes racer char/gear/params from profile",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80094288",
+"name": "GameData_SetPlayerDeck",
+"kind": "function",
+"confidence": "proven",
+"evidence": "writes racer deck from profile",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800945EC",
+"name": "GameData_SetBikeFromDeckIndex",
+"kind": "function",
+"confidence": "likely",
+"evidence": "per-character test of 3498[] picks 3228[] (jump table 80269108)",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80094790",
+"name": "GameData_ClearCpuRacers",
+"kind": "function",
+"confidence": "proven",
+"evidence": "racer count 3210 = player count 3214",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009479C",
+"name": "GameData_AddCpuRacer",
+"kind": "function",
+"confidence": "proven",
+"evidence": "appends racer at index 3210; avoids colour already used by players",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80094AE4",
+"name": "GameData_GetRemoteProfile",
+"kind": "function",
+"confidence": "likely",
+"evidence": "5980 + n",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80094AF4",
+"name": "GameData_SetupTestRiding",
+"kind": "function",
+"confidence": "guess",
+"evidence": "mode 4: one racer, one player, 3 laps, active slot deck",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80094CC8",
+"name": "GameData_CalcBikeParam",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sums parts table values into 5 params",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800950A0",
+"name": "GameData_CheckFlag880",
+"kind": "function",
+"confidence": "proven",
+"evidence": "bit test in active slot +880",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800950BC",
+"name": "GameData_CheckUnlocks",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tests unlock conditions, fills 3558 list",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096108",
+"name": "GameData_GetUnlockCount",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 3554",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096134",
+"name": "GameData_GetUnlockMessage",
+"kind": "function",
+"confidence": "proven",
+"evidence": "text ids from 80251E18",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800962B8",
+"name": "GameData_SelectSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets 3200 = base + n*A00, applies volumes, starts play clock",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096388",
+"name": "GameData_GetActiveSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "getter 3200",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096390",
+"name": "GameData_GetSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "base + n*A00",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009639C",
+"name": "GameData_ClearSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls GameData_InitSlot on base + n*A00",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800963A8",
+"name": "GameData_ClearActiveSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls GameData_InitSlot on the active slot",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800963B0",
+"name": "GameData_IsSlotUsed",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+02",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800963C0",
+"name": "GameData_GetSlotName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+04",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800963D0",
+"name": "GameData_GetSlotCardKindCount",
+"kind": "function",
+"confidence": "guess",
+"evidence": "slot+234",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800963E0",
+"name": "GameData_GetSlotBikeCount",
+"kind": "function",
+"confidence": "guess",
+"evidence": "slot+48",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800963F0",
+"name": "GameData_GetSlotPlayTime",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+874",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096400",
+"name": "GameData_AddDp",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+878 += n",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096414",
+"name": "GameData_ApplyVolume",
+"kind": "function",
+"confidence": "proven",
+"evidence": "slot+910 volumes to sound manager",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800964CC",
+"name": "Profile_SetChecksum",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sum stored at the end of the profile",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096530",
+"name": "Profile_CheckChecksum",
+"kind": "function",
+"confidence": "proven",
+"evidence": "recomputes and compares sum",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "800965A0",
+"name": "GameData_UpdatePlayTime",
+"kind": "function",
+"confidence": "proven",
+"evidence": "adds elapsed seconds, cap 36EE7F",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009663C",
+"name": "GameData_IsMinutePassed",
+"kind": "function",
+"confidence": "likely",
+"evidence": "elapsed seconds since 7B40 compared with 60",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "8009669C",
+"name": "GameData_InitSlot",
+"kind": "function",
+"confidence": "proven",
+"evidence": "new save defaults",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096954",
+"name": "GameData_IsConditionMet",
+"kind": "function",
+"confidence": "proven",
+"evidence": "kind/arg condition switch",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80096A4C",
+"name": "StrapDisp_ctor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "empty constructor",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096A50",
+"name": "StrapDisp_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees strap picture",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096ABC",
+"name": "StrapDisp_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "builds strap picture model",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096B28",
+"name": "StrapDisp_Start",
+"kind": "function",
+"confidence": "guess",
+"evidence": "empty",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096B2C",
+"name": "StrapDisp_Draw",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws the picture",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096B34",
+"name": "StrapMenu_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears members",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096B4C",
+"name": "StrapMenu_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes display",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096BC8",
+"name": "StrapMenu_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates StrapDisp",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096CD8",
+"name": "StrapMenu_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "strap then NAND check states",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096DD0",
+"name": "StrapMenu_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards draw",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80096E38",
+"name": "StrapMenu_UpdateStrap",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fade in, wait, fade out",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800971A4",
+"name": "StrapMenu_CheckNandSpace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "save space 0x3200 test and messages",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80097328",
+"name": "CStrapMenuTask_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs vtable of RTTI CStrapMenuTask",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80097370",
+"name": "CStrapMenuTask_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+08",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80097414",
+"name": "CStrapMenuTask_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+30",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80097484",
+"name": "CStrapMenuTask_OnLoad",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+34",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800974FC",
+"name": "CStrapMenuTask_OnUpdate",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+44",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800975C8",
+"name": "CStrapMenuTask_OnDraw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+68",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800975F0",
+"name": "CStrapMenuTask_OnChildEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "vtable+70",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80097678",
+"name": "StrapFiles_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears members",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "8009768C",
+"name": "StrapFiles_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "closes files",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80097714",
+"name": "StrapFiles_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "paths from 80253EA8 by language and aspect",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "8009785C",
+"name": "StrapFiles_Update",
+"kind": "function",
+"confidence": "likely",
+"evidence": "polls files",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800978B8",
+"name": "StrapFiles_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "load state test",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800978CC",
+"name": "StrapFiles_GetData",
+"kind": "function",
+"confidence": "proven",
+"evidence": "file data getter",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "800978DC",
+"name": "CRaceCameraBehind_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs vtable of RTTI CRaceCameraBehind",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "80097928",
+"name": "CRaceCameraBehind_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CRaceCameraBehind vtable",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "80097990",
+"name": "CRaceCameraBehind_SetParam",
+"kind": "function",
+"confidence": "likely",
+"evidence": "stores height, distance, angle",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "800979A4",
+"name": "CRaceCameraBehind_Reset",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CRaceCameraBehind vtable; snaps to target",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "80097BE8",
+"name": "Racer_GetHeadingMtx",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies racer+39C matrix",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "80097C4C",
+"name": "CRaceCameraBehind_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CRaceCameraBehind vtable; follow camera",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "80098B3C",
+"name": "CRaceCameraRound_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "installs vtable of RTTI CRaceCameraRound",
+"file": "src/game/race/race_camera_round.cpp"
+},
+{
+"addr": "80098BB4",
+"name": "CRaceCameraRound_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CRaceCameraRound vtable",
+"file": "src/game/race/race_camera_round.cpp"
+},
+{
+"addr": "80098C1C",
+"name": "CRaceCameraRound_Reset",
+"kind": "function",
+"confidence": "likely",
+"evidence": "CRaceCameraRound vtable, empty",
+"file": "src/game/race/race_camera_round.cpp"
+},
+{
+"addr": "80098C20",
+"name": "CRaceCameraRound_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CRaceCameraRound vtable; circles the target, distance and angles moved by pad 0",
+"file": "src/game/race/race_camera_round.cpp"
+},
+{
+"addr": "80098F48",
+"name": "EffectList_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "0x14 object that RaceFiles opens on /Card/EffectList.dat",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "80098F60",
+"name": "EffectList_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "closes file",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "80098FCC",
+"name": "EffectList_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "called with /Card/EffectList.dat or the Debug copy",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "80099034",
+"name": "EffectList_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets table pointers from counts +6 and +8",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "800990C8",
+"name": "EffectList_IsBusy",
+"kind": "function",
+"confidence": "likely",
+"evidence": "file still loading",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "80099108",
+"name": "EffectList_GetEffectCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "count +6 (table A of 0x90 records)",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "80099114",
+"name": "EffectList_FindIdByName",
+"kind": "function",
+"confidence": "proven",
+"evidence": "strcmp on record+2, returns s16 id or -1",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "80099190",
+"name": "EffectList_GetPathA",
+"kind": "function",
+"confidence": "proven",
+"evidence": "record+10 of table A; RaceFiles adds .bph / opens it as effect file",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "800991A4",
+"name": "EffectList_GetModelCount",
+"kind": "function",
+"confidence": "likely",
+"evidence": "count +8 (table B)",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "800991B0",
+"name": "EffectList_GetPathB",
+"kind": "function",
+"confidence": "proven",
+"evidence": "record+10 of table B; RaceFiles opens it into its +53C list used as models",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "800991C4",
+"name": "EffectList_GetEntryC",
+"kind": "function",
+"confidence": "likely",
+"evidence": "0x4C record of third table, read through 8004A844",
+"file": "src/game/card/effect_list.cpp"
+},
+{
+"addr": "800991F4",
+"name": "MonsterInfo_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "object that RaceFiles opens on /Card/MonsterInfo.dat",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "80099208",
+"name": "MonsterInfo_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "closes file",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "80099274",
+"name": "MonsterInfo_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "called with /Card/MonsterInfo.dat or the Debug copy",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "800992DC",
+"name": "MonsterInfo_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets table pointers from count +6",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "80099360",
+"name": "MonsterInfo_IsBusy",
+"kind": "function",
+"confidence": "likely",
+"evidence": "file still loading",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "800993A0",
+"name": "MonsterInfo_FindAction",
+"kind": "function",
+"confidence": "proven",
+"evidence": "finds 0x114 record by id and sub id; used by monster objects",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "800993FC",
+"name": "MonsterInfo_FindRacerEffect",
+"kind": "function",
+"confidence": "likely",
+"evidence": "finds 0x104 record by id; used by racer card code and RacerEffect",
+"file": "src/game/card/monster_info.cpp"
+},
+{
+"addr": "80099448",
+"name": "MonsterAction_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x78 object, member of monster object",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "8009949C",
+"name": "MonsterAction_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees model, AnmSet, effects, SE handles",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099568",
+"name": "MonsterAction_SetFiles",
+"kind": "function",
+"confidence": "proven",
+"evidence": "setter +0",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099570",
+"name": "MonsterAction_SetAction",
+"kind": "function",
+"confidence": "proven",
+"evidence": "stores 0x114 record at +4",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "800995B8",
+"name": "MonsterAction_SetCenter",
+"kind": "function",
+"confidence": "guess",
+"evidence": "copies vec3 to +4C and f32 to +58",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "800995D8",
+"name": "MonsterAction_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates model, anims and effects of the action",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099750",
+"name": "MonsterAction_Stop",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases them",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099818",
+"name": "MonsterAction_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plays SE and effects by frame number",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099B54",
+"name": "MonsterAction_CalcEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "effect scale, position, rotation from model matrix",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099ED4",
+"name": "MonsterAction_DrawModel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "Model_Draw",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099F1C",
+"name": "MonsterAction_DrawEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws both effects",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099F8C",
+"name": "MonsterAction_IsEnd",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame +48 past length",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099FB0",
+"name": "MonsterAction_IsPastMotionStartFrame",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame past record+1A",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "80099FD0",
+"name": "MonsterAction_IsHitFrame",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame inside hit windows",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "8009A084",
+"name": "MonsterAction_GetAlpha",
+"kind": "function",
+"confidence": "proven",
+"evidence": "alpha from fade in/out frames",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "8009A190",
+"name": "MonsterAction_HasFlag2",
+"kind": "function",
+"confidence": "likely",
+"evidence": "flag bit test in record",
+"file": "src/game/race/monster_action.cpp"
+},
+{
+"addr": "8009A1B8",
+"name": "Shot_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "array ctor of 50 x 0x140 objects made in race init 8003D1CC",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A220",
+"name": "Shot_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "array dtor passed with Shot_ctor",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A28C",
+"name": "Shot_SetStage",
+"kind": "function",
+"confidence": "likely",
+"evidence": "race init passes race+28; +104 later used in ground/wall hit test 80050C80",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A294",
+"name": "Shot_SetRace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "race init passes the race itself (+108)",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A29C",
+"name": "Shot_SetFiles",
+"kind": "function",
+"confidence": "proven",
+"evidence": "race init passes RaceFiles (+100)",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A2A4",
+"name": "Shot_SetOwner",
+"kind": "function",
+"confidence": "proven",
+"evidence": "racer who fires (+FC), clears 13C",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A2B4",
+"name": "Shot_SetPosVel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "start position and velocity",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A42C",
+"name": "Shot_SetDamageInfo",
+"kind": "function",
+"confidence": "likely",
+"evidence": "copies 4 s16 + u32 block later passed to racer damage 80029FAC",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A458",
+"name": "Shot_SetTarget",
+"kind": "function",
+"confidence": "likely",
+"evidence": "+10C target racer; when set the homing-to-racer path is used",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A460",
+"name": "Shot_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CardInfo_GetShot, builds model/effect, state active",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009A930",
+"name": "Shot_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "moves by type, wall/ground hit, lifetime, SE",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B038",
+"name": "Shot_CalcEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets effect scale, position, yaw at +10",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B124",
+"name": "Shot_DrawModel",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tail-calls Model_Draw with +60 matrix, +90 scale",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B158",
+"name": "Shot_DrawEffect",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws effect +10",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B16C",
+"name": "Shot_Kill",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases and sets state bit 1",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B1A8",
+"name": "Shot_IsFree",
+"kind": "function",
+"confidence": "proven",
+"evidence": "returns state bit 1; used to find a free slot",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B1B4",
+"name": "Shot_CheckHit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tests one racer by shot type, applies damage 80029FAC",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B574",
+"name": "Shot_InitCourseFollow",
+"kind": "function",
+"confidence": "likely",
+"evidence": "finds nearest course path curve and direction at spawn",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009B820",
+"name": "Shot_HomeAlongCourse",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steers velocity along course path curve, turn limited by table 802A6958",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009C2DC",
+"name": "Shot_HomeToTarget",
+"kind": "function",
+"confidence": "likely",
+"evidence": "steers velocity to target racer, turn limited by table 802A6970",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009C658",
+"name": "Shot_SetupVisual",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates model, AnmSet, effect for phase 0 or 1",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009C7A4",
+"name": "Shot_IsInCone",
+"kind": "function",
+"confidence": "proven",
+"evidence": "distance < param+24 and dot > cos(param+20)",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009C94C",
+"name": "Shot_Release",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees model, anim, effect, resource, SE",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009CA24",
+"name": "Shot_CheckBoxHit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "separating-axis test of shot box and racer box",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009CF54",
+"name": "__sinit_shot_cpp",
+"kind": "function",
+"confidence": "proven",
+"evidence": "no callers; fills turn-rate tables 802A6958/802A6970 with degree to radian math",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "8009D160",
+"name": "TextData_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates gTextData and opens /Text/TextDataUs.dat",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "8009D278",
+"name": "TextData_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens /Text/TextDataUs.dat",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "8009D314",
+"name": "TextData_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "file loaded then parse",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "8009D384",
+"name": "TextData_Parse",
+"kind": "function",
+"confidence": "proven",
+"evidence": "converts group/sub/item counts to pointers (0xC records)",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "8009D528",
+"name": "TextData_GetText",
+"kind": "function",
+"confidence": "proven",
+"evidence": "finds group, sub, id and returns text; 116 callers",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "8009D684",
+"name": "TextData_GetTextAndSize",
+"kind": "function",
+"confidence": "likely",
+"evidence": "same search, also returns record+4",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "8009D7FC",
+"name": "MenuData_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "closes two files, deletes MenuFrame, stops BGM",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009D8AC",
+"name": "MenuData_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0x1C singleton gMenuData",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009D908",
+"name": "MenuData_LoadWithBgm",
+"kind": "function",
+"confidence": "likely",
+"evidence": "clears BGM fields then state 0 to 1",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009D92C",
+"name": "MenuData_Destroy",
+"kind": "function",
+"confidence": "proven",
+"evidence": "deletes gMenuData",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009D964",
+"name": "MenuData_Load",
+"kind": "function",
+"confidence": "likely",
+"evidence": "state 0 to 1 only",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009D97C",
+"name": "MenuData_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens Menu/menudata_LZ.bin, waits, creates frame 800AB6A0, plays BGM 5",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DB5C",
+"name": "MenuData_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "state == 3",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DB70",
+"name": "MenuData_GetFile",
+"kind": "function",
+"confidence": "proven",
+"evidence": "File_GetData of file n",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DB80",
+"name": "MenuData_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "forwards update and draw of the frame",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DBB8",
+"name": "MenuData_SetTitle",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame+B0 text",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DBC0",
+"name": "MenuData_SetHelpText",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame+B4 text, resets scroll",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DBC8",
+"name": "MenuData_SetHelpVisible",
+"kind": "function",
+"confidence": "likely",
+"evidence": "frame+AC flag",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DBD0",
+"name": "MenuData_PlayBgm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plays SE/BGM 5 or 6 by argument",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DC94",
+"name": "MenuData_StopBgm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "fades out the handle at +14",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "8009DCD4",
+"name": "RacerEffect_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x30 object",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009DCF4",
+"name": "RacerEffect_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees two effects",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009DD7C",
+"name": "RacerEffect_SetFiles",
+"kind": "function",
+"confidence": "likely",
+"evidence": "setter +0 (RaceFiles)",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009DD84",
+"name": "RacerEffect_SetInfo",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases current effects and stores MonsterInfo 0x104 style record",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009DE18",
+"name": "RacerEffect_Start",
+"kind": "function",
+"confidence": "proven",
+"evidence": "creates the record's two effects, frame 0",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009DEBC",
+"name": "RacerEffect_Stop",
+"kind": "function",
+"confidence": "proven",
+"evidence": "releases effects and model",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009DF54",
+"name": "RacerEffect_Update",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frame count, SE at record+6, effect start frames record+10/12",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009E150",
+"name": "RacerEffect_CalcEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "effect scale, position, yaw from matrix",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009E37C",
+"name": "RacerEffect_DrawModel",
+"kind": "function",
+"confidence": "likely",
+"evidence": "draws +10 model after start frame record+38",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009E3B8",
+"name": "RacerEffect_DrawEffects",
+"kind": "function",
+"confidence": "proven",
+"evidence": "draws active effects",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009E428",
+"name": "RacerEffect_IsEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frame past record+2",
+"file": "src/game/race/racer_effect.cpp"
+},
+{
+"addr": "8009E44C",
+"name": "CScriptBg_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0x24, vtable of RTTI CScriptBg, calls init",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E4E4",
+"name": "CScriptBg_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptBg vtable+08; loads evbg14 vis anim when flag set",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E55C",
+"name": "CScriptBg_OnRelease",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptBg vtable+0C",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E5A4",
+"name": "CScriptBg_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptBg vtable+10",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E634",
+"name": "CScriptBg_RestartAnm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tail-calls Anm_Restart when +1B set",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E64C",
+"name": "CScriptBgSolid_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0x2C, vtable of RTTI CScriptBgSolid",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E6DC",
+"name": "CScriptBgSolid_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptBgSolid vtable+08; two evbg_v anims",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E7A0",
+"name": "CScriptBgSolid_OnRelease",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptBgSolid vtable+0C",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E81C",
+"name": "CScriptBgSolid_RestartAnm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "restarts both anims; used by background change op",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "8009E868",
+"name": "CScriptChr_Create",
+"kind": "function",
+"confidence": "proven",
+"evidence": "allocates 0xA8, vtable of RTTI CScriptChr",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009E900",
+"name": "CScriptChr_OnInit",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptChr vtable+08; evc_on, evc_off, ev_Indwait, ev_Indin",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009EB84",
+"name": "CScriptChr_OnRelease",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptChr vtable+0C",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009EC84",
+"name": "CScriptChr_UpdateMove",
+"kind": "function",
+"confidence": "proven",
+"evidence": "counts frames, interpolates position",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009ED7C",
+"name": "CScriptChr_SetHighlight",
+"kind": "function",
+"confidence": "proven",
+"evidence": "switches evc_on (2) / evc_off (1) / face (0) anim",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009EECC",
+"name": "CScriptChr_SetFace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "face frame table chrdata+0C, 0x12 faces",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F034",
+"name": "CScriptChr_StartAppear",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plays ev_Indin pair forward",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F0F0",
+"name": "CScriptChr_StartVanish",
+"kind": "function",
+"confidence": "proven",
+"evidence": "plays ev_Indin pair at rate -1 from last frame",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F208",
+"name": "CScriptChr_IsAppearEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "tail-calls Anm_IsEnd of second ev_Indin anim",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F228",
+"name": "CScriptChr_IsVanishEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "second ev_Indin anim back at frame 0",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F278",
+"name": "CScriptChr_StartIdleAnm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "changes ev_Indin for face + ev_Indwait anims",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F358",
+"name": "CScriptChr_EndSpecialAnm",
+"kind": "function",
+"confidence": "proven",
+"evidence": "detaches them and restores plain face",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F538",
+"name": "CScriptChr_StartMove",
+"kind": "function",
+"confidence": "proven",
+"evidence": "from, to, frames, slot",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F5EC",
+"name": "CScriptChr_GetMoveRatio",
+"kind": "function",
+"confidence": "proven",
+"evidence": "+38 while moving, else 0",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F608",
+"name": "CScriptChr_SetPlace",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets position at once and slot +3C",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F618",
+"name": "CScriptChr_Draw",
+"kind": "function",
+"confidence": "proven",
+"evidence": "CScriptChr vtable+10",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "8009F6A8",
+"name": "ScriptReader_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "clears 0x18 object",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F6C4",
+"name": "ScriptReader_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "closes file",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F730",
+"name": "ScriptReader_Load",
+"kind": "function",
+"confidence": "proven",
+"evidence": "opens script file",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F790",
+"name": "ScriptReader_IsReady",
+"kind": "function",
+"confidence": "proven",
+"evidence": "sets pointers, first op after 0xC header",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F80C",
+"name": "ScriptReader_Next",
+"kind": "function",
+"confidence": "proven",
+"evidence": "moves by op length byte +1",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F850",
+"name": "ScriptReader_IsEnd",
+"kind": "function",
+"confidence": "proven",
+"evidence": "offset >= size at header+8",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F874",
+"name": "ScriptReader_GetNext",
+"kind": "function",
+"confidence": "likely",
+"evidence": "getter +4",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F87C",
+"name": "StoryScript_ctor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls StoryScript_Init",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F8AC",
+"name": "StoryScript_dtor",
+"kind": "function",
+"confidence": "proven",
+"evidence": "calls StoryScript_Release",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009F900",
+"name": "StoryScript_Init",
+"kind": "function",
+"confidence": "proven",
+"evidence": "script reader, files, tables for 22 characters and 14 backgrounds",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009FABC",
+"name": "StoryScriptUnk88_dtor",
+"kind": "function",
+"confidence": "likely",
+"evidence": "element dtor of the 2 x 0x24 array at +88",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009FAFC",
+"name": "StoryScript_Release",
+"kind": "function",
+"confidence": "proven",
+"evidence": "frees everything Init and the script created",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8009FD84",
+"name": "StoryScript_Setup",
+"kind": "function",
+"confidence": "proven",
+"evidence": "waits files, reads Model0..4 positions of a7000, builds text layout",
+"file": "src/game/story/story_script.cpp"
+},
+{
+"addr": "8024FAD0",
+"name": "sPlayerDeckIndex",
+"kind": "data",
+"confidence": "likely",
+"evidence": "21 deck indexes used by CardInfo_Parse",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "80250FF0",
+"name": "sGrandPrixRaceCount",
+"kind": "data",
+"confidence": "likely",
+"evidence": "race count per GP",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80251028",
+"name": "sStoryRaces",
+"kind": "data",
+"confidence": "proven",
+"evidence": "10-byte records course,bgm,char,parts,deck read by GameData_SetupStoryRace",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80253E80",
+"name": "sDefaultPlayerName",
+"kind": "data",
+"confidence": "likely",
+"evidence": "default name string",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80253EA8",
+"name": "sStrapPaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "strap file paths, 0x40 each",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "802541D8",
+"name": "sShotCourseTurnInterval",
+"kind": "data",
+"confidence": "guess",
+"evidence": "table indexed next to the turn rates in Shot_HomeAlongCourse",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "80254208",
+"name": "sShotTargetTurnInterval",
+"kind": "data",
+"confidence": "proven",
+"evidence": "frames until next turn by homing level",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "80254230",
+"name": "sTextDataPath",
+"kind": "data",
+"confidence": "proven",
+"evidence": "\"/Text/TextDataUs.dat\"",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "80254248",
+"name": "sMenuDataPaths",
+"kind": "data",
+"confidence": "proven",
+"evidence": "\"Menu/menudata_LZ.bin\", 2 x 0x80",
+"file": "src/game/menu/menu_data.cpp"
+},
+{
+"addr": "802686A4",
+"name": "jumptable_SetHandCardState",
+"kind": "data",
+"confidence": "proven",
+"evidence": "switch of RaceCardHud_SetHandCardState",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "802686EC",
+"name": "jumptable_SetSetCardState",
+"kind": "data",
+"confidence": "proven",
+"evidence": "switch of RaceCardHud_SetSetCardState",
+"file": "src/game/race/hud/race_card_hud.cpp"
+},
+{
+"addr": "80268710",
+"name": "sSpeedMeterMaxFrame",
+"kind": "data",
+"confidence": "proven",
+"evidence": "20 s32 indexed by speed level",
+"file": "src/game/race/hud/race_gauge_hud.cpp"
+},
+{
+"addr": "80268860",
+"name": "CTitleTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CTitleTask",
+"file": "src/game/menu/title_task.cpp"
+},
+{
+"addr": "80268F78",
+"name": "CMMenuTestTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CMMenuTestTask",
+"file": "src/game/menu/main_menu_task.cpp"
+},
+{
+"addr": "80269040",
+"name": "jumptable_RaceResultHud_Update",
+"kind": "data",
+"confidence": "proven",
+"evidence": "switch of RaceResultHud_Update",
+"file": "src/game/race/hud/race_result_hud.cpp"
+},
+{
+"addr": "80269080",
+"name": "CRaceGameTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRaceGameTask",
+"file": "src/game/race/race_game_task.cpp"
+},
+{
+"addr": "80269108",
+"name": "jumptable_SetBikeFromUnk3498",
+"kind": "data",
+"confidence": "proven",
+"evidence": "switch of GameData_SetBikeFromDeckIndex",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "80269180",
+"name": "CStrapMenuTask_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CStrapMenuTask",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "80269208",
+"name": "CRaceCameraBehind_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRaceCameraBehind",
+"file": "src/game/race/race_camera_behind.cpp"
+},
+{
+"addr": "80269228",
+"name": "CRaceCameraRound_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CRaceCameraRound",
+"file": "src/game/race/race_camera_round.cpp"
+},
+{
+"addr": "80269248",
+"name": "CScriptBgSolid_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CScriptBgSolid",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "80269270",
+"name": "CScriptBg_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CScriptBg",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "80269290",
+"name": "CScriptChr_vtable",
+"kind": "data",
+"confidence": "proven",
+"evidence": "RTTI name CScriptChr",
+"file": "src/game/story/script_chr.cpp"
+},
+{
+"addr": "802A6958",
+"name": "sShotCourseTurnRate",
+"kind": "data",
+"confidence": "proven",
+"evidence": "radians per step by homing level, filled in __sinit_shot_cpp",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "802A6970",
+"name": "sShotTargetTurnRate",
+"kind": "data",
+"confidence": "proven",
+"evidence": "radians per step by homing level, filled in __sinit_shot_cpp",
+"file": "src/game/race/shot.cpp"
+},
+{
+"addr": "802A6988",
+"name": "sScriptDrawOffset",
+"kind": "data",
+"confidence": "likely",
+"evidence": "vec3 added to position of every script model",
+"file": "src/game/story/script_bg.cpp"
+},
+{
+"addr": "803B1F38",
+"name": "gFontMgr",
+"kind": "data",
+"confidence": "proven",
+"evidence": "first argument of all FontMgr functions",
+"file": "src/game/system/font_mgr.cpp"
+},
+{
+"addr": "803B1F40",
+"name": "gCardInfo",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton set by CardInfo_Create",
+"file": "src/game/card/card_info.cpp"
+},
+{
+"addr": "803B1F48",
+"name": "gGameData",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton set by GameData_Create",
+"file": "src/game/data/game_data.cpp"
+},
+{
+"addr": "803B1F50",
+"name": "sStrapStartTime",
+"kind": "data",
+"confidence": "likely",
+"evidence": "OS time read by StrapMenu_UpdateStrap",
+"file": "src/game/menu/strap_menu_task.cpp"
+},
+{
+"addr": "803B1F60",
+"name": "gTextData",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton set by TextData_Create",
+"file": "src/game/data/text_data.cpp"
+},
+{
+"addr": "803B1F68",
+"name": "gMenuData",
+"kind": "data",
+"confidence": "proven",
+"evidence": "singleton set by MenuData_Create",
+"file": "src/game/menu/menu_data.cpp"
+}
+]

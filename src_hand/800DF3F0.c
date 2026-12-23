@@ -1,0 +1,19 @@
+typedef struct CTestRidingTask {
+    /* 0x00 */ CLwTask base;
+    /* 0x14 */ s32 unk14;
+    /* 0x18 */ CLwTask *child;
+    /* 0x1C */ s32 unk1C;
+    /* 0x20 */ void *testRiding;
+} CTestRidingTask;
+
+extern void *__vt__CTestRidingTask[];
+void *CLwTask_ctor(CLwTask *self, s32 priority);
+
+/* Constructor of the task that runs the test ride screen. The screen object itself is made later. */
+CTestRidingTask *CTestRidingTask_ctor(CTestRidingTask *self, s32 priority) {
+    CLwTask_ctor(&self->base, priority);
+    self->base.vtable = __vt__CTestRidingTask;
+    self->testRiding = NULL;
+    self->child = NULL;
+    return self;
+}

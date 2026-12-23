@@ -1,0 +1,27 @@
+typedef struct RaceCutinHud {
+    u8 unk0[0x24];
+    void *characterModels[6];
+    void *characterAnims[10];   /* 0x3C */
+    u8 unk64[0xC];
+    s32 characterState[2];        /* 0x70 */
+} RaceCutinHud;
+
+/* Tells whether the present animation of a character cut-in has ended. Without a model it counts as ended. */
+s32 RaceCutinHud_StepCharacter(RaceCutinHud *self, s32 side) {
+    s32 ended = 1;
+
+    if ((s32)self->characterModels[side] != 0) {
+        switch (self->characterState[side]) {
+        /* coming in */
+        case 1:
+        case 3:
+            ended = Anm_IsEnd(self->characterAnims[side * 5]);
+            break;
+        /* going out */
+        case 2:
+            ended = Anm_IsEnd(self->characterAnims[side * 5 + 2]);
+            break;
+        }
+    }
+    return ended;
+}

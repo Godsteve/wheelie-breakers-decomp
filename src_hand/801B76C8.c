@@ -1,0 +1,32 @@
+#pragma dont_inline off
+#pragma always_inline on
+#pragma inline_depth(8)
+#include "wb/lib_r4f.h"
+
+/* start of every definition block */
+typedef struct BpcHeader {
+    /* 0x00 */ u32 type;
+    /* 0x04 */ u32 flags;
+    /* 0x08 */ u32 unk8;
+} BpcHeader;
+
+static inline s32 BpcHeader_Init(BpcHeader *self, u32 type) {
+    if (self == NULL) {
+        return 0;
+    }
+    self->type = type;
+    self->flags = 0;
+    self->unk8 = 0;
+    return 1;
+}
+
+#define SWAP_HALF(x) ((((x) >> 8) & 0xFF) | (((x) << 8) & 0xFF00))
+
+/* Changes the byte order of an unsigned 32-bit value read from an effect file. The upper bits set by 0xFFFF0000
+ * are shifted out and have no effect. */
+u32 Bpc_SwapU32(u32 value) {
+    s32 high = value >> 16;
+    u32 low = SWAP_HALF(value) | 0xFFFF0000;
+
+    return SWAP_HALF(high) | (low << 16);
+}
