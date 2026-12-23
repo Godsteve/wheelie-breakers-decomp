@@ -32,7 +32,7 @@ These notices have to stay in the files, and they do.
 | Tool | People | Licence | Used for |
 |---|---|---|---|
 | [decomp-toolkit](https://github.com/encounter/decomp-toolkit) | Luke Street (encounter) and contributors | MIT or Apache 2.0 | taking the program apart and putting it together again |
-| [dtk-template](https://github.com/encounter/dtk-template) | Luke Street (encounter) and contributors | CC0 1.0, see `LICENSE.dtk-template` | the build system: `configure.py` and the scripts directly in `tools` |
+| [dtk-template](https://github.com/encounter/dtk-template) | Luke Street (encounter) and contributors | CC0 1.0, see `tools/LICENSE.dtk-template` | the build system: `configure.py` and the scripts directly in `tools` |
 | [objdiff](https://github.com/encounter/objdiff) | Luke Street (encounter) and contributors | MIT or Apache 2.0 | comparing our code with the original |
 | [m2c](https://github.com/matt-kempster/m2c) | Matt Kempster and contributors | GPL 3.0 | first drafts of functions |
 | [Ninja](https://ninja-build.org) | Evan Martin and contributors | Apache 2.0 | running the build |
